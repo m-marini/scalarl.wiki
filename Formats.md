@@ -1,8 +1,4 @@
-# File formats
-
-[TOC]
-
-## Dump file format
+### Dump File Format
 
 | Length | Offset | Field  |
 |-------:|-------:|--------|
@@ -11,7 +7,7 @@
 |      1 |      3 | Reward |
 |      1 |      4 | Score  |
 
-## Trace file format
+### Trace File Format
 
 | Length | Offset | Field                  |
 |-------:|-------:|------------------------|
@@ -44,8 +40,7 @@
 |      1 |     25 | V Speed h sigma        |
 |      1 |     26 | V Speed sigma          |
 
-
-## Status Codes
+### Status Codes
 
 | Value | Description           |
 |------:|-----------------------|
