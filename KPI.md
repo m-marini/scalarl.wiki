@@ -1,5 +1,5 @@
-When activated by congiguration, the application generates kpi file that is used to analyse the learning behavior of agent.
-Thefile is a CSV file with the following structure.
+When activated by configuration, the application generates kpi file that is used to analyse the learning behavior of agent.
+The file has CSV format with the following structure.
 
 ### KPIs File for Policy Actor Agent
 
