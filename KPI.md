@@ -1,6 +1,7 @@
-# KPIs
+When activated by congiguration, the application generates kpi file that is used to analyse the learning behavior of agent.
+Thefile is a CSV file with the following structure.
 
-## KPIs File Policy Actor Agent
+### KPIs File for Policy Actor Agent
 
 The kpis format is
 
@@ -25,7 +26,7 @@ The kpis format is
 |      5 |     48 | Z Actor h*(i)         |
 |      5 |     53 | Z Actor h'(i)         |
 
-## KPIs File Continuous Actor Agent
+### KPIs File for Continuous Actor Agent
 
 The kpis format is
 
