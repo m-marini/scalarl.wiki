@@ -1,9 +1,7 @@
 
 Different factors influence the learning process. External agent factors like the number of states, actions and policies not yet explored tent to generate high error rate. The error increases as the agent experiences new environment states or try new policies, but as the agent faces states already visited it can exploit the past experiences reducing the error and improving the state value estimation and the policy.
 
-To obtain the best results from the agent, it is necessary to perform an analysis of the agent's behavior by identifying the effects of the various parameters. This analysis is described in document [xxx] () with suggestions for correcting the agent parameters.
-
-Per otterenre i migliori risultati dall'agente è necessario effettuare un'analisi del comportamento dell'agente identificando gli effetti dei vari parametri. Quest'analisi è descritta nel documento [xxx]() con i suggerimenti di correzione dei parametri dell'agente.
+To obtain the best results from the agent, it is necessary to perform an analysis of the agent's behavior by identifying the effects of the various parameters. This analysis is described in document [Actor Critic Agent](https://github.com/m-marini/scalarl/blob/master/docs/ActorCritiAgent.pdf) with suggestions for correcting the agent parameters.
 
 Several Octave functions are available in the `octave` folder to analyze the behavior of the learning sessions and correct the agent parameters.
 
