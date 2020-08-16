@@ -1,7 +1,7 @@
 
 The agent controls the optimal speed by defining the direction, the horizontal speed and the vertical speed.
 There are three action signals
-* `rho` direction is the angle in RAD with x axsis in the range (0, 6.28)
+* `alpha` direction is the angle in RAD with x axsis in the range (0, 6.28)
 * `voh` the horizontal speed in m/s in the range (0, 3)
 * `voz` the vertical speed in m/s in the range (-6, 6)
 
@@ -11,8 +11,8 @@ The cruise computer processes the optimal speeds and generates the jet thrusters
 * `Jetz` jet thruster acceleration in m/s^2 in the range (0 , 3.2)
 
 ```
-vox = voh cos(rho)
-voy = voh sin(rho)
+vox = voh cos(alpha)
+voy = voh sin(alpha)
 
 Jetx = (vox - vx(t)) / dt
 Jety = (vox - vx(t)) / dt

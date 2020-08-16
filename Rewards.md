@@ -4,7 +4,7 @@ A reward system framework is necessary to better address the long term reward pr
 The reward should consider the distance from the platform and the speed of shuttle.
 In particolar the reward should penalize
 
-- the horizontal distance from the platform
+- the horizontal distance from the platform (0, 0, 0)
 - the height
 - speed directions opposite the platform direction
 - horizontal speeds exceeding the optimal horizontal speed 
@@ -14,6 +14,8 @@ The speed direction reward is proportional to the scalar product of speed versor
 ```
 rho = - (v . r) / (|v| |r|)
 ```
+* `r` is the shuttle position 
+* `v` is the shuttle speed
 
 The optimal horizontal speed should be in range between 0 and the  horizontal landing speed. The optimal vertical speed should be in range between but 0 and the vertical landing speed.
 
