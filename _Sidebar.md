@@ -2,8 +2,9 @@
   * [Actions](https://github.com/m-marini/scalarl/wiki/Actions)
   * [Rewards](https://github.com/m-marini/scalarl/wiki/Rewards)
   * [Signals](https://github.com/m-marini/scalarl/wiki/Signals)
-* [Build](https://github.com/m-marini/scalarl/wiki/Build)
-* [Run simulation session](https://github.com/m-marini/scalarl/wiki/Run)
+* [Getting Started](https://github.com/m-marini/scalarl/wiki/Getting-Started)
+  * [Build](https://github.com/m-marini/scalarl/wiki/Getting-Started#Build)
+  * [Run](https://github.com/m-marini/scalarl/wiki/Getting-Started#Run)
 * [Analysis](https://github.com/m-marini/scalarl/wiki/Analysis)
 * File formats
   * [KPIs](https://github.com/m-marini/scalarl/wiki/KPI)

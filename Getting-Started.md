@@ -1,0 +1,22 @@
+
+### Build
+
+To build the scalarl source, you need [sbt](https://www.scala-sbt.org/) installed.
+Issue the following command:
+```bash
+    sbt stage
+```
+
+In the `target/universal/stage` folder you will find all the files to run the simulator.
+
+### Run
+
+To run a session simulation you need a configuration file (e.g. `v4/lander11.yaml`) and issue the following command
+```bash
+    ../target/universal/stage/bin/scalarl --conf=v4/lander11.yaml
+```
+
+If kpi file or trace file or dump file are required for analysis add the parameters to the command and issue:
+```bash
+    ../target/universal/stage/bin/scalarl --conf=lander11.yaml --kpiFile=kpi.csv --traceFile=trace.csv --dumpFile=dump.csv
+```
