@@ -2,7 +2,7 @@ The objective of this study is verify the capacity of solving non linear problem
 
 ### The game
 
-The game consists of a space shuttle that should land within a specific area by controlling the jets oriented in the 3D spaces.
+The game consists of a space shuttle that should land within a specific area by controlling the jet thrusters oriented in the 3D spaces.
 The shuttle position and speed is determined by simplified classical gravitational principles: gravity, inertia and accelerations due to jet thrusters.
 The status of the game is given by shuttle position, velocity and fuel available.
 
