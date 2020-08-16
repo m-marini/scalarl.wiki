@@ -22,3 +22,5 @@ The cruise computer process these information to control jet thrusters, then the
 
 The episode can end when the shuttle touched the ground, if the shuttle speed (horizontal or vertical) exceeds the landing limits the shuttle crashed. If the shuttle position is out of the platform area the shuttle has lost. If the shuttle position is in the platform area the shutle landed saftly.
 If the shuttle flies out af of specific area or runs out of fuel the shuttle is lost.
+
+The simulation then restarts from a new random inital position.
