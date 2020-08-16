@@ -24,3 +24,96 @@ The episode can end when the shuttle touched the ground, if the shuttle speed (h
 If the shuttle flies out af of specific area or runs out of fuel the shuttle is lost.
 
 The simulation then restarts from a new random inital position.
+
+### Actions
+
+The agent controls the optimal speed by defining the direction, the horizontal speed and the vertical speed.
+There are three action signals
+* `alpha` direction is the angle in RAD with x axsis in the range (0, 6.28)
+* `voh` the horizontal speed in m/s in the range (0, 3)
+* `voz` the vertical speed in m/s in the range (-6, 6)
+
+The cruise computer processes the optimal speeds and generates the jet thrusters acceleration:
+* `Jetx` jet thruster acceleration in m/s^2 in the range (-1 , 1)
+* `Jety` jet thruster acceleration in m/s^2 in the range (-1 , 1)
+* `Jetz` jet thruster acceleration in m/s^2 in the range (0 , 3.2)
+
+```
+vox = voh cos(alpha)
+voy = voh sin(alpha)
+
+Jetx = (vox - vx(t)) / dt
+Jety = (vox - vx(t)) / dt
+Jetz = (vox - vx(t)) / dt - g
+
+Jetx = clip(Jetx, -1, 1)
+Jety = clip(Jety, -1, 1)
+Jetz = clip(Jetz, 0, 3.2)
+```
+
+The acceleration, speed and position of shuttle is computed:
+```
+ax = Jetx
+ay = Jety
+az = Jetz + g
+
+vx(t+1) = vx(t) + ax dt
+vy(t+1) = vy(t) + az dt
+vz(t+1) = vz(t) + az dt
+
+x(t+1) = x(t) + vx(t+1) dt
+y(t+1) = y(t) + vy(t+1) dt
+z(t+1) = z(t) + vz(t+1) dt
+
+dt = 0.25 seconds
+```
+
+### Rewards
+
+A reward system framework is necessary to better address the long term reward problem.
+
+The reward should consider the distance from the platform and the speed of shuttle.
+In particolar the reward should penalize
+
+- the horizontal distance from the platform (0, 0, 0)
+- the height
+- speed directions opposite the platform direction
+- horizontal speeds exceeding the optimal horizontal speed 
+- vertical speeds exceeding the optimal vertical speed
+
+The speed direction reward is proportional to the scalar product of speed versor and platform versor:
+```
+rho = - (v . r) / (|v| |r|)
+```
+* `r` is the shuttle position 
+* `v` is the shuttle speed
+
+The optimal horizontal speed should be in range between 0 and the  horizontal landing speed. The optimal vertical speed should be in range between but 0 and the vertical landing speed.
+
+The speed surplus may be compute as
+```
+dv =  max( |v - v0| - dv, 0 
+v0 = (vmin + vmax) / 2
+dv = (vmax - vmin) / 2
+```
+
+For each state $ s $ we define the reward as
+```
+R = fs(r, v)
+R = gs(rho, rh, z, dvh, dvz)
+rh = sqrt(x^2 + y^2)
+vh = sqrt{vx^2 + vy^2)
+gs(rho, rh, z, vh, vz) = a(s) + arho(s) rho + arh(s) rh + az(s) z + avh(s) dvh  + avz(s) dvz
+```
+
+The reward is composed by:
+- `a(s)` a fixed base value positive if the state is desired or negative if the status is undesired
+- `arho(s)` a non negative value depending on direction difference,
+- `arh(s)` a non positive alue depending on horizontal distance from platform,
+- `az(s)` a non positive value depending on height,
+- `avh(s)` a non positive value depending on horizontal speed exceeding the optimal horizontal speed
+- `avz(s)` a non positive value depending on absolute difference between vertical speed and optimal speed.
+
+### Signals
+
+> ***TODO***
