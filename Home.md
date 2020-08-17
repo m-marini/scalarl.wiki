@@ -116,4 +116,49 @@ The reward is composed by:
 
 ### Signals
 
-> ***TODO***
+The game has different ways of presenting the game status to the agent.
+In any case, we start from a basic vector in six dimensions where they are represented:
+- the direction of the platform (RAD)
+- the direction of the horizontal speed (m/s)
+- the distance from the platform (m)
+- the height of the shuttle (m)
+- the horizontal speed (m/s)
+- the vertical speed (m/s)
+
+The signal is then normalized in the range -1, 1 depending on the range specific for each dimension.
+Il segnale viene poi normalizzato nell'intervallo -1, 1 secondo negli intervalli di valori specifici di ogni dimensione
+- the direction of the platform between -3.14 and 3.14 RAD
+- the direction of the horizontal speed between -3.14 and 3.14 RAD
+- the distance from the platform between 0 and 64 m
+- the height of the shuttle between 0 and 16 m)
+- the horizontal speed between 0 and 8 m/s
+- the vertical speed between -16 and 16 m/s
+
+#### Contiunous signals
+
+The continuous signals consists in the normalized vector
+
+| Offset | Signal             |
+|-------:|--------------------|
+|      0 | Platform direction |
+|      1 | Speed direction    |
+|      2 | Platform distance  |
+|      3 | Height             |
+|      4 | H Speed            |
+|      5 | V Speed            |
+
+#### Tiles Signals
+
+The tile signals is base on 32 tiles with 2 possible values producing a binary vector of 11 dimensions equivalent to 2048 possible values.
+This corse coding allow to recognize states within the precision of 1/32 of the range:
+- the direction of the platform 0.196 RAD (11.25 DEG)
+- the direction of the horizontal speed 0.196 RAD (11.25 DEG)
+- the distance from the platform 2 m
+- the height of the shuttle between 0.5 m
+- the horizontal speed between 0.25 m/s
+- the vertical speed between 1 m/s
+
+#### Hashed Tile Signals
+
+The hash tiles signals use the coding of tiles signal but reduce the number of possible value hashing them to 300.
+This technics allows to reduce the number of input dimensions but aggregate different states reducing the precision.
