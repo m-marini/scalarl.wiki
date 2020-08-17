@@ -149,7 +149,7 @@ The continuous signals consists in the normalized vector
 
 #### Tiles Signals
 
-The tile signals is base on 32 tiles with 2 possible values producing a binary vector of 11 dimensions equivalent to 2048 possible values.
+The tile signals is base on 32 tiles with 2 possible values producing a binary vector of 32 * 2^6 = **2048** dimensions.
 This corse coding allow to recognize states within the precision of 1/32 of the range:
 - the direction of the platform 0.196 RAD (11.25 DEG)
 - the direction of the horizontal speed 0.196 RAD (11.25 DEG)
@@ -160,5 +160,5 @@ This corse coding allow to recognize states within the precision of 1/32 of the 
 
 #### Hashed Tile Signals
 
-The hash tiles signals use the coding of tiles signal but reduce the number of possible value hashing them to 300.
-This technics allows to reduce the number of input dimensions but aggregate different states reducing the precision.
+The hash tiles signals use the coding of tiles signal but reduce the number of possible value hashing them to **300**.
+This technique allows to reduce the number of input dimensions but aggregate different states reducing the precision.
