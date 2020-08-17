@@ -127,12 +127,14 @@ In any case, we start from a basic vector in six dimensions where they are repre
 
 The signal is then normalized in the range -1, 1 depending on the range specific for each dimension.
 Il segnale viene poi normalizzato nell'intervallo -1, 1 secondo negli intervalli di valori specifici di ogni dimensione
-- the direction of the platform between -3.14 and 3.14 RAD
-- the direction of the horizontal speed between -3.14 and 3.14 RAD
-- the distance from the platform between 0 and 64 m
-- the height of the shuttle between 0 and 16 m)
-- the horizontal speed between 0 and 8 m/s
-- the vertical speed between -16 and 16 m/s
+| Signal             | Range           |
+|--------------------|----------------:|
+| Platform direction | -3.14, 3.14 RAD |
+| Speed direction    | -3.14, 3.14 RAD |
+| Platform distance  |         0, 64 m |
+| Height             |         0, 16 m |
+| H Speed            |        0, 8 m/s |
+| V Speed            |     -16, 16 m/s |
 
 #### Contiunous signals
 
@@ -151,12 +153,14 @@ The continuous signals consists in the normalized vector
 
 The tile signals is base on 32 tiles with 2 possible values producing a binary vector of 32 * 2^6 = **2048** dimensions.
 This corse coding allow to recognize states within the precision of 1/32 of the range:
-- the direction of the platform 0.196 RAD (11.25 DEG)
-- the direction of the horizontal speed 0.196 RAD (11.25 DEG)
-- the distance from the platform 2 m
-- the height of the shuttle between 0.5 m
-- the horizontal speed between 0.25 m/s
-- the vertical speed between 1 m/s
+| Signal             | Precision             |
+|--------------------|----------------------:|
+| Platform direction | 0.196 RAD (11.25 DEG) |
+| Speed direction    | 0.196 RAD (11.25 DEG) |
+| Platform distance  |                   2 m |
+| Height             |                 0.5 m |
+| H Speed            |              0.25 m/s |
+| V Speed            |                 1 m/s |
 
 #### Hashed Tile Signals
 
