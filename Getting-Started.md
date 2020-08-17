@@ -1,3 +1,5 @@
+The simulator is written in [Scala language](https://www.scala-lang.org/) and use [DeepLearning4j library](https://deeplearning4j.org/).
+The analysis and reports are written in [Octave language](https://www.gnu.org/software/octave/)
 
 ### Build
 
