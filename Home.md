@@ -13,15 +13,15 @@ At each step the cruise computer processes the status data and sends the informa
 * the horizontal speed direction
 * the vertical speed
 
-The agent computes the flight parameter as 
+The agent selects the flight parameter as 
 * optimal horizontal speed direction
 * optimal horizontal speed
 * optimal vertical speed.
 
-The cruise computer process these information to control jet thrusters, then the simulator of environment computes the next position, speed and fuel availability producing the next status of the game and produce the reward signal to agent.
+The cruise computer processes these information to control jet thrusters, then the simulator of environment computes the next position, speed and fuel availability producing the next status of the game and produce the reward signal to agent.
 
-The episode can end when the shuttle touched the ground, if the shuttle speed (horizontal or vertical) exceeds the landing limits the shuttle crashed. If the shuttle position is out of the platform area the shuttle has lost. If the shuttle position is in the platform area the shutle landed saftly.
-If the shuttle flies out af of specific area or runs out of fuel the shuttle is lost.
+The episode ends when the shuttle touches the ground, if the shuttle speed (horizontal or vertical) exceeds the landing limits ( 1 m/s, -4 m/s) the shuttle crashs. If the shuttle position is out of the platform area (< 10m from point [0, 0]) the shuttle has lost. If the shuttle position is in the platform area the shuttle lands saftly.
+If the shuttle flies out af of predefined area (|x| > 500m or |y| > 500m or z > 100m ) or runs out of fuel the shuttle is lost.
 
 The simulation then restarts from a new random inital position.
 
@@ -51,7 +51,7 @@ Jety = clip(Jety, -1, 1)
 Jetz = clip(Jetz, 0, 3.2)
 ```
 
-The acceleration, speed and position of shuttle is computed:
+The acceleration, speed and position of shuttle is computed as:
 ```
 ax = Jetx
 ay = Jety
@@ -74,7 +74,6 @@ A reward system framework is necessary to better address the long term reward pr
 
 The reward should consider the distance from the platform and the speed of shuttle.
 In particolar the reward should penalize
-
 - the horizontal distance from the platform (0, 0, 0)
 - the height
 - speed directions opposite the platform direction
