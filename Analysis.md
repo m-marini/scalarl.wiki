@@ -3,7 +3,7 @@ Different factors influence the learning process. External agent factors like th
 
 To obtain the best results from the agent, it is necessary to perform an analysis of the agent's behavior by identifying the effects of the various parameters. This analysis is described in document [Actor Critic Agent](https://github.com/m-marini/scalarl/blob/master/docs/ActorCritiAgent.pdf) with suggestions for correcting the agent parameters.
 
-Several Octave functions are available in the `v4` folder to analyze the behavior of the learning sessions and correct the agent parameters.
+Several Octave functions are available in the [`v4`](https://github.com/m-marini/scalarl/tree/master/v4) folder to analyze the behavior of the learning sessions and correct the agent parameters.
 
 ### Flight Analysis
 
