@@ -1,6 +1,6 @@
 The configuration file is a YAML file that define the simulation parameter.
 
-## Parameters
+## Version 5
 
 - **`version`**: Define the configuration file version
 - **`env`**: Environment parameters
