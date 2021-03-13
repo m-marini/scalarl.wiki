@@ -78,10 +78,10 @@ The configuration file is a YAML file that define the simulation parameters.
   - **`actors`**: Array of actor parameters (3 actors: horizontal direction, horizontal speed, vertical speed)
     - **`type`**: `PolicyActor` Type of actor
     - **`noValues`**: Number of values
-    - **`range`**: Array of range
+    - **`range`**: Array of output ranges
         - [...]
     - **`alpha`**: Alpha parameter
-    - **`prefRange`**: Array of preference ranges
+    - **`prefRange`**: Array of preference ranges (in SOFTMAX value)
         - [...]
     - **`type`**: `GaussianActor`
       - **`alphaMu`**: Alpha mu
