@@ -7,24 +7,30 @@ The configuration file is a YAML file that define the simulation parameter.
   - **`dt`**: Simulation time intrval in seconds
   - **`g`**: Gravity acceleration m/s^2
   - **`fuel`**: Initial fuel level
-  - **`initialLocationRange`**: Array of 3 ranges for initial location in meters
-    - ...
-  - **`spaceRanges`**: Array of 3 ranges for space limits in meters
-    - ...
+  - **`initialLocationRange`**: Array of 3 ranges for initial location
+    - [...] x coordinate ranges (m)
+    - [...] y coordinate range (m)
+    - [...] z coordinate range (m)
+  - **`spaceRanges`**: Array of 3 ranges for space limits
+    - [...] x coordinate ranges (m)
+    - [...] y coordinate range (m)
+    - [...] z coordinate range (m)
   - **`landingRadius`**: Maximun landing distance from platform in meters
   - **`landingSpeedLimits`**: Array of maximum landing speeds (horizontal, vertical) in m/s
-    - ...
-  - **`optimalSpeedRanges`**: Array of optimal landing speed reanges (horizontal, vertical) in m/s
-    - ...
+  - **`optimalSpeedRanges`**: Array of optimal landing speed ranges
+    - [...] horizontal optimal landing speed range m/s
+    - [...] vertical optimal landing speed range m/s
   - **`jetAccRange`**: Array of 3 thruster acceleration range (x,y,z)
-    - ...
+    - [...] x coordinate acceleration (m)
+    - [...] y coordinate acceleration (m)
+    - [...] z coordinate acceleration (m)
   - **`rewards`**: Set of reward parameters per status
     - **`landed`**: Set of parameters when landed
       - **`base`**: Base reward
       - **`direction`**: rho factor (scalar product between versors of shuttle direction and plattform direction)
-      - **`distance`**: = distance factor in 1/m
-      - **`height`**: = height factor in 1/m
-      - **`hSpeed`**: = horizontal speed factor in s/m
+      - **`distance`**: distance factor in 1/m
+      - **`height`**: height factor in 1/m
+      - **`hSpeed`**: horizontal speed factor in s/m
       - **`vSpeed`**: vertical speed factor in s/m
     - **`hCrashedOnPlatform`**: Set of parameters when horizontally crashed on platform
       - ...
@@ -43,9 +49,16 @@ The configuration file is a YAML file that define the simulation parameter.
     - **`flying`**:
       - ...
   - **`actionDimensions`**: number of dimension of actions
-  - **`encoder`**: (`LanderContinuous`) type of signal encoder
-  - **`signalRanges`**: Array of 6 signal ranges (?)
-    - ...
+  - **`encoder`**: `LanderContinuous` continuous signal encoder
+  - **`encoder`**: `LanderTiles` tiles signal encoder
+  - **`hash`**: number of hash of tiles signal encoder
+  - **`signalRanges`**: Array of 6 signal ranges of encoder
+    - [...]: platform direction range (DEGs)
+    - [...]: speed direction range (DEGs)
+    - [...]: platform distance range (meters)
+    - [...]: height range (meters)
+    - [...]: horizontal speed range (m/s)
+    - [...]: vertical speed range (m/s)
   - **`agent`**: Set of agent parameters
     - **`type`**: (`ActorCritic`) Actor type
     - **`avgReward`**: initial average reward
@@ -57,33 +70,40 @@ The configuration file is a YAML file that define the simulation parameter.
     - **`activation`**: (**`SOFTPLUS`**) output activation function
     - **`numHiddens`**: Array of hiddedn layer size
     - **`shortcuts`**: Array of shortcuts for residual network (from, to)
-    - **`updater`**: (`Sgd`) Updater function
+    - **`updater`**: `Sgd` Updater function
     - **`learningRate`**: Learning rate
     - **`maxAbsGradients`**: Maximum gradient value
     - **`maxAbsParameters`**: Maximum weight value
     - **`dropOut`**: Drop out factor
-  - **`actors`**: Array of actor parameters
+  - **`actors`**: Array of actor parameters (3 actors: horizontal direction, horizontal speed, vertical speed)
     - **`type`**: `PolicyActor` Type of actor
-    - **`noValues`**: 8
+    - **`noValues`**: Number of values
     - **`range`**: Array of range
-        - ...
+        - [...]
     - **`alpha`**: Alpha parameter
     - **`prefRange`**: Array of preference ranges
-        - ...
+        - [...]
+    - **`type`**: `GaussianActor`
+      - **`alphaMu`**: Alpha mu
+      - **`alphaSigma`**: Signa mu
+      - **`muRange`**: Array of mu ranges
+      - **`sigmaRange`**: Array of sigma ranges
     - ...
-  - **`planner`**: Set of DynaQ planner parameters
+  - **`planner`**: Set of priority sweeping planner parameters
     - **`planningSteps`**: Number steps to learn by plan
-    - **`threshold`**: Threashold to store model
+    - **`threshold`**: Threashold of priority to add sample into priority queue
     - **`minModelSize`**: Low water level of planner model
     - **`maxModelSize`**: High water level of planner model
-    - **`stateKey`**: Set of status encoder parameter
-      - **`type`**: (`NormalTiles`) type of encoder
-      - **`noTiles`**: Array of number of tiles
-    - **`actionsKey`**: Set of action encoder parameter
-      - **`type`**: (`Tiles`) type of encoder
-      - **`noTiles`**: Array of number of tiles
-      - **`ranges`**: Array of ranges ()
-        - ...
+    - **`stateKey`**: Set of status encoder parameter (6 dimensions: see signalRanges)
+      - **`type`**: `Binary` Binary vector encoder (binary vector)
+      - **`type`**: `Discrete` Discrete vector encoder (integer vector)
+      - **`type`**: `NormalTiles` normal tiles encoder range (-1,1) vector
+      - **`noTiles`**: Array of number of tiles for each dimension
+      - **`type`**: `Tiles` range tiles encoder
+      - **`noTiles`**: Array of number of tiles for each dimension
+      - **`ranges`**: Array of ranges for each dimension
+    - **`actionsKey`**: Set of action encoder parameter (3 dimensions: see actors)
+      - ... See stateKey encode types
   - **`session`**: Set of session parameters
     - **`numSteps`**: Number of steps
     - **`seed`**: Random generator seed
