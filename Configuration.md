@@ -3,9 +3,7 @@ The configuration file is a YAML file that define the simulation session paramet
 ## Parameters
 
 - **`version`**: Define the configuration file version
-- **`env`**: Set of environment parameters
-  - **`type`**: `()` Type ov environment
-  - **`actionConfig`**: `(DiscreteActions)` Action configuration
+- **`env`**: Environment parameters
   - **`dt`**: Simulation time intrval in seconds
   - **`fuel`**: Initial fuel level
   - **`zMax`**: Maximun allowed height in meters
@@ -16,8 +14,10 @@ The configuration file is a YAML file that define the simulation session paramet
   - **`g`**: Gravity acceleration m/s^2
   - **`maxAH`**: Maximun thruster horizontal acceleration
   - **`maxAZ`**: Maximun thruster vertical acceleration
-  - **`h0Range`**: 10
-  - **`z0`**: 20
+  - **`h0Range`**: Size of initial horizontal location area 
+  - **`z0`**: Initial height
+  - **`type`**: `()` Type ov environment
+  - **`actionConfig`**: `(DiscreteActions)` Action configuration
   - **`zRange`**: 150
   - **`vhRange`**: 24
   - **`vzRange`**: 12
@@ -29,29 +29,25 @@ The configuration file is a YAML file that define the simulation session paramet
   - **`outOfFuelReward`**: -100
   - **`rewardDistanceScale`**: 0
   - **`flyingReward`**: -1
-  - normalize:
-    - clipMin: [-10, -10, -10, -24, -24, -12]
-    - clipMax: [10, 10, 10, 24, 24, 12]
-    - offset: [0, 0, 0, 0, 0, 0]
-    - max: [20, 20, 20, 8, 8, 4]
-  - agent:
-    - type: ActorCritic
-    - avgReward: 0
-    - rewardDecay: 0.99
-    - valueDecay: 0.99
-    - rewardRange: [-100, 100]
-    - network:
-      - numHiddens:
-        - 100
-        - 30
-        - 30
-      - shortcuts:
-        - [ 1, 4 ]
-      - updater: Sgd
-      - learningRate: 300e-3
-      - maxAbsGradients: 100
-      - maxAbsParameters: 10e3
-      - dropOut: 0.8
+  - **`normalize`**:
+    - **`clipMin`**: [-10, -10, -10, -24, -24, -12]
+    - **`clipMax`**: [10, 10, 10, 24, 24, 12]
+    - **`offset`**: [0, 0, 0, 0, 0, 0]
+    - **`max`**: [20, 20, 20, 8, 8, 4]
+  - **`agent`**: Agent configuration
+    - **`type`**: ActorCritic
+    - **`avgReward`**: 0
+    - **`rewardDecay`**: 0.99
+    - **`valueDecay`**: 0.99
+    - **`rewardRange`**: [-100, 100]
+    - **`network`**: ANN parameters
+      - **`numHiddens`**: array of size of hidden layers
+      - **`shortcuts`**: array of shortcuts between layer for residual network
+      - **`updater`**: (`Sgd`) Type of updater
+      - **`learningRate`**: Learning rate
+      - **`maxAbsGradients`**: Maximun gradient value
+      - **`maxAbsParameters`**: Maximum weight value
+      - **`dropOut`**: Drop out probability
     - actors:
       - type: PolicyActor
         - alpha: 200
