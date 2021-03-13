@@ -84,13 +84,10 @@ The configuration file is a YAML file that define the simulation session paramet
       - **`noTiles`**: Array of number of tiles
       - **`ranges`**: Array of ranges ()
         - ...
-```
-session:
-  numSteps: 30000
-  seed: 1234
-  kpisOnPlanning: true
-```
-
+  - **`session`**: Set of session parameters
+    - **`numSteps`**: Number of steps
+    - **`seed`**: Random generator seed
+    - **`kpisOnPlanning`**: true to dump kpi on planning
 
 Example:
 
