@@ -71,15 +71,15 @@ The configuration file is a YAML file that define the simulation parameter.
     - **`prefRange`**: Array of preference ranges
         - ...
     - ...
-  - **`planner`**: Set of planner parameters
+  - **`planner`**: Set of DynaQ planner parameters
     - **`planningSteps`**: Number steps to learn by plan
-    - **`threshold`**: Threashold
+    - **`threshold`**: Threashold to store model
     - **`minModelSize`**: Low water level of planner model
     - **`maxModelSize`**: High water level of planner model
     - **`stateKey`**: Set of status encoder parameter
       - **`type`**: (`NormalTiles`) type of encoder
       - **`noTiles`**: Array of number of tiles
-    - **`actionsKey`**:Set of action encoder parameter
+    - **`actionsKey`**: Set of action encoder parameter
       - **`type`**: (`Tiles`) type of encoder
       - **`noTiles`**: Array of number of tiles
       - **`ranges`**: Array of ranges ()
