@@ -1,4 +1,4 @@
-The configuration file is a YAML file that define the simulation session parameter.
+The configuration file is a YAML file that define the simulation parameter.
 
 ## Parameters
 
