@@ -87,37 +87,30 @@ session:
   - **`landingSpeedLimits`**: Array of maximum landing speeds (horizontal, vertical) in m/s
   - **`optimalSpeedRanges`**: Array of optimal landing speed reanges (horizontal, vertical) in m/s
   - **`jetAccRange`**: Array of 3 thruster acceleration range (x,y,z)
-  - **`rewards`**: Set of reward parameters
+  - **`rewards`**: Set of reward parameters per status
     - **`landed`**: Set of parameters when landed
       - **`base`**: Base reward
+      - **`direction`**: direction factor in 1/rad
+      - **`distance`**: = distance factor in 1/m
+      - **`height`**: = height factor in 1/m
+      - **`hSpeed`**: = horizontal speed factor in s/m
+      - **`vSpeed`**: vertical speed factor in s/m
     - **`hCrashedOnPlatform`**: Set of parameters when horizontally crashed on platform
-      - **`base`**: Base reward
-      - **`hSpeed`**: horizontal speed
+      - ...
     - **`vCrashedOnPlatform`**: Set of parameters when vertically crashed on platform
-      - **`base`**: Base reward
-      - **`vSpeed`**: vertical speed
-    landedOutOfPlatform:
-      base: -30
-      distance: -0.3
-    hCrashedOutOfPlatform:
-      base: -30
-      distance: -0.3
-    vCrashedOutOfPlatform:
-      base: -30
-      distance: -0.3
-    outOfRange:
-      base: -100
-      distance: -0.3
-      height: -0.3
-    outOfFuel:
-      base: -100
-      distance: -0.3
-      height: -0.3
-    flying:
-      base: -11
-      direction: 10
-      hSpeed: -3
-      vSpeed: -1
+      - ...
+    - **`landedOutOfPlatform`**:
+      - ...
+    - **`hCrashedOutOfPlatform`**: Set of parameters when horizontally crashed out of platform
+      - ...
+    - **`vCrashedOutOfPlatform`**: Set of parameters when vertically crashed out of platform
+      - ...
+    - **`outOfRange`**: Set of parameters when out of range
+      - ...
+    - **`outOfFuel`**:
+      - ...
+    - **`flying`**:
+      - ...
 
   - **`type`**: `()` Type ov environment
   - **`actionConfig`**: `(DiscreteActions)` Action configuration
