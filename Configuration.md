@@ -64,11 +64,11 @@ The configuration file is a YAML file that define the simulation session paramet
     - **`dropOut`**: Drop out factor
   - **`actors`**: Array of actor parameters
     - **`type`**: `PolicyActor` Type of actor
-      **`noValues`**: 8
-      **`range`**: Array of range
+    - **`noValues`**: 8
+    - **`range`**: Array of range
         - ...
-      **`alpha`**: Alpha parameter
-      **`prefRange`**: Array of preference ranges
+    - **`alpha`**: Alpha parameter
+    - **`prefRange`**: Array of preference ranges
         - ...
     - ...
 ```
