@@ -48,20 +48,15 @@ The configuration file is a YAML file that define the simulation session paramet
       - **`maxAbsGradients`**: Maximun gradient value
       - **`maxAbsParameters`**: Maximum weight value
       - **`dropOut`**: Drop out probability
-    - actors:
-      - type: PolicyActor
-        - alpha: 200
-        - prefRange: [-2, 2]
-      - type: PolicyActor
-        - alpha: 200
-        - prefRange: [-2, 2]
-      - type: PolicyActor
-        -alpha: 200
-        - prefRange: [-2, 2]
-- session:
-  - numSteps: 3000
+    - **`actors`**: Array of 3 actors parameters each for actuator
+      - **`type`**: (`PolicyActor`) Type of actor
+        - alpha: the alpha parameter of actor
+        - prefRange: range of output
+- **`session`**: Session parameters
+  - **`numSteps`**: Number of steps
 
-Example
+Example:
+
 ```yaml
 ---
 version: "5"
