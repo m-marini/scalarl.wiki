@@ -71,22 +71,20 @@ The configuration file is a YAML file that define the simulation session paramet
     - **`prefRange`**: Array of preference ranges
         - ...
     - ...
+  - **`planner`**: Set of planner parameters
+    - **`planningSteps`**: Number steps to learn by plan
+    - **`threshold`**: Threashold
+    - **`minModelSize`**: Low water level of planner model
+    - **`maxModelSize`**: High water level of planner model
+    - **`stateKey`**: Set of status encoder parameter
+      - **`type`**: (`NormalTiles`) type of encoder
+      - **`noTiles`**: Array of number of tiles
+    - **`actionsKey`**:Set of action encoder parameter
+      - **`type`**: (`Tiles`) type of encoder
+      - **`noTiles`**: Array of number of tiles
+      - **`ranges`**: Array of ranges ()
+        - ...
 ```
-  planner:
-    planningSteps: 3
-    threshold: 1e-3
-    minModelSize: 300
-    maxModelSize: 1000
-    stateKey:
-      type: NormalTiles
-      noTiles: [32, 32, 32, 32, 32, 32]
-    actionsKey:
-      type: Tiles
-      noTiles: [8, 3, 5]
-      ranges:
-        - [0, 6.09]
-        - [0, 3]
-        - [-6, 6]
 session:
   numSteps: 30000
   seed: 1234
