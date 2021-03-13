@@ -2,36 +2,68 @@ The configuration file is a YAML file that define the simulation session paramet
 
 ## Parameters
 
+- **`version`**: Define the configuration file version
+- **`env`**: Environment parameters
+  - **`dt`**: Simulation time intrval in seconds
+  - **`g`**: Gravity acceleration m/s^2
+  - **`fuel`**: Initial fuel level
+  - **`initialLocationRange`**: Array of 3 ranges for initial location in meters
+    - ...
+  - **`spaceRanges`**: Array of 3 ranges for space limits in meters
+    - ...
+  - **`landingRadius`**: Maximun landing distance from platform in meters
+  - **`landingSpeedLimits`**: Array of maximum landing speeds (horizontal, vertical) in m/s
+    - ...
+  - **`optimalSpeedRanges`**: Array of optimal landing speed reanges (horizontal, vertical) in m/s
+    - ...
+  - **`jetAccRange`**: Array of 3 thruster acceleration range (x,y,z)
+    - ...
+  - **`rewards`**: Set of reward parameters per status
+    - **`landed`**: Set of parameters when landed
+      - **`base`**: Base reward
+      - **`direction`**: rho factor (scalar product between versors of shuttle direction and plattform direction)
+      - **`distance`**: = distance factor in 1/m
+      - **`height`**: = height factor in 1/m
+      - **`hSpeed`**: = horizontal speed factor in s/m
+      - **`vSpeed`**: vertical speed factor in s/m
+    - **`hCrashedOnPlatform`**: Set of parameters when horizontally crashed on platform
+      - ...
+    - **`vCrashedOnPlatform`**: Set of parameters when vertically crashed on platform
+      - ...
+    - **`landedOutOfPlatform`**:
+      - ...
+    - **`hCrashedOutOfPlatform`**: Set of parameters when horizontally crashed out of platform
+      - ...
+    - **`vCrashedOutOfPlatform`**: Set of parameters when vertically crashed out of platform
+      - ...
+    - **`outOfRange`**: Set of parameters when out of range
+      - ...
+    - **`outOfFuel`**:
+      - ...
+    - **`flying`**:
+      - ...
+  - **`actionDimensions`**: number of dimension of actions
+  - **`encoder`**: (`LanderContinuous`) type of signal encoder
+  - **`signalRanges`**: Array of 6 signal ranges (?)
+    - ...
+  - **`agent`**: Set of agent parameters
+    - **`type`**: (`ActorCritic`) Actor type
+    - **`avgReward`**: initial average reward
+    - **`rewardDecay`**: reward decay factor
+    - **`valueDecay`**: value decay factor
+    - **`rewardRange`**: reward range
+  - **`network`**: Set of ANN parameters
+    - **`seed`**: Random generator seed
+    - **`activation`**: (**`SOFTPLUS`**) output activation function
+    - **`numHiddens`**: Array of hiddedn layer size
+    - **`shortcuts`**: Array of shortcuts for residual network (from, to)
+    - **`updater`**: (`Sgd`) Updater function
+    - **`learningRate`**: Learning rate
+    - **`maxAbsGradients`**: Maximum gradient value
+    - **`maxAbsParameters`**: Maximum weight value
+    - **`dropOut`**: Drop out factor
+
 ```
-  actionDimensions: 3
-  encoder: LanderContinuous
-  signalRanges:
-    - [-3.14, 3.14]
-    - [-3.14, 3.14]
-    - [0, 64]
-    - [0, 16]
-    - [0, 8]
-    - [-16, 16]
-agent:
-  type: ActorCritic
-  avgReward: -14
-  rewardDecay: 0.999
-  valueDecay: 0.99
-  rewardRange: [-100, 100]
-  network:
-    seed: 1234
-    activation: SOFTPLUS
-    numHiddens:
-    - 100
-    - 30
-    - 30
-    shortcuts:
-      - [ 1, 4 ]
-    updater: Sgd
-    learningRate: 100e-3
-    maxAbsGradients: 100
-    maxAbsParameters: 10e3
-    dropOut: 0.8
   actors:
     - type: PolicyActor
       noValues: 8
@@ -75,81 +107,6 @@ session:
   kpisOnPlanning: true
 ```
 
-
-- **`version`**: Define the configuration file version
-- **`env`**: Environment parameters
-  - **`dt`**: Simulation time intrval in seconds
-  - **`g`**: Gravity acceleration m/s^2
-  - **`fuel`**: Initial fuel level
-  - **`initialLocationRange`**: Array of 3 ranges for initial location in meters
-  - **`spaceRanges`**: Array of 3 ranges for space limits in meters
-  - **`landingRadius`**: Maximun landing distance from platform in meters
-  - **`landingSpeedLimits`**: Array of maximum landing speeds (horizontal, vertical) in m/s
-  - **`optimalSpeedRanges`**: Array of optimal landing speed reanges (horizontal, vertical) in m/s
-  - **`jetAccRange`**: Array of 3 thruster acceleration range (x,y,z)
-  - **`rewards`**: Set of reward parameters per status
-    - **`landed`**: Set of parameters when landed
-      - **`base`**: Base reward
-      - **`direction`**: direction factor in 1/rad
-      - **`distance`**: = distance factor in 1/m
-      - **`height`**: = height factor in 1/m
-      - **`hSpeed`**: = horizontal speed factor in s/m
-      - **`vSpeed`**: vertical speed factor in s/m
-    - **`hCrashedOnPlatform`**: Set of parameters when horizontally crashed on platform
-      - ...
-    - **`vCrashedOnPlatform`**: Set of parameters when vertically crashed on platform
-      - ...
-    - **`landedOutOfPlatform`**:
-      - ...
-    - **`hCrashedOutOfPlatform`**: Set of parameters when horizontally crashed out of platform
-      - ...
-    - **`vCrashedOutOfPlatform`**: Set of parameters when vertically crashed out of platform
-      - ...
-    - **`outOfRange`**: Set of parameters when out of range
-      - ...
-    - **`outOfFuel`**:
-      - ...
-    - **`flying`**:
-      - ...
-
-  - **`type`**: `()` Type ov environment
-  - **`actionConfig`**: `(DiscreteActions)` Action configuration
-  - **`zRange`**: 150
-  - **`vhRange`**: 24
-  - **`vzRange`**: 12
-  - **`landedReward`**: 100
-  - **`vCrashReward`**: -100
-  - **`hCrashReward`**: -10
-  - **`outOfPlatformReward`**: -3
-  - **`outOfRangeReward`**: -100
-  - **`outOfFuelReward`**: -100
-  - **`rewardDistanceScale`**: 0
-  - **`flyingReward`**: -1
-  - **`normalize`**:
-    - **`clipMin`**: [-10, -10, -10, -24, -24, -12]
-    - **`clipMax`**: [10, 10, 10, 24, 24, 12]
-    - **`offset`**: [0, 0, 0, 0, 0, 0]
-    - **`max`**: [20, 20, 20, 8, 8, 4]
-  - **`agent`**: Agent configuration
-    - **`type`**: ActorCritic
-    - **`avgReward`**: 0
-    - **`rewardDecay`**: 0.99
-    - **`valueDecay`**: 0.99
-    - **`rewardRange`**: [-100, 100]
-    - **`network`**: ANN parameters
-      - **`numHiddens`**: array of size of hidden layers
-      - **`shortcuts`**: array of shortcuts between layer for residual network
-      - **`updater`**: (`Sgd`) Type of updater
-      - **`learningRate`**: Learning rate
-      - **`maxAbsGradients`**: Maximun gradient value
-      - **`maxAbsParameters`**: Maximum weight value
-      - **`dropOut`**: Drop out probability
-    - **`actors`**: Array of 3 actors parameters each for actuator
-      - **`type`**: (`PolicyActor`) Type of actor
-        - alpha: the alpha parameter of actor
-        - prefRange: range of output
-- **`session`**: Session parameters
-  - **`numSteps`**: Number of steps
 
 Example:
 
