@@ -13,9 +13,9 @@ In the `target/universal/stage` folder you will find all the files to run the si
 
 ### Run
 
-To run a session simulation you need a configuration file (e.g. `v4/lander11.yaml`) and issue the following command
+To run a session simulation you need a configuration file (e.g. `v5/lander11.yaml`) and issue the following command
 ```bash
-    ../target/universal/stage/bin/scalarl --conf=v4/lander11.yaml
+    ../target/universal/stage/bin/scalarl --conf=v5/lander11.yaml
 ```
 
 If kpi file or trace file or dump file are required for analysis add the parameters to the command and issue:
