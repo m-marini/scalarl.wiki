@@ -43,8 +43,8 @@ vox = voh cos(alpha)
 voy = voh sin(alpha)
 
 Jetx = (vox - vx(t)) / dt
-Jety = (vox - vx(t)) / dt
-Jetz = (vox - vx(t)) / dt - g
+Jety = (voy - vy(t)) / dt
+Jetz = (voz - vz(t)) / dt - g
 
 Jetx = clip(Jetx, -1, 1)
 Jety = clip(Jety, -1, 1)
