@@ -80,38 +80,54 @@ In particolar the reward should penalize
 - horizontal speeds exceeding the optimal horizontal speed 
 - vertical speeds exceeding the optimal vertical speed
 
-The speed direction reward is proportional to the scalar product of speed versor and platform versor:
+The rewards is computed by scalar product between a status vector and a status parameter vector
+
+The status vector vector is composed by
+- dt time interval
+- rho factor
+- horizontal distance between shuttle and platform
+- height of shuttle from ground
+- deltav factors
+
+The rho factor is the scalar product between the shuttle horizontal speed versor and the platform direction versor
 ```
 rho = - (v . r) / (|v| |r|)
 ```
 * `r` is the shuttle position 
 * `v` is the shuttle speed
 
-The optimal horizontal speed should be in range between 0 and the  horizontal landing speed. The optimal vertical speed should be in range between but 0 and the vertical landing speed.
+The deltav factor is the exceeding speed from the optimal landing speed
+```
+deltav = (dvh, dvz)
+dvh =  max( |vh - vh0| - vhr, 0 
+vh0 = (vhmin + vhmax) / 2
+vhr = (vhmax - vhmin) / 2
+dvz =  max( |vz - vz0| - vzr, 0 
+vz0 = (vzmin + vzmax) / 2
+vzr = (vzmax - vzmin) / 2
 
-The speed surplus may be compute as
-```
-dv =  max( |v - v0| - dv, 0 
-v0 = (vmin + vmax) / 2
-dv = (vmax - vmin) / 2
+    \         /
+     \       /
+------+-----+------>
+      |     |
+    min     max
+
 ```
 
-For each state $ s $ we define the reward as
-```
-R = fs(r, v)
-R = gs(rho, rh, z, dvh, dvz)
-rh = sqrt(x^2 + y^2)
-vh = sqrt{vx^2 + vy^2)
-gs(rho, rh, z, vh, vz) = a(s) + arho(s) rho + arh(s) rh + az(s) z + avh(s) dvh  + avz(s) dvz
-```
+vhmin, vhmax is optimal range for horizontal speed
+vzmin, vzmax is optimal range for vertical speed
 
-The reward is composed by:
-- `a(s)` a fixed base value positive if the state is desired or negative if the status is undesired
-- `arho(s)` a non negative value depending on direction difference,
-- `arh(s)` a non positive alue depending on horizontal distance from platform,
-- `az(s)` a non positive value depending on height,
-- `avh(s)` a non positive value depending on horizontal speed exceeding the optimal horizontal speed
-- `avz(s)` a non positive value depending on absolute difference between vertical speed and optimal speed.
+The status parameter vector is a parameter vector base on status code
+Status code are:
+- Flying
+- Landed
+- LandedOutOfPlatform
+- VCrashedOnPlatform
+- VCrashedOutOfPlatform
+- HCrashedOnPlatform
+- HCrashedOutOfPlatform
+- OutOfRange
+- OutOfFuel
 
 ### Signals
 
