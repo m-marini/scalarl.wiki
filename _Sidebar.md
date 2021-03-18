@@ -1,6 +1,7 @@
 * [Introduction](https://github.com/m-marini/scalarl/wiki/Home)
   * [Actions](https://github.com/m-marini/scalarl/wiki/Home#Actions)
   * [Rewards](https://github.com/m-marini/scalarl/wiki/Home#Rewards)
+  * [Defined Reward](https://github.com/m-marini/scalarl/wiki#defined-rewards)
   * [Signals](https://github.com/m-marini/scalarl/wiki/Home#Signals)
 * [Getting Started](https://github.com/m-marini/scalarl/wiki/Getting-Started)
   * [Build](https://github.com/m-marini/scalarl/wiki/Getting-Started#Build)
