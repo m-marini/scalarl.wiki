@@ -137,22 +137,28 @@ r = 1 * p1(s) + rho * p2(s) + hd * p3(s) + z * p4(s) + dvh * p5(s) + dvz * p6(s)
 ### Defined rewards
 
 In flying condition we want a base negative reward of -1 when the shuttle fly toward the platform and a reward of -10 if it fly in the opposite direction therefore we define the parameter vector as
-```
-P(flying)= |-5.5, 4.5, 0, 0, 0, 0|
+```yaml
+    flying:
+      base: -5.5
+      direction: 4.5
 ```
 
 When the shuttle starts from the farhest location it is at 141 meters far away the platform and at a speed of 3 m/s it takes about 47 seconds to reach the platform equivalent to 188 steps.
 Adding a contingency of about 100% to allow the approaching and landing maneuvers we can define a maximum of 300 steps to land safetly.
 The total undisconted return will be 300 * -1 = -300 units.
 
-In landed state we define to have at least +1 return so the parametr vector is
+In landed state we define to have at least +1 return so the parameter vector is
+```yaml
+    landed:
+      base: 301
 ```
-P(landed)= |301, 0, 0, 0, 0, 0|
-```
-In case of landing out of platform we would like to penlize the location far away the platform in order to have -10 return when the location is 10m far away and -100 when the location is 100m away the platform.
+
+In case of landing out of platform we would like to penlize the location far away the platform in order to have -300 return when the location is 10m far away and -3000 when the location is 100m away the platform.
 The parameter vector will be
-```
-P(landedOtOfPlatform)= |0, 0, -1, 0, 0, 0|
+```yaml
+    landedOutOfPlatform:
+      base: 300
+      distance: -30
 ```
 
 
