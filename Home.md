@@ -134,6 +134,12 @@ The final reward is the linear combination of the status vector and the status p
 r = 1 * p1(s) + rho * p2(s) + hd * p3(s) + z * p4(s) + dvh * p5(s) + dvz * p6(s)
 ```
 
+### Defined rewards
+In flying condition we want a base negative reward of -1 when the shuttle fly toward the platform and a reward of -10 if it fly in the opposite direction therefore we define the parameter vector as
+```
+P(flying)= |-5.5, 4.5, 0, 0, 0, 0|
+```
+
 
 ### Signals
 
