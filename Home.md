@@ -145,9 +145,14 @@ When the shuttle starts from the farhest location it is at 141 meters far away t
 Adding a contingency of about 100% to allow the approaching and landing maneuvers we can define a maximum of 300 steps to land safetly.
 The total undisconted return will be 300 * -1 = -300 units.
 
-In landed state we define to have a -1 total return so the parametr vector is
+In landed state we define to have at least +1 return so the parametr vector is
 ```
-P(landed)= |299, 0, 0, 0, 0, 0|
+P(landed)= |301, 0, 0, 0, 0, 0|
+```
+In case of landing out of platform we would like to penlize the location far away the platform in order to have -10 return when the location is 10m far away and -100 when the location is 100m away the platform.
+The parameter vector will be
+```
+P(landedOtOfPlatform)= |0, 0, -1, 0, 0, 0|
 ```
 
 
