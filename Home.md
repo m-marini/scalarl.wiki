@@ -83,7 +83,7 @@ In particolar the reward should penalize
 The rewards is computed by scalar product between a status vector and a status parameter vector
 
 The status vector vector is composed by
-- dt time interval
+- unit
 - rho factor
 - horizontal distance between shuttle and platform
 - height of shuttle from ground
@@ -128,6 +128,12 @@ Status code are:
 - HCrashedOutOfPlatform
 - OutOfRange
 - OutOfFuel
+
+The final reward is the linear combination of the status vector and the status parameters
+```
+r = 1 * p1(s) + rho * p2(s) + hd * p3(s) + z * p4(s) + dvh * p5(s) + dvz * p6(s)
+```
+
 
 ### Signals
 
