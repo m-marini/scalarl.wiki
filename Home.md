@@ -136,30 +136,44 @@ r = 1 * p1(s) + rho * p2(s) + hd * p3(s) + z * p4(s) + dvh * p5(s) + dvz * p6(s)
 
 ### Defined rewards
 
-In flying condition we want a base negative reward of -1 when the shuttle fly toward the platform and a reward of -10 if it fly in the opposite direction therefore we define the parameter vector as
+In flying condition we want a base negative reward of -0.1 units when the shuttle fly toward the platform and a reward of -1 unit if it fly in the opposite direction therefore we define the parameter vector as
 ```yaml
     flying:
-      base: -5.5
-      direction: 4.5
+      base: -0.55
+      direction: 0.45
 ```
 
-When the shuttle starts from the farhest location it is at 141 meters far away the platform and at a speed of 3 m/s it takes about 47 seconds to reach the platform equivalent to 188 steps.
-Adding a contingency of about 100% to allow the approaching and landing maneuvers we can define a maximum of 300 steps to land safetly.
-The total undisconted return will be 300 * -1 = -300 units.
+When the shuttle starts from the nearest location it is at 80 meter vertically over the platform and at a vertical speed of -6 m/s it takes about 13 seconds to land equivalent to 50 steps.
+When the shuttle starts from the farhest location it is at 141 meters far away the platform and at a speed of 3 m/s it takes about 47 seconds to reach the platform equivalent to about 190 steps.
+The total undisconted return should be between -5 and -19 units.
+
+Adding a contingency of about 20 seconds to allow the approaching and landing maneuvers equivalent to 80 steps and supposing the the reward during this phase be -0.5 (the midlle value in the range) we should have additional -40 units on the return.
+
+The total undisconted return should be between -45 and -59 units
 
 In landed state we define to have at least +1 return so the parameter vector is
 ```yaml
     landed:
-      base: 301
+      base: 60
 ```
 
-In case of landing out of platform we would like to penlize the location far away the platform in order to have -300 return when the location is 10m far away and -3000 when the location is 100m away the platform.
+Let's define an ordering for the bad cases from the less worse to the worst
+
+- LandedOutOfPlatform
+- HCrashedOnPlatform, VCrashedOnPlatform
+- VCrashedOutOfPlatform, HCrashedOutOfPlatform
+- OutOfRange, OutOfFuel
+
+In case of landing out of platform we penlize the locations far away the platform in order to have -0 additional reward when the location is 10m far away and -450 unit when the location is 100m away the platform.
+The return should be between -45 to -509 units
 The parameter vector will be
 ```yaml
     landedOutOfPlatform:
-      base: 300
-      distance: -30
+      base: 50
+      distance: -5
 ```
+
+In case of crash on platform we penalize the exceeding speed with additional reward of -45 unit in case of no exceeding speed and -450 in case of maximum exceeding speed 
 
 
 ### Signals
