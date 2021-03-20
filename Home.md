@@ -175,10 +175,10 @@ The parameter vector will be
 ```yaml
     hCrashedOnPlatform:
       base: -45
-      hspeed: 202
+      hspeed: -202
     vCrashedOnPlatform:
       base: -45
-      vspeed: 101
+      vspeed: -101
 ```
 
 ### Landing out of platform reward
@@ -187,7 +187,7 @@ The fast way to reach the land is to fall at maximum speed vertically so the min
 The longer way to reach the land is to use all the fuels equivalent to 270 steps ad the final return can be estimated to -135 units.
 
 In case of landing out of platform we penlize the locations far away the platform in order to have 0 additional reward when the location is 10m far away and -400 unit when the location is 100m away the platform.
-The return should be between --135 and -535 units.
+The return should be between -135 and -535 units.
 
 The parameter vector will be
 ```yaml
@@ -198,7 +198,21 @@ The parameter vector will be
 
 ### Crashing out of platform reward
 
-In case of crash on platform we penalize the exceeding speed with additional reward of -45 unit in case of no exceeding speed and -450 in case of maximum exceeding speed 
+In case of crash out of platform we penalize the distance from the platform as in the landing out of platform and add an additional reward of -45 unit in case of no exceeding speed and -450 in case of maximum exceeding speed 
+
+The totol return will be between -180 and -985 units.
+
+The parameter vector will be
+```yaml
+    hCrashedOutOfPlatform:
+      base: -1
+      distance: -4.44
+      hspeed: -202
+    vCrashedOutOfPlatform:
+      base: -1
+      distance: -4.44
+      vspeed: -101
+```
 
 ### Out of fuel reward
 
