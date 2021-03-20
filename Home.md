@@ -159,10 +159,22 @@ In landed state we define to have at least +1 return so the parameter vector is
 
 Let's define an ordering for the bad cases from the less worse to the worst
 
-- LandedOutOfPlatform
 - HCrashedOnPlatform, VCrashedOnPlatform
+- LandedOutOfPlatform
 - VCrashedOutOfPlatform, HCrashedOutOfPlatform
 - OutOfRange, OutOfFuel
+
+In case of crashing on platform we penlize the exceeding speed to have a lower return then the landing status so we add a reward of 45 if no exceeding speed and rewards of 450 units in case of vertical exeeceding speed of -4m/s (real - optimal) and 450 units in case of horizontal exeeceding speed of 2m/s
+The parameter vector will be
+```yaml
+    hCrashedOnPlatform:
+      base: -45
+      
+    vCrashedOnPlatform:
+      base: 45
+```
+
+
 
 In case of landing out of platform we penlize the locations far away the platform in order to have -0 additional reward when the location is 10m far away and -450 unit when the location is 100m away the platform.
 The return should be between -45 to -509 units
