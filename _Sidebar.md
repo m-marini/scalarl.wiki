@@ -2,6 +2,7 @@
   * [Actions](https://github.com/m-marini/scalarl/wiki/Home#Actions)
   * [Rewards](https://github.com/m-marini/scalarl/wiki/Home#Rewards)
   * [Flying Reward](https://github.com/m-marini/scalarl/wiki#flying-reward)
+  * [Landed Reward](https://github.com/m-marini/scalarl/wiki#landed-reward)
   * [Crashing on platform reward](https://github.com/m-marini/scalarl/wiki#crashing-on-platform-reward)
   * [Landing out of platform reward](https://github.com/m-marini/scalarl/wiki#landing-out-of-platform-reward)
   * [Crashing out of platform reward](https://github.com/m-marini/scalarl/wiki#crashing-out-of-platform-reward)
