@@ -171,7 +171,7 @@ Let's define an ordering for the bad cases from the less worse to the worst
 - LandedOutOfPlatform
 - VCrashedOutOfPlatform, HCrashedOutOfPlatform
 - OutOfFuel
-- OutOfArea
+- OutOfRange
 
 In case of crashing on platform we penlize the exceeding speed by adding a reward of 0 if no exceeding speed and rewards of 400 units in case of vertical exeeceding speed of -4m/s (max speed - optimal) and 450 units in case of horizontal exeeceding speed of 2m/s.
 The totol return will be between -45 and -445 units.
@@ -236,9 +236,9 @@ The parameter vector will be
       distance: -36  # (-3573 + 333) / (100 - 90)
 ```
 
-### Out of area reward
+### Out of range reward
 
-The fastest case to run out of area is to fly faster to boundary area when the shuttle is nearest the boundary horizontally at 400 m (500 - 100) or verticaly at 50m (150 - 100).
+The fastest case to run out of range is to fly faster to boundary area when the shuttle is nearest the boundary horizontally at 400 m (500 - 100) or verticaly at 50m (150 - 100).
 Running horizontaly at 3 m/s it takes 133 seconds (400 / 3) seconds exceeding the fuel autonomy so it cannot be possible.
 Running vertically at 6 m/s it takes 8.3 (50 / 6) seconds equivalent to 33 steps.
 At a minimal reward of -0.1 units per step the minimum return is -3.3 units
@@ -250,7 +250,7 @@ The reward should be -497 (-500 - (-3)) at distance 0 and -4997 (-5000 - 3) at d
 
 The parameter vector will be
 ```yaml
-    outOfArea:
+    outOfRange:
       base: -497
       distance: -45  # (-5000 - (-500)) / 100
 ```

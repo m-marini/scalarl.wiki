@@ -7,7 +7,7 @@
   * [Landing out of platform reward](https://github.com/m-marini/scalarl/wiki#landing-out-of-platform-reward)
   * [Crashing out of platform reward](https://github.com/m-marini/scalarl/wiki#crashing-out-of-platform-reward)
   * [Out of fuel reward](https://github.com/m-marini/scalarl/wiki#out-of-fuel-reward)
-  * [Out of area reward](https://github.com/m-marini/scalarl/wiki#out-of-area-reward)
+  * [Out of range reward](https://github.com/m-marini/scalarl/wiki#out-of-range-reward)
   * [Signals](https://github.com/m-marini/scalarl/wiki/Home#Signals)
 * [Getting Started](https://github.com/m-marini/scalarl/wiki/Getting-Started)
   * [Build](https://github.com/m-marini/scalarl/wiki/Getting-Started#Build)
