@@ -30,8 +30,8 @@ The configuration file is a YAML file that define the simulation parameters.
       - **`direction`**: rho factor (scalar product between versors of shuttle direction and plattform direction)
       - **`distance`**: distance factor in 1/m
       - **`height`**: height factor in 1/m
-      - **`hSpeed`**: horizontal speed factor in s/m
-      - **`vSpeed`**: vertical speed factor in s/m
+      - **`hSpeed`**: horizontal exceeding speed factor in s/m
+      - **`vSpeed`**: vertical exceeding speed factor in s/m
     - **`hCrashedOnPlatform`**: Set of parameters when horizontally crashed on platform
       - ...
     - **`vCrashedOnPlatform`**: Set of parameters when vertically crashed on platform
