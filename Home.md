@@ -148,6 +148,7 @@ When the shuttle starts from the farhest location it is at 141 meters far away t
 The total undisconted return should be between -5 and -19 units.
 
 Adding a contingency of about 20 seconds to allow the approaching and landing maneuvers equivalent to 80 steps and supposing the the reward during this phase be -0.5 (the midlle value in the range) we should have additional -40 units on the return.
+In total we need an autonomy of 67 seconds equivalent to 270 steps- 
 
 The total undisconted return should be between -45 and -59 units
 
@@ -164,7 +165,9 @@ Let's define an ordering for the bad cases from the less worse to the worst
 - VCrashedOutOfPlatform, HCrashedOutOfPlatform
 - OutOfRange, OutOfFuel
 
-In case of crashing on platform we penlize the exceeding speed to have a lower return then the landing status so we add a reward of 45 if no exceeding speed and rewards of 450 units in case of vertical exeeceding speed of -4m/s (real - optimal) and 450 units in case of horizontal exeeceding speed of 2m/s
+In case of crashing on platform we penlize the exceeding speed to have a lower return then the landing status so we add a reward of 45 if no exceeding speed and rewards of 450 units in case of vertical exeeceding speed of -4m/s (real - optimal) and 450 units in case of horizontal exeeceding speed of 2m/s.
+The totol return will be between -90 and -509 units.
+
 The parameter vector will be
 ```yaml
     hCrashedOnPlatform:
@@ -175,13 +178,17 @@ The parameter vector will be
       vspeed: 101
 ```
 
-In case of landing out of platform we penlize the locations far away the platform in order to have -0 additional reward when the location is 10m far away and -450 unit when the location is 100m away the platform.
-The return should be between -45 to -509 units
+The fast way to reach the land is to fall at maximum speed vertically so the minimum time to reach the land is 80/6 = 13 sec exuivalent to 53 steps.
+The longer way to reach the land is to use all the fuels equivalent to 270 steps ad the final return can be estimated to -135 units.
+
+In case of landing out of platform we penlize the locations far away the platform in order to have 0 additional reward when the location is 10m far away and -400 unit when the location is 100m away the platform.
+The return should be between --135 and -535 units.
+
 The parameter vector will be
 ```yaml
     landedOutOfPlatform:
-      base: 50
-      distance: -5
+      base: 44
+      distance: -4.44
 ```
 
 In case of crash on platform we penalize the exceeding speed with additional reward of -45 unit in case of no exceeding speed and -450 in case of maximum exceeding speed 
