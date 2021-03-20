@@ -126,15 +126,15 @@ Status code are:
 - VCrashedOutOfPlatform
 - HCrashedOnPlatform
 - HCrashedOutOfPlatform
-- OutOfRange
 - OutOfFuel
+- OutOfRange
 
 The final reward is the linear combination of the status vector and the status parameters
 ```
 r = 1 * p1(s) + rho * p2(s) + hd * p3(s) + z * p4(s) + dvh * p5(s) + dvz * p6(s)
 ```
 
-### Defined rewards
+### Flying reward
 
 In flying condition we want a base negative reward of -0.1 units when the shuttle fly toward the platform and a reward of -1 unit if it fly in the opposite direction therefore we define the parameter vector as
 ```yaml
@@ -158,12 +158,15 @@ In landed state we define to have at least +1 return so the parameter vector is
       base: 60
 ```
 
+### Crashing on platform reward
+
 Let's define an ordering for the bad cases from the less worse to the worst
 
 - HCrashedOnPlatform, VCrashedOnPlatform
 - LandedOutOfPlatform
 - VCrashedOutOfPlatform, HCrashedOutOfPlatform
-- OutOfRange, OutOfFuel
+- OutOfFuel
+- OutOfArea
 
 In case of crashing on platform we penlize the exceeding speed to have a lower return then the landing status so we add a reward of 45 if no exceeding speed and rewards of 450 units in case of vertical exeeceding speed of -4m/s (real - optimal) and 450 units in case of horizontal exeeceding speed of 2m/s.
 The totol return will be between -90 and -509 units.
@@ -178,6 +181,8 @@ The parameter vector will be
       vspeed: 101
 ```
 
+### Landing out of platform reward
+
 The fast way to reach the land is to fall at maximum speed vertically so the minimum time to reach the land is 80/6 = 13 sec exuivalent to 53 steps.
 The longer way to reach the land is to use all the fuels equivalent to 270 steps ad the final return can be estimated to -135 units.
 
@@ -191,8 +196,13 @@ The parameter vector will be
       distance: -4.44
 ```
 
+### Crashing out of platform reward
+
 In case of crash on platform we penalize the exceeding speed with additional reward of -45 unit in case of no exceeding speed and -450 in case of maximum exceeding speed 
 
+### Out of fuel reward
+
+### Out of area reward
 
 ### Signals
 
