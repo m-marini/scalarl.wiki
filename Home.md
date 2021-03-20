@@ -169,12 +169,11 @@ The parameter vector will be
 ```yaml
     hCrashedOnPlatform:
       base: -45
-      
+      hspeed: 202
     vCrashedOnPlatform:
-      base: 45
+      base: -45
+      vspeed: 101
 ```
-
-
 
 In case of landing out of platform we penlize the locations far away the platform in order to have -0 additional reward when the location is 10m far away and -450 unit when the location is 100m away the platform.
 The return should be between -45 to -509 units
