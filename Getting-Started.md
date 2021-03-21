@@ -34,10 +34,50 @@ You can run a single epoch by running
 ```bash
     ./runnit.sh 11 1 1
 ```
-This generates a single epoch session using the lander-11.yaml configuration file and produces a kpi-11-1.csv file
+It generates a single epoch session using the `lander-11.yaml` configuration file
+It produces a `kpi-11-1.csv` kpi file, a `dump-11-1.csv` dump file.
 
-To analyze the performance open octave and run 
+To analyze the ANN performance open octave and run 
 ```octave
     analyzeDiscreteAgent(csvread("kpi-11-1.csv"));
 ```
 This will draw the analysis charts and print the analisys results.
+
+
+### Generate a multiple epochs simulation
+
+To generte a 10 epochs session you can run
+```bash
+    ./runnit.sh 11 1 10
+```
+
+It generates a 10 epochs session using the `lander-11.yaml` configuration file.
+It produces a `kpi-11-1.csv` kpi file, a `dump-11-1.csv` dump file containing 10 epochs sequence.
+Each epoch starts with a new agent.
+
+The dump data have to be averaged using the octave procedure
+```octave
+    averageFile("dump-11-1.csv", "dump-11.csv");
+```
+
+### Generate a concurrent multiple epochs simulation
+
+To generte 4 concurrent sessions each with 10 epochs you can run 4 processes
+```bash
+    ./runnit.sh 11 1 10&
+    ./runnit.sh 11 2 10&
+    ./runnit.sh 11 3 10&
+    ./runnit.sh 11 4 10&
+```
+
+This produces 4 kpi files:
+- `kpi-11-1.csv`
+- `kpi-11-2.csv`
+- `kpi-11-3.csv`
+- `kpi-11-4.csv`
+and 4 dump files:
+- `dump-11-1.csv`
+- `dump-11-2.csv`
+- `dump-11-3.csv`
+- `dump-11-4.csv`
+each containing 10 epochs sequence.
