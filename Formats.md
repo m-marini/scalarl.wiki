@@ -1,13 +1,17 @@
 ### Dump File Format
 
-| Length | Offset | Field  |
-|-------:|-------:|--------|
-|      1 |      1 | Epoch  |
-|      1 |      2 | Step   |
-|      1 |      3 | Reward |
-|      1 |      4 | Score  |
+The dump file contains a record for each step.
+
+| Length | Offset | Field   |
+|-------:|-------:|---------|
+|      1 |      1 | Epoch   |
+|      1 |      2 | Step id |
+|      1 |      3 | Reward  |
+|      1 |      4 | Score   |
 
 ### Trace File Format
+
+The trace file contains a record for each step.
 
 | Length | Offset | Field                  |
 |-------:|-------:|------------------------|

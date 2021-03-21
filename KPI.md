@@ -1,4 +1,5 @@
 When activated by configuration, the application generates kpi file that is used to analyse the learning behavior of agent.
+The file has a record for each lerning interaction and may or not include the planning interaction depending on run configuration.
 The file has CSV format with the following structure.
 
 ### KPIs File for Policy Actor Agent
