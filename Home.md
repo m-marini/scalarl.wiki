@@ -225,15 +225,18 @@ If we run out of fuel we have flown for 270 steps.
 
 At a minimum reward of -0.1 units per step and a maximum reward of -1 per steps the total return is between -27 and -270 units.
 
-We want to penalize the distance from platform to have a minumim return of -360 (doubled minimum return of crashing out of platform) at a distance from platform of 10m and -3600 at a distance of 100m. So the reward should be 333 (-360-(-27)) at 10m and 3573 at 100m.
+We want to penalize the distance from platform and the altitude to have a minumim return of -360 (doubled minimum return of crashing out of platform) at a distance from platform of 0m and height of 0 m and -3600 at a distance of 100m plus -3600 at an altitude of 150m.
+
+The reward should be 333 (-360-(-27)) at a distance of 10m and altitude of 0m and 3573 at distance of 100m amd 3600 at altutde of 150m.
 
 The totol return will be between -360 and -3870 (-270-3600) units.
 
 The parameter vector will be
 ```yaml
     outOfFuel:
-      base: 27       # (-333 - (-36*10))
-      distance: -36  # (-3573 + 333) / (100 - 90)
+      base: -333     # -360 -(-27)
+      distance: -36  # 3600 / 100
+      height: -24    # 3600 / 150
 ```
 
 ### Out of range reward
@@ -244,7 +247,7 @@ Running vertically at 6 m/s it takes 8.3 (50 / 6) seconds equivalent to 33 steps
 At a minimal reward of -0.1 units per step the minimum return is -3.3 units
 The maximum time to exit from area is the automony of 270 steps that at a maximum reward of 1 units per steps has a return of -270 units.
 
-We want to penalize the distance from platform to have a minimum return of -500 unit at a distance of 0 and 5000 unit at distance of 100 m.
+We want to penalize the distance from platform and the altitude to have a minimum return of -500 unit at a distance of 0m and 5000 unit at distance of 100 m.
 
 The reward should be -497 (-500 - (-3)) at distance 0 and -4997 (-5000 - 3) at distance 100 m.
 
