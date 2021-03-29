@@ -173,15 +173,15 @@ Let's define an ordering for the bad cases from the less worse to the worst
 - OutOfFuel
 - OutOfRange
 
-In case of crashing on platform we penlize the exceeding speed by adding a reward of 0 if no exceeding speed and rewards of 400 units in case of vertical exeeceding speed of -4m/s (max speed - optimal) and 450 units in case of horizontal exeeceding speed of 2m/s.
-The totol return will be between -45 and -445 units.
+In case of crashing on platform we penlize the exceeding speed by adding a reward of 0 if no exceeding speed and rewards equal to the minimum return of flying states of -45 units in case of vertical exeeceding speed of -4m/s (max speed - optimal) and -45 units in case of horizontal exeeceding speed of 2m/s.
+The totol return will be between -45 and -104 (-59 - 45) units.
 
 The parameter vector will be
 ```yaml
     hCrashedOnPlatform:
-      hspeed: -200
+      hspeed: -22.5
     vCrashedOnPlatform:
-      vspeed: -100
+      vspeed: -12.25
 ```
 
 ### Landing out of platform reward
