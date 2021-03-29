@@ -186,19 +186,21 @@ The parameter vector will be
 
 ### Landing out of platform reward
 
-The fast way to reach the land is to fall at maximum vartical speed of -6 m/s so the minimum time to reach the land at the minimu starting heihgt of 80m ad is 13 seconds equivalent to 52 steps.
+The fast way to reach the land is to fall at maximum vartical speed of -6 m/s so the minimum time to reach the land at the minimum starting heihgt of 80m ad is 13 seconds equivalent to 52 steps.
 The longer way to reach the land is to use all the fuels equivalent to 270 steps.
 At a minimum reward of 0.1 units per step and at a maximum reward of -1 unit per step, the final return can be estimated between to -5.2 (52*-0.1) and -270 (270 * -1) units.
 
-In case of landing out of platform we penlize the locations far away the platform in order to have  a minimum return of -90 (the doubled minimum return in case of crash on platform) when the location is 10m far away and -900 unit when the location is 100m away the platform.
+In case of landing out of platform we penlize the locations far away the platform in order to have a minimum return equal to the flying states return -45 units when the location is 10m far away and -90 units when the location is 100m away the platform.
 
-The return should be between -90 and -1170 (-900-270) units.
+The reward should be -40 (-45 - -5) at 10m and -85 (-90--5) at 100m
+
+The return is between -45 and -355 (-85-270) units. 
 
 The parameter vector will be
 ```yaml
     landedOutOfPlatform:
-      base: 5       # -90 - (-5 -90)
-      distance: -9  # -(900 - 90) / (100 - 10)
+      base: -35       # (-40 - -0.5 * 10)
+      distance: -0.5  # -(85 - 40) / (100 - 10)
 ```
 
 ### Crashing out of platform reward
