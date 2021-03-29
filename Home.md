@@ -205,6 +205,12 @@ The parameter vector will be
 
 ### Crashing out of platform reward
 
+
+---
+>
+> _Return to be normalized to the equivalent flying states return_
+---
+
 In case of crash out of platform we penalize the distance from the platform as in the landing out of platform and add an additional reward of -90 (the minimum return of landing out of platform) in case of no exceeding speed and -900 in case of maximum exceeding speed.
 
 The totol return will be between -180 (-90-90) and -2070 (-1170-900) units.
@@ -222,6 +228,11 @@ The parameter vector will be
 ```
 
 ### Out of fuel reward
+
+---
+>
+> _Return to be normalized to the equivalent flying states return_
+---
 
 If we run out of fuel we have flown for 270 steps.
 
@@ -242,6 +253,11 @@ The parameter vector will be
 ```
 
 ### Out of range reward
+
+---
+>
+> _Return to be normalized to the equivalent flying states return_
+---
 
 The fastest case to run out of range is to fly faster to boundary area when the shuttle is nearest the boundary horizontally at 400 m (500 - 100) or verticaly at 50m (150 - 100).
 Running horizontaly at 3 m/s it takes 133 seconds (400 / 3) seconds exceeding the fuel autonomy so it cannot be possible.
