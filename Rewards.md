@@ -43,7 +43,6 @@ The reward is composed by:
 - `avh(s)` a non positive value depending on horizontal speed exceeding the optimal horizontal speed
 - `avz(s)` a non positive value depending on absolute difference between vertical speed and optimal speed.
 
-
 ### Flying reward
 
 In flying condition we want a base negative reward of -0.1 units when the shuttle fly toward the platform and a reward of -1 unit if it flies in the opposite direction.
@@ -78,26 +77,35 @@ The total return should be between 1 (60-59) and 55 (60-5) units.
 
 ### Crashing on platform reward
 
-Let's order the final bad states:
+Let's order the final bad states by severity:
 
 
-|States|
-|------|
-|HCrashedOnPlatform, VCrashedOnPlatform|
-| LandedOutOfPlatform|
-| VCrashedOutOfPlatform, HCrashedOutOfPlatform|
-| OutOfFuel|
-| OutOfRange|
+|States| Severity |
+|------|----------|
+| HCrashedOnPlatform, VCrashedOnPlatform | Low |
+| LandedOutOfPlatform| ... |
+| VCrashedOutOfPlatform, HCrashedOutOfPlatform| ... |
+| OutOfFuel| ... |
+| OutOfRange| High |
 
-In case of crashing on platform we penlize the exceeding speed by adding a reward of 0 if no exceeding speed and rewards equal to the minimum return of flying states of -45 units in case of vertical exeeceding speed of -4m/s (max speed - optimal) and -45 units in case of horizontal exeeceding speed of 2m/s.
-The totol return will be between -45 and -104 (-59 - 45) units.
+In case of crashing on platform we penlize the exceeding speed.
+
+Let's consider the return of best flying cases the (-19 ... -5)
+
+We would like that the final return for such cases and no vertical exeeding be shifted to the maximuom of -1 units ( -15 ... -1) and we want and additioan penalty in case of exceeding speed equivalent to the mimunm value (-15).
+
+The final reward therfore should be -4 for no exceeding speed and -15 for the maximum exceeding speed.
+
+The final reward for the worst case is -73 (-58-15): the worst flying return (-59) plus the worst exceeding speed case (-15) 
 
 The parameter vector will be
 ```yaml
     hCrashedOnPlatform:
-      hspeed: -22.5
+      base: -4
+      hspeed: -5.5 # -(15-4) / 2
     vCrashedOnPlatform:
-      vspeed: -12.25
+      base: -4
+      vspeed: -2.75  # -(15-4) / 4
 ```
 
 ### Landing out of platform reward
