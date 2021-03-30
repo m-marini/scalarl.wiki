@@ -97,13 +97,13 @@ The final reward therefore should be 4 for no exceeding speed and -10 for the ma
 
 The final returns are
 
-|                           |                         | Return |
-|---------------------------|-------------------------|--------|
-| no exceeding speed (4)    | Shortest best path (-5) | -1     |
-| no exceeding speed (4)    | Longest best path (-19) | -15    |
-| max exceeding speed (-10) | Shortest best path (-5) | -15    |
-| max exceeding speed (-10) | Longest best path (-19) | -29    |
-| max exceeding speed (-10) | Worst path (-19)        | -69    |
+| Flying return           | Crash reward              | Return |
+|-------------------------|---------------------------|--------|
+| Shortest best path (-5) | No exceeding speed (4)    | -1     |
+| Longest best path (-19) | No exceeding speed (4)    | -15    |
+| Shortest best path (-5) | Max exceeding speed (-10) | -15    |
+| Longest best path (-19) | Max exceeding speed (-10) | -29    |
+| Worst path (-19)        | Max exceeding speed (-10) | -69    |
 
 The parameter vector will be
 ```yaml
