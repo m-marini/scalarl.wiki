@@ -91,20 +91,28 @@ In case of crashing on platform we penlize the exceeding speed.
 
 Let's consider the return of best flying cases the (-19 ... -5)
 
-We would like that the final return for such cases and no vertical exeeding be shifted to the maximuom of -1 units ( -15 ... -1) and we want and additioan penalty in case of exceeding speed equivalent to the mimunm value (-15).
+We would like that the final return for such cases and no vertical exeeding be shifted to the maximuom of -1 units ( -15 ... -1) and we want and additional penalty in case of exceeding speed of -10 units.
 
-The final reward therefore should be -4 for no exceeding speed and -15 for the maximum exceeding speed.
+The final reward therefore should be 4 for no exceeding speed and -10 for the maximum exceeding speed with a range of 14 units.
 
-The final return for the worst case is -73 (-58-15): the worst flying return (-59) plus the worst exceeding speed case (-15) 
+The final returns are
+
+|                     |                    | Return       |
+|---------------------|--------------------|--------------|
+| no exceeding speed  | Shortest best path | -1 (-5+4)    |
+| no exceeding speed  | Longest best path  | -15 (-19+4)  |
+| max exceeding speed | Shortest best path | -15 (-5-10)  |
+| max exceeding speed | Longest best path  | -29 (-19-10) |
+| max exceeding speed | Worst path         | -69 (-59-10) |
 
 The parameter vector will be
 ```yaml
     hCrashedOnPlatform:
-      base: -4
-      hspeed: -5.5 # -(15-4) / 2
+      base: 4
+      hspeed: -7 # -14 / 2
     vCrashedOnPlatform:
-      base: -4
-      vspeed: -2.75  # -(15-4) / 4
+      base: 4
+      vspeed: -3.5  # -14 / 4
 ```
 
 ### Landing out of platform reward
