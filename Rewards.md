@@ -206,8 +206,8 @@ Summarizing the final returns are
 |----------------------------------------------|---------------|---------------|----------------|
 | Flying                                       |           -19 |            -5 |            -59 |
 | Landed                                       |            41 |            55 |              1 |
-| HCrashedOnPlatform, VCrashedOnPlatform       |           -15 |            -4 |            -73 | 
+| HCrashedOnPlatform, VCrashedOnPlatform       |           -15 |            -1 |            -73 | 
 | LandedOutOfPlatform                          |                 
 | VCrashedOutOfPlatform, HCrashedOutOfPlatform |
 | OutOfFuel|
-| OutOfRange| High |
+| OutOfRange|
