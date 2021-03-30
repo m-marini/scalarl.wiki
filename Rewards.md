@@ -42,3 +42,146 @@ The reward is composed by:
 - `az(s)` a non positive value depending on height,
 - `avh(s)` a non positive value depending on horizontal speed exceeding the optimal horizontal speed
 - `avz(s)` a non positive value depending on absolute difference between vertical speed and optimal speed.
+
+
+### Flying reward
+
+In flying condition we want a base negative reward of -0.1 units when the shuttle fly toward the platform and a reward of -1 unit if it fly in the opposite direction therefore we define the parameter vector as
+```yaml
+    flying:
+      base: -0.55
+      direction: 0.45
+```
+
+When the shuttle starts from the nearest location it is at 80 meter vertically over the platform and at a vertical speed of -6 m/s it takes about 13 seconds to land equivalent to 50 steps.
+When the shuttle starts from the farhest location it is at 141 meters far away the platform and at a speed of 3 m/s it takes about 47 seconds to reach the platform equivalent to about 190 steps.
+The total undisconted return should be between -5 and -19 units.
+
+Adding a contingency of about 20 seconds to allow the approaching and landing maneuvers equivalent to 80 steps and supposing the the reward during this phase be -0.5 (the midlle value in the range) we should have additional -40 units on the return.
+In total we need an autonomy of 67 seconds equivalent to 270 steps.
+
+The total return should be between -45 and -59 units
+
+### Landed reward
+
+In landed state we define to have at least +1 return so the parameter vector is
+
+The total return should be between 1 and 15
+
+```yaml
+    landed:
+      base: 60
+```
+
+### Crashing on platform reward
+
+Let's define an ordering for the bad cases from the less worse to the worst
+
+- HCrashedOnPlatform, VCrashedOnPlatform
+- LandedOutOfPlatform
+- VCrashedOutOfPlatform, HCrashedOutOfPlatform
+- OutOfFuel
+- OutOfRange
+
+In case of crashing on platform we penlize the exceeding speed by adding a reward of 0 if no exceeding speed and rewards equal to the minimum return of flying states of -45 units in case of vertical exeeceding speed of -4m/s (max speed - optimal) and -45 units in case of horizontal exeeceding speed of 2m/s.
+The totol return will be between -45 and -104 (-59 - 45) units.
+
+The parameter vector will be
+```yaml
+    hCrashedOnPlatform:
+      hspeed: -22.5
+    vCrashedOnPlatform:
+      vspeed: -12.25
+```
+
+### Landing out of platform reward
+
+The fast way to reach the land is to fall at maximum vartical speed of -6 m/s so the minimum time to reach the land at the minimum starting heihgt of 80m ad is 13 seconds equivalent to 52 steps.
+The longer way to reach the land is to use all the fuels equivalent to 270 steps.
+At a minimum reward of 0.1 units per step and at a maximum reward of -1 unit per step, the final return can be estimated between to -5.2 (52*-0.1) and -270 (270 * -1) units.
+
+In case of landing out of platform we penlize the locations far away the platform in order to have a minimum return equal to the flying states return -45 units when the location is 10m far away and -90 units when the location is 100m away the platform.
+
+The reward should be -40 (-45 - -5) at 10m and -85 (-90--5) at 100m
+
+The return is between -45 and -355 (-85-270) units. 
+
+The parameter vector will be
+```yaml
+    landedOutOfPlatform:
+      base: -35       # (-40 - -0.5 * 10)
+      distance: -0.5  # -(85 - 40) / (100 - 10)
+```
+
+### Crashing out of platform reward
+
+
+---
+>
+> _Return to be normalized to the equivalent flying states return_
+---
+
+In case of crash out of platform we penalize the distance from the platform as in the landing out of platform and add an additional reward of -90 (the minimum return of landing out of platform) in case of no exceeding speed and -900 in case of maximum exceeding speed.
+
+The totol return will be between -180 (-90-90) and -2070 (-1170-900) units.
+
+The parameter vector will be
+```yaml
+    hCrashedOutOfPlatform:
+      base: -85     # -90 - (-5 -90) + -90
+      distance: -9  # -(900 - 90) / (100 - 10)
+      hspeed: -405  # -(900-90) / 2
+    vCrashedOutOfPlatform:
+      base: -85     # -90 - (-5 -90) + -90
+      distance: -9  # -(900 - 90) / (100 - 10)
+      vspeed: -202  # -(900-90) / 4
+```
+
+### Out of fuel reward
+
+---
+>
+> _Return to be normalized to the equivalent flying states return_
+---
+
+If we run out of fuel we have flown for 270 steps.
+
+At a minimum reward of -0.1 units per step and a maximum reward of -1 per steps the total return is between -27 and -270 units.
+
+We want to penalize the distance from platform and the altitude to have a minumim return of -360 (doubled minimum return of crashing out of platform) at a distance from platform of 0m and height of 0 m and -3600 at a distance of 100m plus -3600 at an altitude of 150m.
+
+The reward should be 333 (-360-(-27)) at a distance of 10m and altitude of 0m and 3573 at distance of 100m amd 3600 at altutde of 150m.
+
+The totol return will be between -360 and -3870 (-270-3600) units.
+
+The parameter vector will be
+```yaml
+    outOfFuel:
+      base: -333     # -360 -(-27)
+      distance: -36  # 3600 / 100
+      height: -24    # 3600 / 150
+```
+
+### Out of range reward
+
+---
+>
+> _Return to be normalized to the equivalent flying states return_
+---
+
+The fastest case to run out of range is to fly faster to boundary area when the shuttle is nearest the boundary horizontally at 400 m (500 - 100) or verticaly at 50m (150 - 100).
+Running horizontaly at 3 m/s it takes 133 seconds (400 / 3) seconds exceeding the fuel autonomy so it cannot be possible.
+Running vertically at 6 m/s it takes 8.3 (50 / 6) seconds equivalent to 33 steps.
+At a minimal reward of -0.1 units per step the minimum return is -3.3 units
+The maximum time to exit from area is the automony of 270 steps that at a maximum reward of 1 units per steps has a return of -270 units.
+
+We want to penalize the distance from platform and the altitude to have a minimum return of -500 unit at a distance of 0m and 5000 unit at distance of 100 m.
+
+The reward should be -497 (-500 - (-3)) at distance 0 and -4997 (-5000 - 3) at distance 100 m.
+
+The parameter vector will be
+```yaml
+    outOfRange:
+      base: -497
+      distance: -45  # (-5000 - (-500)) / 100
+```
