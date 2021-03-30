@@ -52,10 +52,10 @@ When the shuttle starts from the farhest location it is at 141 meters far away t
 
 In the best cases the total return is between -19 and -5 units
 
-Adding a contingency of about 20 seconds to allow the approaching and landing maneuvers equivalent to 80 steps and supposing the the reward during this phase be -0.5 (the midlle value in the range) we should have an additional return of -40 units.
-In total we need an autonomy of 67 seconds equivalent to 270 steps.
+Adding a contingency of about 30% to allow the approaching and landing maneuvers equivalent to about 60 steps and supposing the the reward during this phase be -0.5 (the midlle value in the range) we should have an additional return of about -30 units.
+In total we need an autonomy of 250 (60+190)
 
-The worst case the total return is -59 (-19 -40) units
+The worst case the total return is -49 (-19 -30) units
 
 The parameter vector is
 ```yaml
@@ -103,7 +103,7 @@ The final returns are
 | Longest best path (-19) | No exceeding speed (4)    | -15    |
 | Shortest best path (-5) | Max exceeding speed (-10) | -15    |
 | Longest best path (-19) | Max exceeding speed (-10) | -29    |
-| Worst path (-19)        | Max exceeding speed (-10) | -69    |
+| Worst path (-49)        | Max exceeding speed (-10) | -59    |
 
 The parameter vector will be
 ```yaml
@@ -117,21 +117,28 @@ The parameter vector will be
 
 ### Landing out of platform reward
 
-The fast way to reach the land is to fall at maximum vartical speed of -6 m/s so the minimum time to reach the land at the minimum starting heihgt of 80m ad is 13 seconds equivalent to 52 steps.
-The longer way to reach the land is to use all the fuels equivalent to 270 steps.
-At a minimum reward of 0.1 units per step and at a maximum reward of -1 unit per step, the final return can be estimated between to -5.2 (52*-0.1) and -270 (270 * -1) units.
+In case of landing out of platform we penlize the locations as far away from the platform.
 
-In case of landing out of platform we penlize the locations far away the platform in order to have a minimum return equal to the flying states return -45 units when the location is 10m far away and -90 units when the location is 100m away the platform.
+We need to compute the fastest and longest flying path to land out of platform.
 
-The reward should be -40 (-45 - -5) at 10m and -85 (-90--5) at 100m
+The fast way to reach the land is to descend at maximum vertical speed of 6 m/s so the minimum time to reach the land at the lowest starting height of 80 m is 13 seconds equivalent to 52 steps.
+The longest way to reach the land is to use all the available fuel equivalent to 250 steps.
+At a minimum reward of 0.1 units per step and at a maximum reward of -1 unit per step, the final return can be estimated between to -5.2 (52*-0.1) and -250 (250 * -1) units.
 
-The return is between -45 and -355 (-85-270) units. 
+We define the return as in following table
+
+| Flying return       | Landing reward by distance | Return |
+|---------------------|----------------------------|--------|
+| Shortest path (-5)  | 10m (3)                    | -2     |
+| Shortest path (-5)  | 100m (-5)                  | -16    |
+| Longest path (-250) | 10m (4)                    | -246   |
+| Longest path (-250) | 10m (-5)                   | -255   |
 
 The parameter vector will be
 ```yaml
     landedOutOfPlatform:
-      base: -35       # (-40 - -0.5 * 10)
-      distance: -0.5  # -(85 - 40) / (100 - 10)
+      base: 5       # (4 - -0.1 * 10)
+      distance: -0.1  # (-5 -4) / (100 - 10)
 ```
 
 ### Crashing out of platform reward
