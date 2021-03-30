@@ -79,7 +79,6 @@ The total return should be between 1 (60-59) and 55 (60-5) units.
 
 Let's order the final bad states by severity:
 
-
 |States| Severity |
 |------|----------|
 | HCrashedOnPlatform, VCrashedOnPlatform | Low |
@@ -94,9 +93,9 @@ Let's consider the return of best flying cases the (-19 ... -5)
 
 We would like that the final return for such cases and no vertical exeeding be shifted to the maximuom of -1 units ( -15 ... -1) and we want and additioan penalty in case of exceeding speed equivalent to the mimunm value (-15).
 
-The final reward therfore should be -4 for no exceeding speed and -15 for the maximum exceeding speed.
+The final reward therefore should be -4 for no exceeding speed and -15 for the maximum exceeding speed.
 
-The final reward for the worst case is -73 (-58-15): the worst flying return (-59) plus the worst exceeding speed case (-15) 
+The final return for the worst case is -73 (-58-15): the worst flying return (-59) plus the worst exceeding speed case (-15) 
 
 The parameter vector will be
 ```yaml
@@ -199,3 +198,16 @@ The parameter vector will be
       base: -497
       distance: -45  # (-5000 - (-500)) / 100
 ```
+
+Summarizing the final returns are
+
+
+|States                                        | min best case | max best case | min worst case |
+|----------------------------------------------|---------------|---------------|----------------|
+| Flying                                       |           -19 |            -5 |            -59 |
+| Landed                                       |            41 |            55 |              1 |
+| HCrashedOnPlatform, VCrashedOnPlatform       |           -15 |            -4 |            -73 | 
+| LandedOutOfPlatform                          |                 
+| VCrashedOutOfPlatform, HCrashedOutOfPlatform |
+| OutOfFuel|
+| OutOfRange| High |
