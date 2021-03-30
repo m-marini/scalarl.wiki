@@ -26,7 +26,7 @@ v0 = (vmin + vmax) / 2
 dv = (vmax - vmin) / 2
 ```
 
-For each state $ s $ we define the reward as
+For each state _s_ we define the reward as
 ```
 R = fs(r, v)
 R = gs(rho, rh, z, dvh, dvz)
@@ -46,27 +46,30 @@ The reward is composed by:
 
 ### Flying reward
 
-In flying condition we want a base negative reward of -0.1 units when the shuttle fly toward the platform and a reward of -1 unit if it fly in the opposite direction therefore we define the parameter vector as
+In flying condition we want a base negative reward of -0.1 units when the shuttle fly toward the platform and a reward of -1 unit if it flies in the opposite direction.
+
+When the shuttle starts from the nearest location it is at 80 meter vertically over the platform and at a vertical speed of 6 m/s it takes about 13 seconds to land, equivalent to 50 steps.
+When the shuttle starts from the farhest location it is at 141 meters far away the platform and at a horizontal speed of 3 m/s it takes about 47 seconds to reach the platform equivalent to about 190 steps.
+
+In the best cases the total return is between -19 and -5 units
+
+Adding a contingency of about 20 seconds to allow the approaching and landing maneuvers equivalent to 80 steps and supposing the the reward during this phase be -0.5 (the midlle value in the range) we should have an additional return of -40 units.
+In total we need an autonomy of 67 seconds equivalent to 270 steps.
+
+The worst case the total return is -59 (-19 -40) units
+
+The parameter vector is
 ```yaml
     flying:
       base: -0.55
       direction: 0.45
 ```
 
-When the shuttle starts from the nearest location it is at 80 meter vertically over the platform and at a vertical speed of -6 m/s it takes about 13 seconds to land equivalent to 50 steps.
-When the shuttle starts from the farhest location it is at 141 meters far away the platform and at a speed of 3 m/s it takes about 47 seconds to reach the platform equivalent to about 190 steps.
-The total undisconted return should be between -5 and -19 units.
-
-Adding a contingency of about 20 seconds to allow the approaching and landing maneuvers equivalent to 80 steps and supposing the the reward during this phase be -0.5 (the midlle value in the range) we should have additional -40 units on the return.
-In total we need an autonomy of 67 seconds equivalent to 270 steps.
-
-The total return should be between -45 and -59 units
-
 ### Landed reward
 
-In landed state we define to have at least +1 return so the parameter vector is
+In landed state we define to have at least a final return of 1 unit. The reward therfore should be 60.
 
-The total return should be between 1 and 15
+The total return should be between 1 (60-59) and 55 (60-5) units.
 
 ```yaml
     landed:
@@ -75,13 +78,16 @@ The total return should be between 1 and 15
 
 ### Crashing on platform reward
 
-Let's define an ordering for the bad cases from the less worse to the worst
+Let's order the final bad states:
 
-- HCrashedOnPlatform, VCrashedOnPlatform
-- LandedOutOfPlatform
-- VCrashedOutOfPlatform, HCrashedOutOfPlatform
-- OutOfFuel
-- OutOfRange
+
+|States|
+|------|
+|HCrashedOnPlatform, VCrashedOnPlatform|
+| LandedOutOfPlatform|
+| VCrashedOutOfPlatform, HCrashedOutOfPlatform|
+| OutOfFuel|
+| OutOfRange|
 
 In case of crashing on platform we penlize the exceeding speed by adding a reward of 0 if no exceeding speed and rewards equal to the minimum return of flying states of -45 units in case of vertical exeeceding speed of -4m/s (max speed - optimal) and -45 units in case of horizontal exeeceding speed of 2m/s.
 The totol return will be between -45 and -104 (-59 - 45) units.
