@@ -103,13 +103,13 @@ The final reward therefore should be 4 for no exceeding speed and -10 for the ma
 
 The final returns are
 
-| Flying return           | Crash reward              | Return |
-|-------------------------|---------------------------|--------|
-| Shortest best path (-5) | No exceeding speed (4)    | -1     |
-| Longest best path (-19) | No exceeding speed (4)    | -15    |
-| Shortest best path (-5) | Max exceeding speed (-10) | -15    |
-| Longest best path (-19) | Max exceeding speed (-10) | -29    |
-| Worst path (-49)        | Max exceeding speed (-10) | -59    |
+| Flying return           | Crash reward              | Base reward | Return |
+|-------------------------|---------------------------|-------------|--------|
+| Shortest best path (-5) | No exceeding speed (0)    | 4           | -1     |
+| Longest best path (-19) | No exceeding speed (0)    | 4           | -15    |
+| Shortest best path (-5) | Max exceeding speed (-14) | 4           | -15    |
+| Longest best path (-19) | Max exceeding speed (-14) | 4           | -29    |
+| Worst path (-49)        | Max exceeding speed (-14) | 4           | -59    |
 
 The parameter vector will be
 ```yaml
@@ -132,12 +132,12 @@ The longest way to reach the land is to use all the available fuel.
 
 We define the return as in following table
 
-| Flying return      | Landing reward by distance | Return |
-|--------------------|----------------------------|--------|
-| Shortest path (-5) | 10m (-24)                  | -29    |
-| Shortest path (-5) | 100m (-51)                 | -56    |
-| Longest path (-49) | 10m (-24)                  | -73    |
-| Longest path (-49) | 10m (-51)                  | -100   |
+| Flying return      | Landing reward by distance | Base reward | Return |
+|--------------------|----------------------------|-------------|--------|
+| Shortest path (-5) | 10m (-3)                   | -21         | -29    |
+| Shortest path (-5) | 100m (-30)                 | -21         | -56    |
+| Longest path (-49) | 10m (-3)                   | -21         | -73    |
+| Longest path (-49) | 100m (-30)                 | -21         | -100   |
 
 The parameter vector will be
 ```yaml
@@ -148,25 +148,31 @@ The parameter vector will be
 
 ### Crashing out of platform reward
 
----
->
-> _Return to be normalized to the equivalent flying states return_
----
+In case of crash out of platform we penalize the distance from the platform and the extceeding speed.
 
-In case of crash out of platform we penalize the distance from the platform as in the landing out of platform and add an additional reward of -90 (the minimum return of landing out of platform) in case of no exceeding speed and -900 in case of maximum exceeding speed.
+The returns will be
 
-The totol return will be between -180 (-90-90) and -2070 (-1170-900) units.
+| Flying return      | Landing reward by distance | Exceeding speed reward | Base | Return |
+|--------------------|----------------------------|------------------------|------|--------|
+| Shortest path (-5) | 10m (-3)                   | none (0)               | -48  | ​-56    |
+| Shortest path (-5) | 10m (-3)                   | maximum (-30)          | -48  | ​-86    |
+| Shortest path (-5) | 100m (-30)                 | none (0)               | -48  | -83    |
+| Shortest path (-5) | 100m (-30)                 | maximum (-30)          | -48  | -113   |
+| Longest path (-49) | 10m (-3)                   | none (0)               | -48  | -100   |
+| Longest path (-49) | 10m (-3)                   | maximum (-30)          | -48  | -130   |
+| Longest path (-49) | 100m (-30)                 | none (0)               | -48  | -127   |
+| Longest path (-49) | 100m (-30)                 | maximum (-30)          | -48  | -157   |
 
 The parameter vector will be
 ```yaml
     hCrashedOutOfPlatform:
-      base: -85     # -90 - (-5 -90) + -90
-      distance: -9  # -(900 - 90) / (100 - 10)
-      hspeed: -405  # -(900-90) / 2
+      base: -48
+      distance: -0.3 # -(30-3) / (100 - 10)
+      hspeed: -15    # -30 / 2
     vCrashedOutOfPlatform:
-      base: -85     # -90 - (-5 -90) + -90
-      distance: -9  # -(900 - 90) / (100 - 10)
-      vspeed: -202  # -(900-90) / 4
+      base: -48
+      distance: -0.3 # -(900 - 90) / (100 - 10)
+      vspeed: -7.5   # -30 / 4
 ```
 
 ### Out of fuel reward
