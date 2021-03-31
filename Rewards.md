@@ -57,6 +57,12 @@ In total we need an autonomy of 250 (60+190)
 
 The worst case the total return is -49 (-19 -30) units
 
+| Flying return         | Return |
+|-----------------------|--------|
+| Shortest best path    | -5     |
+| Longest best path     | -19    |
+| Full fuel consumption | -49    |
+
 The parameter vector is
 ```yaml
     flying:
@@ -79,13 +85,13 @@ The total return should be between 1 (60-59) and 55 (60-5) units.
 
 Let's order the final bad states by severity:
 
-|States| Severity |
-|------|----------|
-| HCrashedOnPlatform, VCrashedOnPlatform | Low |
-| LandedOutOfPlatform| ... |
-| VCrashedOutOfPlatform, HCrashedOutOfPlatform| ... |
-| OutOfFuel| ... |
-| OutOfRange| High |
+| States                                       | Severity |
+|----------------------------------------------|----------|
+| HCrashedOnPlatform, VCrashedOnPlatform       | Low      |
+| LandedOutOfPlatform                          | ...      |
+| VCrashedOutOfPlatform, HCrashedOutOfPlatform | ...      |
+| OutOfFuel                                    | ...      |
+| OutOfRange                                   | High     |
 
 In case of crashing on platform we penlize the exceeding speed.
 
@@ -127,22 +133,21 @@ At a minimum reward of 0.1 units per step and at a maximum reward of -1 unit per
 
 We define the return as in following table
 
-| Flying return       | Landing reward by distance | Return |
-|---------------------|----------------------------|--------|
-| Shortest path (-5)  | 10m (3)                    | -2     |
-| Shortest path (-5)  | 100m (-5)                  | -16    |
-| Longest path (-250) | 10m (4)                    | -246   |
-| Longest path (-250) | 10m (-5)                   | -255   |
+| Flying return      | Landing reward by distance | Return |
+|--------------------|----------------------------|--------|
+| Shortest path (-5) | 10m (-24)                  | -29    |
+| Shortest path (-5) | 100m (-51)                 | -56    |
+| Longest path (-49) | 10m (-24)                  | -73    |
+| Longest path (-49) | 10m (-53)                  | -102   |
 
 The parameter vector will be
 ```yaml
     landedOutOfPlatform:
-      base: 5       # (4 - -0.1 * 10)
-      distance: -0.1  # (-5 -4) / (100 - 10)
+      base: -21       # (-24 - -0.3 * 10)
+      distance: -0.3  # (-56 - -29) / (100 - 10) = 27/90
 ```
 
 ### Crashing out of platform reward
-
 
 ---
 >
