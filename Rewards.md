@@ -245,15 +245,15 @@ The parameter vector will be
 
 Summarizing the final returns are
 
-|States                                                                   | Return |
-|-------------------------------------------------------------------------|--------|
-| Fastest land                                                            | 55     |                  
-| Slowest land                                                            | 1      |                  
-| Shortest crash on platform, no exceeding speed                          | -1     |
-| Longest crash on platform, max exceeding speed                          | -29    |
-| Shortest land out of platform, 10m from platform                        | -29    |
-| Shortest land out of platform, 100m from platform                       | -73    |
-| Shortest crash out of platform, 10m from platform, no exceeding speed   | -73    |
+|States                                                                   |    |   |    |     |     |
+|-------------------------------------------------------------------------|----|---|----|-----|-----|
+| Fastest land                                                            | 55 |   |    |     |            
+| Slowest land                                                            |    | 1 |    |     |            
+| Shortest crash on platform, no exceeding speed                          |    |   | -1 |     |
+| Longest crash on platform, max exceeding speed                          |    |   |    | -29 |
+| Shortest land out of platform, 10m from platform                        |    |   |    | -29 |
+| Shortest land out of platform, 100m from platform                       |    |   |    |     | -73 |
+| Shortest crash out of platform, 10m from platform, no exceeding speed   |    |   |    |     | -73 |
 | Shortest crash out of platform, 100m from platform, max exceeding speed |        |
 | Out of fuel, 10m from platform,  0m height                              |        |
 | Out of fuel, 100m from platform,  100m height                           |        |
