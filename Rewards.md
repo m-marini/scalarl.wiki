@@ -247,8 +247,8 @@ Summarizing the final returns are
 
 |States                                                                   | Return |
 |-------------------------------------------------------------------------|--------|
-| Land max                                                                | 55     |                  
-| Land min                                                                | 1      |                  
+| Fastest land                                                            | 55     |                  
+| Slowest land                                                            | 1      |                  
 | Shortest crash on platform, no exceeding speed                          | -1     |
 | Longest crash on platform, max exceeding speed                          | -29    |
 | Shortest land out of platform, 10m from platform                        | -29    |
