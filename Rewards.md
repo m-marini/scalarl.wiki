@@ -245,11 +245,17 @@ The parameter vector will be
 
 Summarizing the final returns are
 
-|States                                                     | Return |
-|-----------------------------------------------------------|--------|
-| Landed Max                                                | 55     |                  
-| Landed Min                                                | 1      |                  
-| Shortest crash on platform, no exceeding speed            | -1     |
-| Longest crash on platform, max exceeding speed            | -29    |
-| Landed out of platform, shortest path, 10m from platform  | -29    |
-| Landed out of platform, shortest path, 100m from platform |        |
+|States                                                                   | Return |
+|-------------------------------------------------------------------------|--------|
+| Land max                                                                | 55     |                  
+| Land min                                                                | 1      |                  
+| Shortest crash on platform, no exceeding speed                          | -1     |
+| Longest crash on platform, max exceeding speed                          | -29    |
+| Shortest land out of platform, 10m from platform                        | -29    |
+| Shortest land out of platform, 100m from platform                       | -73    |
+| Shortest crash out of platform, 10m from platform, no exceeding speed   | -73    |
+| Shortest crash out of platform, 100m from platform, max exceeding speed |        |
+| Out of fuel, 10m from platform,  0m height                              |        |
+| Out of fuel, 100m from platform,  100m height                           |        |
+| Out of area, 0m from platform                                           |        |
+| Out of area, 100m from platform                                         |        |
