@@ -107,9 +107,9 @@ The final returns are
 |-------------------------|---------------------------|-------------|--------|
 | Shortest best path (-5) | No exceeding speed (0)    | 4           | -1     |
 | Longest best path (-19) | No exceeding speed (0)    | 4           | -15    |
-| Shortest best path (-5) | Max exceeding speed (-14) | 4           | -15    |
-| Longest best path (-19) | Max exceeding speed (-14) | 4           | -29    |
-| Worst path (-49)        | Max exceeding speed (-14) | 4           | -59    |
+| Shortest best path (-5) | Max exceeding speed (-15) | 4           | -15    |
+| Longest best path (-19) | Max exceeding speed (-15) | 4           | -29    |
+| Worst path (-49)        | Max exceeding speed (-15) | 4           | -59    |
 
 The parameter vector will be
 ```yaml
@@ -130,14 +130,16 @@ We need to compute the fastest and longest flying path to land out of platform.
 The fast way to reach the land is to descend at maximum vertical speed of 6 m/s so the minimum time to reach the land at the lowest starting height of 80 m is 13 seconds equivalent to 52 steps.
 The longest way to reach the land is to use all the available fuel.
 
+We want the maximum return be equal to the return for the longest best path of the previuos status of crashing on the platform at the maximum speed.
+
 We define the return as in following table
 
 | Flying return      | Landing reward by distance | Base reward | Return |
 |--------------------|----------------------------|-------------|--------|
 | Shortest path (-5) | 10m (-3)                   | -21         | -29    |
-| Shortest path (-5) | 100m (-30)                 | -21         | -56    |
 | Longest path (-49) | 10m (-3)                   | -21         | -73    |
-| Longest path (-49) | 100m (-30)                 | -21         | -100   |
+| Shortest path (-5) | 100m (-47)                 | -21         | -73    |
+| Longest path (-49) | 100m (-47)                 | -21         | -100   |
 
 The parameter vector will be
 ```yaml
@@ -149,6 +151,8 @@ The parameter vector will be
 ### Crashing out of platform reward
 
 In case of crash out of platform we penalize the distance from the platform and the extceeding speed.
+
+We want the maximum return be equal to the return for the shortest best path of the previuos status of landing out of platform at the maximum distance.
 
 The returns will be
 
@@ -177,10 +181,24 @@ The parameter vector will be
 
 ### Out of fuel reward
 
----
->
-> _Return to be normalized to the equivalent flying states return_
----
+In case of out of fuel we penalize the distance from the platform and the height from ground.
+
+We need to compute the highest and the lowest return for flying path to run out of fuel.
+To run out of fuel we must fly for the maximum available fuel that is 250 steps.
+At maximum reward of -0.1 units the return is -25 units and at a minimum rewards of -1 units it is -250 units
+
+We want the return at shortest best path at 10m from the platform and 0m height be equal to the return for the shortest best path of the previuos status of crashing out of platform at the same distance and maximum exceeding speed.
+
+The returns will be
+
+| Flying return       | Landing reward by distance | Height     | Base | Return |
+|---------------------|----------------------------|------------|------|--------|
+| Higher return (-25) | 10m (-3)                   | 0m (0)     |      | -86    |
+| Higher return (-25) | 10m (-3)                   | 100m (-30) |      | -86    |
+| Higher return (-25) | 100m (-30)                 | 0m (0) |      |        |
+| Higher return (-25) | 10m (-3)                   | 0m (0) |      | -86    |
+| Higher return (-25) | 100m (-30)                 | 0m (0) |      |        |
+
 
 If we run out of fuel we have flown for 270 steps.
 
@@ -189,6 +207,7 @@ At a minimum reward of -0.1 units per step and a maximum reward of -1 per steps 
 We want to penalize the distance from platform and the altitude to have a minumim return of -360 (doubled minimum return of crashing out of platform) at a distance from platform of 0m and height of 0 m and -3600 at a distance of 100m plus -3600 at an altitude of 150m.
 
 The reward should be 333 (-360-(-27)) at a distance of 10m and altitude of 0m and 3573 at distance of 100m amd 3600 at altutde of 150m.
+
 
 The totol return will be between -360 and -3870 (-270-3600) units.
 
