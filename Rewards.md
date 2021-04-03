@@ -45,23 +45,22 @@ The reward is composed by:
 
 ### Flying reward
 
-In flying condition we want a base negative reward of -0.1 units when the shuttle fly toward the platform and a reward of -1 unit if it flies in the opposite direction.
+In flying condition we  penalize the moving away the platform.
 
-When the shuttle starts from the nearest location it is at 80 meter vertically over the platform and at a vertical speed of 6 m/s it takes about 13 seconds to land, equivalent to 50 steps.
-When the shuttle starts from the farhest location it is at 141 meters far away the platform and at a horizontal speed of 3 m/s it takes about 47 seconds to reach the platform equivalent to about 190 steps.
+When the shuttle flies toward the platform a negative reward of -0.1 units is given on the other side when the shuttle fly opposite the platform a reward of -1 unit is given.
 
-In the best cases the total return is between -19 and -5 units
+The best initial conndition is when the shuttle is vertically above the platform at the minimum hight of 80m.
+At a vertical speed of 6 m/s the shuttle takes about 13 seconds to land, equivalent to 50 steps and a return of -5 (-0.1 * 50) units.
 
-Adding a contingency of about 30% to allow the approaching and landing maneuvers equivalent to about 60 steps and supposing the the reward during this phase be -0.5 (the midlle value in the range as in a spiral descendant trajectory) we should have an additional return of about -30 units.
-In total we need an autonomy of 250 (60+190)
+The worst initial condition is when the shuttole is at (100m,100m) corners at a distance of 141 meters far away the platform.
+At a horizontal speed of 3 m/s it takes about 47 seconds to reach the platform equivalent to about 190 steps and a return of -19 (-0.1 * 190) units.
 
-The worst case the total return is -49 (-19 -30) units
+To compute the fuel necessary to land we add a contingency of 30% equivalent to 60 steps to the maximum landing time to allow the manovers the gives a maximim flying time of 250 (190 * 1.3) steps.
 
 | Flying return         | Return |
 |-----------------------|--------|
 | Shortest best path    | -5     |
 | Longest best path     | -19    |
-| Full fuel consumption | -49    |
 
 The parameter vector is
 ```yaml
