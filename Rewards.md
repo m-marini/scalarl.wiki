@@ -57,10 +57,10 @@ At a horizontal speed of 3 m/s it takes about 47 seconds to reach the platform e
 
 To compute the fuel necessary to land we add a contingency of 30% equivalent to 60 steps to the maximum landing time to allow the manovers the gives a maximim flying time of 250 (190 * 1.3) steps.
 
-| Flying return    | Return |
-|------------------|--------|
-| Shortest path    | -5     |
-| Longest path     | -19    |
+| Flying path | Return |
+|-------------|--------|
+| Shortest    | -5     |
+| Longest     | -19    |
 
 The parameter vector is
 ```yaml
@@ -79,11 +79,11 @@ In landed state we define to have at least a final return of 1 unit. The reward 
 
 The total return should be between 1 (-52 + 53) and 55 (-5 + 52) units.
 
-| Landed return    | Return |
-|------------------|--------|
-| Shortest path    | 47     |
-| Longest path     | 34     |
-| Worst path       | 1      |
+| Landed cases  | Return |
+|---------------|--------|
+| Shortest path | 47     |
+| Longest path  | 34     |
+| Worst path    | 1      |
 
 The parameter vector is
 ```yaml
@@ -105,11 +105,19 @@ Let's order the final bad states by severity:
 
 In case of crashing on platform we penlize the exceeding speed.
 
-Let's consider the return of best flying cases the (-19 ... -5)
+The best case is when the shuttle starts over the platform and land at platform at an exceeding speed near 0 m/s.
+In this case we want the return be -1 unit so the reward must be 4.
 
-We would like that the final return for such cases and no vertical exeeding be shifted to the maximuom of -1 units ( -15 ... -1) and we want and additional penalty in case of exceeding speed of -10 units.
+If the shuttle starts from the farhest position from the platform and land at platform at an exceeding speed near 0 m/s the return is -15 units (-19+4).
 
-The final reward therefore should be 4 for no exceeding speed and -10 for the maximum exceeding speed with a range of 14 units.
+In case of starts over the platform and land at max exceeding speed we want the return -15 units be the same of previous case.
+The rewards range for exceeding speed is -14 units.
+
+If the shuttle starts from the farhest position from the platform and land at platform at max exceeding speed the return is -29 units (-19 + 4 -14).
+
+The land at no exceedeing speed for the flying case is -48 (-52 + 4)
+
+The land at max exceedeing speed for the flying case is -61 (-52 + 4 -14)
 
 The final returns are
 
@@ -119,7 +127,8 @@ The final returns are
 | Longest best path (-19) | No exceeding speed (0)    | 4           | -15    |
 | Shortest best path (-5) | Max exceeding speed (-15) | 4           | -15    |
 | Longest best path (-19) | Max exceeding speed (-15) | 4           | -29    |
-| Worst path (-49)        | Max exceeding speed (-15) | 4           | -59    |
+| Worst path (-49)        | Max exceeding speed (-15) | 4           | -48    |
+| Worst path (-49)        | Max exceeding speed (-15) | 4           | -61    |
 
 The parameter vector will be
 ```yaml
