@@ -57,10 +57,10 @@ At a horizontal speed of 3 m/s it takes about 47 seconds to reach the platform e
 
 To compute the fuel necessary to land we add a contingency of 30% equivalent to 60 steps to the maximum landing time to allow the manovers the gives a maximim flying time of 250 (190 * 1.3) steps.
 
-| Flying return         | Return |
-|-----------------------|--------|
-| Shortest best path    | -5     |
-| Longest best path     | -19    |
+| Flying return    | Return |
+|------------------|--------|
+| Shortest path    | -5     |
+| Longest path     | -19    |
 
 The parameter vector is
 ```yaml
@@ -71,13 +71,17 @@ The parameter vector is
 
 ### Landed reward
 
-In landed state we define to have at least a final return of 1 unit. The reward therfore should be 60.
+The worst case of landing is when the shuttle start at the farhest corner from platform, flies to the platform and usees all the contingency time flying ortogonally the platform in circle.
 
-The total return should be between 1 (60-59) and 55 (60-5) units.
+In such case the flying return is the longhest path retorn plus the sum of rewards flying in circle (-0.55) equals to -52 units (-19 - 0.55 * 60)
+
+In landed state we define to have at least a final return of 1 unit. The reward therfore should be 53.
+
+The total return should be between 1 (-52 + 53) and 55 (-5 + 52) units.
 
 ```yaml
     landed:
-      base: 60
+      base: 53
 ```
 
 ### Crashing on platform reward
