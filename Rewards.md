@@ -52,7 +52,7 @@ When the shuttle flies toward the platform a negative reward of -0.1 units is gi
 The best initial conndition is when the shuttle is vertically above the platform at the minimum hight of 80m.
 At a vertical speed of 6 m/s the shuttle takes about 13 seconds to land, equivalent to 50 steps and a return of -5 (-0.1 * 50) units.
 
-The worst initial condition is when the shuttole is at (100m,100m) corners at a distance of 141 meters far away the platform.
+The worst initial condition is when the shuttle is at (100m,100m) corners at a distance of 141 meters far away the platform.
 At a horizontal speed of 3 m/s it takes about 47 seconds to reach the platform equivalent to about 190 steps and a return of -19 (-0.1 * 190) units.
 
 To compute the fuel necessary to land we add a contingency of 30% equivalent to 60 steps to the maximum landing time to allow the manovers the gives a maximim flying time of 250 (190 * 1.3) steps.
