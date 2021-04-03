@@ -79,6 +79,13 @@ In landed state we define to have at least a final return of 1 unit. The reward 
 
 The total return should be between 1 (-52 + 53) and 55 (-5 + 52) units.
 
+| Landed return    | Return |
+|------------------|--------|
+| Shortest path    | 47     |
+| Longest path     | 34     |
+| Worst path       | 1      |
+
+The parameter vector is
 ```yaml
     landed:
       base: 53
