@@ -66,7 +66,7 @@ The worst flying case is when the shuttle uses all the available fuel for exampl
 
 In case of landed on the platform we what the total return be positive.
 
-Let it be at least _**+1 unit**_.
+Let it be at least _**+1 unit**_ in the worst case when the shuttle uses all the fuel.
 
 To have such result we need a final rewards of +51 unit in case of landed in the platform.
 
