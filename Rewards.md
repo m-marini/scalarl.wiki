@@ -64,25 +64,13 @@ The worst flying case is when the shuttle uses all the available fuel for exampl
 
 ### Landed reward
 
-The worst case of landing is when the shuttle start at the farhest corner from platform, flies to the platform and usees all the contingency time flying ortogonally the platform in circle.
+In case of landed on the platform we what the total return be positive.
 
-In such case the flying return is the longhest path retorn plus the sum of rewards flying in circle (-0.55) equals to -52 units (-19 - 0.55 * 60)
+Let it be at least _**+1 unit**_.
 
-In landed state we define to have at least a final return of 1 unit. The reward therfore should be 53.
+To have such result we need a final rewards of +51 unit in case of landed in the platform.
 
-The total return should be between 1 (-52 + 53) and 55 (-5 + 52) units.
-
-| Landed cases  | Return |
-|---------------|--------|
-| Shortest path | 47     |
-| Longest path  | 34     |
-| Worst path    | 1      |
-
-The parameter vector is
-```yaml
-    landed:
-      base: 53
-```
+The final results are _**+32 unites**_ in case of farhest initial location and _**+46 units**_ in case of nearest initial location.
 
 ### Crashing on platform reward
 
