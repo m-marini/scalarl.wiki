@@ -47,7 +47,7 @@ The reward is composed by:
 
 During the flight we want the shuttle move toward the platform, so we reward the direction to the plaftorm and we penalize the opposite direction.
 
-Let the reward toward the platform be -0.1 and the opposite be -1.
+Let the reward toward the platform be -0.1 units/step and the opposite be -1 units/step.
 We compute the sum of the rewards assuming the shuttle follows the direct path to the platform.
 The best initial position is over the platform at the minimum hight of 80m.
 The shuttle should just descend as fast as possible to the platform.
