@@ -56,7 +56,7 @@ The sum of rewards is than 53 * (-0.1) ~= _**-5 units**_.
 
 The farhest initial positions are at one of the four cornersaf initial area at 100 * 1.41 = 141m from platform.
 From then the shuttle should move toward the platform at maximum horizontal speed of 3 m/s, therfore it takes 141 * 4 / 3 = 188 steps.
-The sum of rewards is than 188 * (-0.1) ~= _**19 units**_.
+The sum of rewards is than 188 * (-0.1) ~= _**-19 units**_.
  
 We can estimate the necessary fuel to land from any initial position by adding a contingency of 30% to the fuel necessary to land from the farhest location, that is 188 * 1.3 = 244 units.
 
