@@ -59,6 +59,7 @@ From then the shuttle should move toward the platform at maximum horizontal spee
 The sum of rewards is than 188 * (-0.1) ~= _**19 units**_.
  
 We can estimate the necessary fuel to land from any initial position by adding a contingency of 30% to the fuel necessary to land from the farhest location, that is 188 * 1.3 = 244 units.
+
 The worst flying case is when the shuttle uses all the available fuel for example flying in a circulary path directing to a orthogonal direction to the platform at a rewards of -0.55 units/step. The final return is -19 + (244-188) * (-0.55) ~= _**-50 units**_.
 
 ### Landed reward
