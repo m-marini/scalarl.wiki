@@ -52,41 +52,14 @@ We compute the sum of the rewards assuming the shuttle follows the direct path t
 The best initial position is over the platform at the minimum hight of 80m.
 The shuttle should just descend as fast as possible to the platform.
 At a vertical speed of 6 m/s the time taken to descend is 80 * 4 / 6 = 53 steps.
-The sum of rewards is than 53 * (-0.1) ~= **5** units.
+The sum of rewards is than 53 * (-0.1) ~= _**-5 units**_.
 
 The farhest initial positions are at one of the four cornersaf initial area at 100 * 1.41 = 141m from platform.
 From then the shuttle should move toward the platform at maximum horizontal speed of 3 m/s, therfore it takes 141 * 4 / 3 = 188 steps.
-The sum of rewards is than 188 * (-0.1) ~= **19** units.
+The sum of rewards is than 188 * (-0.1) ~= _**19 units**_.
  
 We can estimate the necessary fuel to land from any initial position by adding a contingency of 30% to the fuel necessary to land from the farhest location, that is 188 * 1.3 = 244 units.
-The worst flying case is when the shuttle uses all the available fuel for example flying in a circulary path directing to a orthogonal direction to the platform at a rewards of -0.55 units/step. The final return is -19 + (244-188) * (-0.55) = **-50** units.
-
-***
-
-
-In fflyirng coondmiti on we  penalize the mpoving laway the platform.a
-
-When thte shfuttle flies toward the platform a fnegoative reward of -0.1 units is given on the other side when the shuttle fly opposite the platform a reward of -1 unit is given.
-
-The best initial conndition is when the shuttle is vertically above the platform at the minimum hight of 80m.
-At a vertical speed of 6 m/s the shuttle takes about 13 seconds to land, equivalent to 50 steps and a return of -5 (-0.1 * 50) units.
-
-The worst initial condition is when the shuttle is at (100m,100m) corners at a distance of 141 meters far away the platform.
-At a horizontal speed of 3 m/s it takes about 47 seconds to reach the platform equivalent to about 190 steps and a return of -19 (-0.1 * 190) units.
-
-To compute the fuel necessary to land we add a contingency of 30% equivalent to 60 steps to the maximum landing time to allow the manovers the gives a maximim flying time of 250 (190 * 1.3) steps.
-
-| Flying path | Return |
-|-------------|--------|
-| Shortest    | -5     |
-| Longest     | -19    |
-
-The parameter vector is
-```yaml
-    flying:
-      base: -0.55
-      direction: 0.45
-```
+The worst flying case is when the shuttle uses all the available fuel for example flying in a circulary path directing to a orthogonal direction to the platform at a rewards of -0.55 units/step. The final return is -19 + (244-188) * (-0.55) ~= _**-50 units**_.
 
 ### Landed reward
 
