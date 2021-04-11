@@ -112,10 +112,14 @@ In such case the returns is -18-10 ~= _**-28 units**_  and the difference due to
 Starting from the farhest initial location at 141m from the platform and descending to the maximum vertical speed of 6 m/s, the shuttle land at 141 . 53 * 3 / 4 = 101m from the platform.
 To make the learning process sensible to the platform distance, we ensure the return in this case be less then the return of planning path from the highest height, that is less ~< -15-13 ~< -28 units. Let say it is _**-30 units**_.
 
-The reward due to the platform distance be -10 units at 10m from platform and -25 units at 100m from the platform.
+The reward due to the platform distance be
 
+| Distance from platform | Reward     |
+| 10m                    |  -10 units |
+| 100m                   |  -25 units |
 
-
+The worst case is when the shuttle uses all the fuel flying opposite the platform.
+The final distance is 244 * 3 / 4 + 141 ~= 324m, the rewards is (324 - 10) * (-25+10) / (100 - 10) -10 ~= -62 units and a final return of -62 + 244 *(-1) = _**-306 units**_.
 
 ***
 
