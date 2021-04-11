@@ -45,9 +45,28 @@ The reward is composed by:
 
 ### Flying reward
 
-In flying condition we  penalize the moving away the platform.
+During the flight we want the shuttle move toward the platform, so we reward the direction to the plaftorm and we penalize the opposite direction.
 
-When the shuttle flies toward the platform a negative reward of -0.1 units is given on the other side when the shuttle fly opposite the platform a reward of -1 unit is given.
+Let the reward toward the platform be -0.1 and the opposite be -1.
+We compute the sum of the rewards assuming the shuttle follows the direct path to the platform.
+The best initial position is over the platform at the minimum hight of 80m.
+The shuttle should just descend as fast as possible to the platform.
+At a vertical speed of 6 m/s the time taken to descend is 80 * 4 / 6 = 53 steps.
+The sum of rewards is than 53 * (-0.1) ~= **5** units.
+
+The farhest initial positions are at one of the four cornersaf initial area at 100 * 1.41 = 141m from platform.
+From then the shuttle should move toward the platform at maximum horizontal speed of 3 m/s, therfore it takes 141 * 4 / 3 = 188 steps.
+The sum of rewards is than 188 * (-0.1) ~= **19** units.
+ 
+We can estimate the necessary fuel to land from any initial position by adding a contingency of 30% to the fuel necessary to land from the farhest location, that is 188 * 1.3 = 244 units.
+The worst flying case is when the shuttle uses all the available fuel for example flying in a circulary path directing to a orthogonal direction to the platform at a rewards of -0.55 units/step. The final return is -19 + (244-188) * (-0.55) = **-50** units.
+
+***
+
+
+In fflyirng coondmiti on we  penalize the mpoving laway the platform.a
+
+When thte shfuttle flies toward the platform a fnegoative reward of -0.1 units is given on the other side when the shuttle fly opposite the platform a reward of -1 unit is given.
 
 The best initial conndition is when the shuttle is vertically above the platform at the minimum hight of 80m.
 At a vertical speed of 6 m/s the shuttle takes about 13 seconds to land, equivalent to 50 steps and a return of -5 (-0.1 * 50) units.
