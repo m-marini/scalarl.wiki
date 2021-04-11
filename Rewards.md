@@ -165,6 +165,13 @@ The rewards are
 | 0 m   | -21 units         | -36 units          |
 | 150m  | -36 units         | -51 units          |
 
+The returns will be
+
+|Height | 10m from platform | 100m from platform |
+|-------|-------------------|--------------------|
+| 0 m   | -45 units         | -60 units          |
+| 150m  | -60 units         | -75 units          |
+
 The worst case is when the shuttle flies from the farhest location ascending to the highest height.
 The final reward is -21 + (324 - 10) / (100 - 10) (-15) - 15 ~= -88 units.
 The return is 244 * (-1) - 88 = _**-332 units**_.
