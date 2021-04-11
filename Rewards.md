@@ -174,7 +174,7 @@ The returns will be
 
 The worst case is when the shuttle flies from the farhest location ascending to the highest height.
 The final reward is -21 + (324 - 10) / (100 - 10) (-15) - 15 ~= -88 units.
-The return is 244 * (-1) - 88 = _**-332 units**_.
+The return is 244 * (-1) - 88 ~= _**-332 units**_.
 
 ### Out of range reward
 
@@ -188,7 +188,7 @@ The flying return is 33 * (-0.1) ~= -3 units. In this case we want a return less
 Let us assume it be _**-50 units**_, the reward shall be -50+3 ~= -47.
 
 If the shuttle starts at the lowest height of 80m it takes (150 - 80) * 4 / 6 ~= 47 steps and the flying return is 47 * (-0.1) ~= -5 steps
-The return is -5 - 47 ~= _**-52 units **_.
+The return is -5 - 47 ~= _**-52 units**_.
 
 Starting from the farhest location at 141m from the platform and altitude of 80m, flying toward the platform at hoizontal speed of 3 m/s the shuttle leaves the area at 141 - 3 * 47 / 4 ~= 106m from platform
 
