@@ -99,9 +99,27 @@ So in case of maximum exceeding speed we have a return of -1 - 14 ~= _**-15 unit
 
 ### Landing out of platform reward
 
-In case of landing out of platform we penlize the locations as far away from the platform.
+In case of landing out of platform we penlize the distance from the platform.
 
-We need to compute the fastest and longest flying path to land out of platform.
+Let us compute the flying return for the fastest case that is a descend to fastest vertical speed to land just at 10 m from the platform, just out of the platform.
+As seen in the landing the descent takes 53 steps for a return of about -5 units. We wnat the return be always less then the return in case the shuttle crash on the platform at exceeding speed tending to 0 m/s so be less then _**-15 units**_.
+
+The reward at 10m of land should be -10 units.
+
+Starting from the farhest initial location at 141m from the platform and planing to 10m from the platform at a horizontal speed of 3 m/s, the shuttle takes (141 - 10) * 4 / 3 ~= 175 steps equivalent to 175 * (-0.1) ~= -18 units.
+In such case the returns is -18-10 ~= _**-28 units**_  and the difference due to the initial position is (18-5) ~= 13 units.
+
+Starting from the farhest initial location at 141m from the platform and descending to the maximum vertical speed of 6 m/s, the shuttle land at 141 . 53 * 3 / 4 = 101m from the platform.
+To make the learning process sensible to the platform distance, we ensure the return in this case be less then the return of planning path from the highest height, that is less ~< -15-13 ~< -28 units. Let say it is _**-30 units**_.
+
+The reward due to the platform distance be -10 units at 10m from platform and -25 units at 100m from the platform.
+
+
+
+
+***
+
+ the fastest and longest flying path to land out of platform.
 
 The fast way to reach the land is to descend at maximum vertical speed of 6 m/s so the minimum time to reach the land at the lowest starting height of 80 m is 13 seconds equivalent to 52 steps.
 The longest way to reach the land is to use all the available fuel.
