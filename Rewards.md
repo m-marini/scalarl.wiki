@@ -74,7 +74,7 @@ The final results are _**+32 unites**_ in case of farhest initial location and _
 
 ### Bad final states
 
-Let's order the final bad states by severity:
+Let's order the bad final states by severity:
 
 | States                                       | Severity |
 |----------------------------------------------|----------|
@@ -86,42 +86,16 @@ Let's order the final bad states by severity:
 
 ### Crashing on platform reward
 
-In case of crashing on platform we penlize the exceeding speed.
+In case of crashing on platform we penalize the exceeding speed and we want the return be negative.
 
-The best case is when the shuttle starts over the platform and land at platform at an exceeding speed near 0 m/s.
-In this case we want the return be -1 unit so the reward must be 4.
+We always consider the paths that bring to the platform. The best case is -5 units of flying return, we can shift it to _**-1 unit**_ by adding a final reward of 4 if the exceeding speed tend to 0 m/s.
 
-If the shuttle starts from the farhest position from the platform and land at platform at an exceeding speed near 0 m/s the return is -15 units (-19+4).
+In case of farhest initial position and no exceeding speed we will have a return of -19+4 ~= _**-15 units**_.
 
-In case of starts over the platform and land at max exceeding speed we want the return -15 units be the same of previous case.
-The rewards range for exceeding speed is -14 units.
+In the worste cases we have a return of -50+4 ~= _**-46 units**_.
 
-If the shuttle starts from the farhest position from the platform and land at platform at max exceeding speed the return is -29 units (-19 + 4 -14).
-
-The land at no exceedeing speed for the flying case is -48 (-52 + 4)
-
-The land at max exceedeing speed for the flying case is -61 (-52 + 4 -14)
-
-The final returns are
-
-| Flying return           | Crash reward              | Base reward | Return |
-|-------------------------|---------------------------|-------------|--------|
-| Shortest best path (-5) | No exceeding speed (0)    | 4           | -1     |
-| Longest best path (-19) | No exceeding speed (0)    | 4           | -15    |
-| Shortest best path (-5) | Max exceeding speed (-15) | 4           | -15    |
-| Longest best path (-19) | Max exceeding speed (-15) | 4           | -29    |
-| Worst path (-49)        | Max exceeding speed (-15) | 4           | -48    |
-| Worst path (-49)        | Max exceeding speed (-15) | 4           | -61    |
-
-The parameter vector will be
-```yaml
-    hCrashedOnPlatform:
-      base: 4
-      hspeed: -7 # -14 / 2
-    vCrashedOnPlatform:
-      base: 4
-      vspeed: -3.5  # -14 / 4
-```
+Than we want the difference of rewards due to the exceeding speed be similar to the difference due to the initial condition so that is -14 units.
+So in case of maximum exceeding speed we have a return of -1 - 14 ~= _**-15 units**_ for the nearest initial position, -15-14 ~= _**-29 units**_ and -46-14 ~= _**-60 units**_ in the worste case.
 
 ### Landing out of platform reward
 
