@@ -92,10 +92,10 @@ We always consider the paths that bring to the platform. The best case is -5 uni
 
 In case of farhest initial position and no exceeding speed we will have a return of -19+4 ~= _**-15 units**_.
 
-In the worste cases we have a return of -50+4 ~= _**-46 units**_.
+In the worst cases we have a return of -50+4 ~= _**-46 units**_.
 
 Than we want the difference of rewards due to the exceeding speed be similar to the difference due to the initial condition so that is -14 units.
-So in case of maximum exceeding speed we have a return of -1 - 14 ~= _**-15 units**_ for the nearest initial position, -15-14 ~= _**-29 units**_ and -46-14 ~= _**-60 units**_ in the worste case.
+So in case of maximum exceeding speed we have a return of -1 - 14 ~= _**-15 units**_ for the nearest initial position, -15-14 ~= _**-29 units**_ and -46-14 ~= _**-60 units**_ in the worst case.
 
 ### Landing out of platform reward
 
