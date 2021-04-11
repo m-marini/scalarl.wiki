@@ -132,7 +132,7 @@ The final distance is 244 * 3 / 4 + 141 ~= 324m, the rewards is (324 - 10) * (-2
 ### Crashing out of platform reward
 
 In case of crash out of platform we penalize both the distance from the platfrom and the exceeding speed.
-We assume the factor of penalization due to the distance be comparable to the factor of penalization due to the exceeding speed.
+We assume the penalty factor due to the distance be comparable to the penalty factor due to the exceeding speed.
 We apply the same reasoning and results of the previous case of landing out of platform and add just the exceeding speed factor.
 
 The case when the initial position allows to arrive to 10m from platform and maximum exceeding speed has a return of -15 - 15 ~= _**-30 units**_.
@@ -150,43 +150,24 @@ The rewards are
 
 ### Out of fuel reward
 
-In case of out of fuel we penalize the distance from the platform and the height from ground.
+In case of out of fuel we penalize both the distance from the platform and the height from ground.
 
-We need to compute the highest and the lowest return for flying path to run out of fuel.
-To run out of fuel we must fly for the maximum available fuel that is 250 steps.
-At maximum reward of -0.1 units the return is -25 units and at a minimum rewards of -1 units it is -250 units
+The best case is to fly as long as possible to arrive to the platform at hight tending to 0m.
+In such case the sum of rewards of flying steps is 244 * (-0.1) ~= -24 units.
+Under this condition we want the return be less the the return of crash at 100m from platform at maximum speed that is _**-45 units**_.
+The reward shall be -45+24 ~= -21 units
 
-We want the return at shortest best path at 10m from the platform and 0m height be equal to the return for the shortest best path of the previuos status of crashing out of platform at the same distance and maximum exceeding speed.
+Than we impose that the difference of reward due to the distance be comparable to the one of landing out of platform, that is -15 units and be the same for the penalty factor due to the height.
+The rewards are
 
-The returns will be
+|Height | 10m from platform | 100m from platform |
+|-------|-------------------|--------------------|
+| 0 m   | -21 units         | -36 units          |
+| 150m  | -36 units         | -51 units          |
 
-| Flying return       | Landing reward by distance | Height     | Base | Return |
-|---------------------|----------------------------|------------|------|--------|
-| Higher return (-25) | 10m (-3)                   | 0m (0)     |      | -86    |
-| Higher return (-25) | 10m (-3)                   | 100m (-30) |      | -86    |
-| Higher return (-25) | 100m (-30)                 | 0m (0) |      |        |
-| Higher return (-25) | 10m (-3)                   | 0m (0) |      | -86    |
-| Higher return (-25) | 100m (-30)                 | 0m (0) |      |        |
-
-
-If we run out of fuel we have flown for 270 steps.
-
-At a minimum reward of -0.1 units per step and a maximum reward of -1 per steps the total return is between -27 and -270 units.
-
-We want to penalize the distance from platform and the altitude to have a minumim return of -360 (doubled minimum return of crashing out of platform) at a distance from platform of 0m and height of 0 m and -3600 at a distance of 100m plus -3600 at an altitude of 150m.
-
-The reward should be 333 (-360-(-27)) at a distance of 10m and altitude of 0m and 3573 at distance of 100m amd 3600 at altutde of 150m.
-
-
-The totol return will be between -360 and -3870 (-270-3600) units.
-
-The parameter vector will be
-```yaml
-    outOfFuel:
-      base: -333     # -360 -(-27)
-      distance: -36  # 3600 / 100
-      height: -24    # 3600 / 150
-```
+The worst case is when the shuttle flies from the farhest location ascending to the highest height.
+The final reward is -21 + (324 - 10) / (100 - 10) (-15) - 15 ~= -88 units.
+The return is 244 * (-1) - 88 = _**-332 units**_.
 
 ### Out of range reward
 
