@@ -178,27 +178,33 @@ The return is 244 * (-1) - 88 = _**-332 units**_.
 
 ### Out of range reward
 
----
->
-> _Return to be normalized to the equivalent flying states return_
----
+The out of range case happend flying up to the max height thea is 150m or vertically to the nearest boundary edge at 500m from the platform.
 
-The fastest case to run out of range is to fly faster to boundary area when the shuttle is nearest the boundary horizontally at 400 m (500 - 100) or verticaly at 50m (150 - 100).
-Running horizontaly at 3 m/s it takes 133 seconds (400 / 3) seconds exceeding the fuel autonomy so it cannot be possible.
-Running vertically at 6 m/s it takes 8.3 (50 / 6) seconds equivalent to 33 steps.
-At a minimal reward of -0.1 units per step the minimum return is -3.3 units
-The maximum time to exit from area is the automony of 270 steps that at a maximum reward of 1 units per steps has a return of -270 units.
+At horizontal speed of 3 m/s and starting from the farhest location from the platform 100m the shuttle takes (500 - 100) * 4 / 3 ~= 533 steps therfore unattainable due to insufficient fuel.
+The only way to reach the out of range is by flying too high.
+In this case we want penalize the distance from the platform.
+Flying upward at vertical speed of 6 m/s from the highest location of 100m the shuttle takes (150 - 100) * 4 / 6 ~= 33 steps.
+The flying return is 33 * (-0.1) ~= -3 units. In this case we want a return less than the return of out of fuel that is -45 units.
+Let us assume it be _**-50 units**_, the reward shall be -50+3 ~= -47.
 
-We want to penalize the distance from platform and the altitude to have a minimum return of -500 unit at a distance of 0m and 5000 unit at distance of 100 m.
+If the shuttle starts at the lowest height of 80m it takes (150 - 80) * 4 / 6 ~= 47 steps and the flying return is 47 * (-0.1) ~= -5 steps
+The return is -5 - 47 ~= _**-52 units **_.
 
-The reward should be -497 (-500 - (-3)) at distance 0 and -4997 (-5000 - 3) at distance 100 m.
+Starting from the farhest location at 141m from the platform and altitude of 80m, flying toward the platform at hoizontal speed of 3 m/s the shuttle leaves the area at 141 - 3 * 47 / 4 ~= 106m from platform
 
-The parameter vector will be
-```yaml
-    outOfRange:
-      base: -497
-      distance: -45  # (-5000 - (-500)) / 100
-```
+We keep the same penalty factor due to distance of -15 units for 106m.
+The rewards are
+
+| Distance | Rewards |
+|----------|---------|
+| 0m       | -47     |
+| 106m     | -62     |
+
+The return at 106m is -5 - 62 ~= _**-67 units**_.
+
+The worst case is when the shuttle exit at farhest location using all the available fuel starting from the farhest location at 141m.
+It flies to 141 + 244 * 3 / 4 ~= 324m from the platform.
+The rewards is 324 * (-15) / 106 - 47 ~= -93 units and the return is 244 * (-1) -93 ~= _**-337 units**_
 
 Summarizing the final returns are
 
