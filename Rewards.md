@@ -72,7 +72,7 @@ To have such result we need a final rewards of +51 unit in case of landed in the
 
 The final results are _**+32 unites**_ in case of farhest initial location and _**+46 units**_ in case of nearest initial location.
 
-### Crashing on platform reward
+### Bad final states
 
 Let's order the final bad states by severity:
 
@@ -83,6 +83,8 @@ Let's order the final bad states by severity:
 | VCrashedOutOfPlatform, HCrashedOutOfPlatform | ...      |
 | OutOfFuel                                    | ...      |
 | OutOfRange                                   | High     |
+
+### Crashing on platform reward
 
 In case of crashing on platform we penlize the exceeding speed.
 
