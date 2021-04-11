@@ -131,34 +131,22 @@ The final distance is 244 * 3 / 4 + 141 ~= 324m, the rewards is (324 - 10) * (-2
 
 ### Crashing out of platform reward
 
-In case of crash out of platform we penalize the distance from the platform and the extceeding speed.
+In case of crash out of platform we penalize both the distance from the platfrom and the exceeding speed.
+We assume the factor of penalization due to the distance be comparable to the factor of penalization due to the exceeding speed.
+We apply the same reasoning and results of the previous case of landing out of platform and add just the exceeding speed factor.
 
-We want the maximum return be equal to the return for the shortest best path of the previuos status of landing out of platform at the maximum distance.
+The case when the initial position allows to arrive to 10m from platform and maximum exceeding speed has a return of -15 - 15 ~= _**-30 units**_.
 
-The returns will be
+The case when the impact is at 10m from platform and maximum exceeding speed has a return of -30 - 15 ~= _**-45 units**_.
 
-| Flying return      | Landing reward by distance | Exceeding speed reward | Base | Return |
-|--------------------|----------------------------|------------------------|------|--------|
-| Shortest path (-5) | 10m (-3)                   | none (0)               | -48  | ​-56    |
-| Shortest path (-5) | 10m (-3)                   | maximum (-30)          | -48  | ​-86    |
-| Shortest path (-5) | 100m (-30)                 | none (0)               | -48  | -83    |
-| Shortest path (-5) | 100m (-30)                 | maximum (-30)          | -48  | -113   |
-| Longest path (-49) | 10m (-3)                   | none (0)               | -48  | -100   |
-| Longest path (-49) | 10m (-3)                   | maximum (-30)          | -48  | -130   |
-| Longest path (-49) | 100m (-30)                 | none (0)               | -48  | -127   |
-| Longest path (-49) | 100m (-30)                 | maximum (-30)          | -48  | -157   |
+The worst case happens when the impact position is at maximum distance of 324m and the maximum exceeding speed, that is -306 - 15 = _**-321 units**_.
 
-The parameter vector will be
-```yaml
-    hCrashedOutOfPlatform:
-      base: -48
-      distance: -0.3 # -(30-3) / (100 - 10)
-      hspeed: -15    # -30 / 2
-    vCrashedOutOfPlatform:
-      base: -48
-      distance: -0.3 # -(900 - 90) / (100 - 10)
-      vspeed: -7.5   # -30 / 4
-```
+The rewards are
+
+|Exceeding speed | 10m from platform | 100m from platform |
+|----------------|-------------------|--------------------|
+| 0  m/s         | -10 units         | -25 units          |
+| maximum        | -25 units         | -40 units          |
 
 ### Out of fuel reward
 
