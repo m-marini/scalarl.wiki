@@ -115,36 +115,12 @@ To make the learning process sensible to the platform distance, we ensure the re
 The reward due to the platform distance be
 
 | Distance from platform | Reward     |
+|------------------------|------------|
 | 10m                    |  -10 units |
 | 100m                   |  -25 units |
 
 The worst case is when the shuttle uses all the fuel flying opposite the platform.
 The final distance is 244 * 3 / 4 + 141 ~= 324m, the rewards is (324 - 10) * (-25+10) / (100 - 10) -10 ~= -62 units and a final return of -62 + 244 *(-1) = _**-306 units**_.
-
-***
-
- the fastest and longest flying path to land out of platform.
-
-The fast way to reach the land is to descend at maximum vertical speed of 6 m/s so the minimum time to reach the land at the lowest starting height of 80 m is 13 seconds equivalent to 52 steps.
-The longest way to reach the land is to use all the available fuel.
-
-We want the maximum return be equal to the return for the longest best path of the previuos status of crashing on the platform at the maximum speed.
-
-We define the return as in following table
-
-| Flying return      | Landing reward by distance | Base reward | Return |
-|--------------------|----------------------------|-------------|--------|
-| Shortest path (-5) | 10m (-3)                   | -21         | -29    |
-| Longest path (-49) | 10m (-3)                   | -21         | -73    |
-| Shortest path (-5) | 100m (-47)                 | -21         | -73    |
-| Longest path (-49) | 100m (-47)                 | -21         | -100   |
-
-The parameter vector will be
-```yaml
-    landedOutOfPlatform:
-      base: -21       # (-24 - -0.3 * 10)
-      distance: -0.3  # (-56 - -29) / (100 - 10)
-```
 
 ### Crashing out of platform reward
 
