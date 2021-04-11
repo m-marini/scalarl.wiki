@@ -205,20 +205,3 @@ The return at 106m is -5 - 62 ~= _**-67 units**_.
 The worst case is when the shuttle exit at farhest location using all the available fuel starting from the farhest location at 141m.
 It flies to 141 + 244 * 3 / 4 ~= 324m from the platform.
 The rewards is 324 * (-15) / 106 - 47 ~= -93 units and the return is 244 * (-1) -93 ~= _**-337 units**_
-
-Summarizing the final returns are
-
-|States                                                                   |    |   |    |     |     |
-|-------------------------------------------------------------------------|----|---|----|-----|-----|
-| Fastest land                                                            | 55 |   |    |     |            
-| Slowest land                                                            |    | 1 |    |     |            
-| Shortest crash on platform, no exceeding speed                          |    |   | -1 |     |
-| Longest crash on platform, max exceeding speed                          |    |   |    | -29 |
-| Shortest land out of platform, 10m from platform                        |    |   |    | -29 |
-| Shortest land out of platform, 100m from platform                       |    |   |    |     | -73 |
-| Shortest crash out of platform, 10m from platform, no exceeding speed   |    |   |    |     | -73 |
-| Shortest crash out of platform, 100m from platform, max exceeding speed |        |
-| Out of fuel, 10m from platform,  0m height                              |        |
-| Out of fuel, 100m from platform,  100m height                           |        |
-| Out of area, 0m from platform                                           |        |
-| Out of area, 100m from platform                                         |        |
