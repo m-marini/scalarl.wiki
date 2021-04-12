@@ -160,14 +160,14 @@ The reward shall be -45+24 ~= -21 units
 Than we impose that the difference of reward due to the distance be comparable to the one of landing out of platform, that is -15 units and be the same for the penalty factor due to the height.
 The rewards are
 
-|Height | 10m from platform | 100m from platform |
+|Height | 0m from platform  | 100m from platform |
 |-------|-------------------|--------------------|
 | 0 m   | -21 units         | -36 units          |
 | 150m  | -36 units         | -51 units          |
 
 The returns will be
 
-|Height | 10m from platform | 100m from platform |
+|Height | 0m from platform  | 100m from platform |
 |-------|-------------------|--------------------|
 | 0 m   | -45 units         | -60 units          |
 | 150m  | -60 units         | -75 units          |
