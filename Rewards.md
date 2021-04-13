@@ -226,9 +226,19 @@ The returns will be
 | 0 m   | -45 units         | -60 units          |
 | 150m  | -60 units         | -75 units          |
 
+The distance factor is (-60 - -45) / 100 ~= -0.15, the height factor is (-60 - - 45) / 150 ~= -0.1 and the base factor is -45
+
 The worst case is when the shuttle flies from the farhest location ascending to the highest height.
 The final reward is -21 + (324 - 10) / (100 - 10) (-15) - 15 ~= -88 units.
 The return is 244 * (-1) - 88 ~= _**-332 units**_.
+
+The parameter vector will be
+```yaml
+    outOfFuel:
+      base: -45
+      distance: -0.15
+      height: -0.1
+```
 
 ### Out of range reward
 
