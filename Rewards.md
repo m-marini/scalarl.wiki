@@ -87,6 +87,12 @@ To have such result we need a final rewards of +51 unit in case of landed in the
 
 The final results are _**+32 unites**_ in case of farhest initial location and _**+46 units**_ in case of nearest initial location.
 
+The parameter vector is
+```yaml
+    landed:
+      base: 51
+```
+
 ### Bad final states
 
 Let's order the bad final states by severity:
