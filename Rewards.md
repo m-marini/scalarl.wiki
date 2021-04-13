@@ -133,6 +133,7 @@ The parameter vector will be
       hspeed: -7
     vCrashedOnPlatform:
       base: 4
+      vspeed: -3.5
 ```
 
 
