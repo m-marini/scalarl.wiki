@@ -136,7 +136,6 @@ The parameter vector will be
       vspeed: -3.5
 ```
 
-
 ### Landing out of platform reward
 
 In case of landing out of platform we penlize the distance from the platform.
@@ -159,8 +158,17 @@ The reward due to the platform distance be
 | 10m                    |  -10 units |
 | 100m                   |  -25 units |
 
+The distance factor is (-25 - -10) / (100 -10) ~= -0.167 and the base factor is -10 - 10 * (-0.167) ~= -8.33
+
 The worst case is when the shuttle uses all the fuel flying opposite the platform.
 The final distance is 244 * 3 / 4 + 141 ~= 324m, the rewards is (324 - 10) * (-25+10) / (100 - 10) -10 ~= -62 units and a final return of -62 + 244 *(-1) = _**-306 units**_.
+
+The parameter vector will be
+```yaml
+    landedOutOfPlatform:
+      base: -8.33
+      distance: -0.167
+```
 
 ### Crashing out of platform reward
 
