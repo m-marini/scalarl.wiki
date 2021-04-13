@@ -122,7 +122,7 @@ The rewards are
 | Horizantal exceeding speed | Vertical exceeding speed | Reward |
 |----------------------------|--------------------------|--------|
 | 0 m/s                      | 0 m/s                    | +4     |
-| 2 m/s                      | -4                       | -10    |
+| 2 m/s                      | 4 m/s                    | -10    |
 
 So the horizontal factor parameter is (-10 - 4) / 2 ~= -7, the vertical factor parameter is (-10 - 4) / 4  ~= -3.5 and the base parameter is 4
 
@@ -180,14 +180,27 @@ The case when the initial position allows to arrive to 10m from platform and max
 
 The case when the impact is at 10m from platform and maximum exceeding speed has a return of -30 - 15 ~= _**-45 units**_.
 
-The worst case happens when the impact position is at maximum distance of 324m and the maximum exceeding speed, that is -306 - 15 = _**-321 units**_.
+The worst case happens when the impact position is at maximum distance of 324m and the maximum exceeding speed, that is -306 - 15 ~= _**-321 units**_.
 
 The rewards are
+| Horizontal exceeding speed | Vertical exceeding speed | 10m from platform | 100m from platform |
+|----------------------------|--------------------------|-------------------|--------------------|
+| 0 m/s                      | 0 m/s                    | -10 units         | -25 units          |
+| 2 m/s                      | 4 m/s                    | -25 units         | -40 units          |
 
-|Exceeding speed | 10m from platform | 100m from platform |
-|----------------|-------------------|--------------------|
-| 0  m/s         | -10 units         | -25 units          |
-| maximum        | -25 units         | -40 units          |
+The distance factor is (-25 - -10) / (100 - 10) ~= -0.167, the horizontal exceeding speed factor is (-25 - -10) / 2 ~= -7.5, the vertical exceeding speed factor is (-25 - -10) / 4 ~= -3.75 and the base factor is -10 - 10 * (-0.167) ~= -8.33
+
+The parameter vector will be
+```yaml
+    hCrashedOutOfPlatform:
+      base: -8.33
+      distance: -0.167
+      hspeed: -7.5
+    vCrashedOutOfPlatform:
+      base: -8.33
+      distance: -0.167
+      vspeed: -3.75
+```
 
 ### Out of fuel reward
 
