@@ -119,11 +119,22 @@ Than we want the difference of rewards due to the exceeding speed be similar to 
 So in case of maximum exceeding speed we have a return of -1 - 14 ~= _**-15 units**_ for the nearest initial position, -15-14 ~= _**-29 units**_ and -46-14 ~= _**-60 units**_ in the worst case.
 
 The rewards are
+| Horizantal exceeding speed | Vertical exceeding speed | Reward |
+|----------------------------|--------------------------|--------|
+| 0 m/s                      | 0 m/s                    | +4     |
+| 2 m/s                      | -4                       | -10    |
 
-| Exeeding speed | Reward |
-|----------------|--------|
-| 0 m/s          | +4     |
-| Max            | -10    |
+So the horizontal factor parameter is (-10 - 4) / 2 ~= -7, the vertical factor parameter is (-10 - 4) / 4  ~= -3.5 and the base parameter is 4
+
+The parameter vector will be
+```yaml
+    hCrashedOnPlatform:
+      base: 4
+      hspeed: -7
+    vCrashedOnPlatform:
+      base: 4
+```
+
 
 ### Landing out of platform reward
 
