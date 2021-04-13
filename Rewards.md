@@ -266,6 +266,15 @@ The rewards are
 
 The return at 106m is -5 - 62 ~= _**-67 units**_.
 
+The distance factor is (-62 - 47) / 106 ~= -0.142 and the base factor is -47.
+
 The worst case is when the shuttle exit at farhest location using all the available fuel starting from the farhest location at 141m.
 It flies to 141 + 244 * 3 / 4 ~= 324m from the platform.
 The rewards is 324 * (-15) / 106 - 47 ~= -93 units and the return is 244 * (-1) -93 ~= _**-337 units**_
+
+The parameter vector will be
+```yaml
+    outOfRange:
+      base: -47
+      distance: -0.142
+```
