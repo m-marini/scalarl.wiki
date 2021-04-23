@@ -5,6 +5,20 @@ The result is that the final status with high priority, such as Landed, has abso
 
 To resolve this issue we consider to priority the rewards instead of returns.
 
+The prioritization is obtained by assigning to each ordered state a corresponded ordered maximum level of rewards.
+
+So let the maximum level of rewards be in the range between -1 and 1.
+
+| States                                       | Priority | Max rewards |
+|----------------------------------------------|----------|-------------|
+| Landed                                       | Higher   | 1           |
+| Flying                                       | ...      | -0.17       |
+| HCrashedOnPlatform, VCrashedOnPlatform       | ...      | -0.33       |
+| LandedOutOfPlatform                          | ...      | -0.5        |
+| VCrashedOutOfPlatform, HCrashedOutOfPlatform | ...      | -0.67       |
+| OutOfFuel                                    | ...      | -0.83       |
+| OutOfRange                                   | Lowest   | -1          |
+
 ### Flying reward
 
 During the flight we want the shuttle move toward the platform, so we reward the direction to the platform and we penalize the opposite direction.
@@ -53,33 +67,32 @@ The parameter vector is
 
 ### Crashing on platform reward
 
-In case of crashing on platform we penalize the exceeding speed and we want the return be negative.
+In case of crashing on platform we penalize the exceeding speed.
 
-We always consider the paths that bring to the platform. The best case is -5 units of flying return, we can shift it to _**-1 unit**_ by adding a final reward of 4 if the exceeding speed tend to 0 m/s.
-
-In case of farthest initial position and no exceeding speed we will have a return of -19+4 ~= _**-15 units**_.
-
-In the worst cases we have a return of -50+4 ~= _**-46 units**_.
-
-Than we want the difference of rewards due to the exceeding speed be similar to the difference due to the initial condition so that is -14 units.
-So in case of maximum exceeding speed we have a return of -1 - 14 ~= _**-15 units**_ for the nearest initial position, -15-14 ~= _**-29 units**_ and -46-14 ~= _**-60 units**_ in the worst case.
+We want the difference of rewards due to the exceeding speed be of 1 unit, so the
 
 The rewards are
 | Horizantal exceeding speed | Vertical exceeding speed | Reward |
 |----------------------------|--------------------------|--------|
-| 0 m/s                      | 0 m/s                    | +4     |
-| 2 m/s                      | 4 m/s                    | -10    |
+| 0 m/s                      | 0 m/s                    | -0.1   |
+| 2 m/s                      | 4 m/s                    | -1.1   |
 
-So the horizontal factor parameter is (-10 - 4) / 2 ~= -7, the vertical factor parameter is (-10 - 4) / 4  ~= -3.5 and the base parameter is 4
+We always consider the paths that bring to the platform. The best case is -5 units of flying return so the final return will be (-5 - 0.1) = _**-5.1 units**_.
+
+In case of farthest initial position and no exceeding speed we will have a return of -19 - 0.1 ~= _**-19.1 units**_.
+In the worst cases we have a return of -50 - 0.1 ~= _**-50.1 units**_.
+In case of maximum exceeding speed we have a return of -5 - 1.1 ~= _**-6.1 units**_ for the nearest initial position, -19 - 1.1 ~= _**-20.1 units**_ and -46 - 1.1 ~= _**-47.1 units**_ in the worst case.
+
+The horizontal factor parameter is -1 / 2 ~= -0.5, the vertical factor parameter is -1 / 4  ~= -0.25
 
 The parameter vector will be
 ```yaml
     hCrashedOnPlatform:
-      base: 4
-      hspeed: -7
+      base: -0.1
+      hspeed: -0.5
     vCrashedOnPlatform:
-      base: 4
-      vspeed: -3.5
+      base: -0.1
+      vspeed: -0.25
 ```
 
 ### Landing out of platform reward
