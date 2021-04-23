@@ -1,5 +1,5 @@
+The compress reward system is a rule set to compute the rewards that apply the same principle of the [prioritized rewards](Prioritized-Rewards) but limits the range of rewards.
 
-The compress reward system is a rule set to compute the rewards that apply the same principle of the prioritized .
 
 ### Flying reward
 
