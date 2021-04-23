@@ -131,8 +131,8 @@ The final distance is 244 * 3 / 4 + 141 ~= 324m, the reward is 324 * (-0.0111) -
 The rewards due to the platform distance are
 | Distance from platform | Reward       |
 |------------------------|--------------|
-| 10m                    |  -0.33 units |
-| 100m                   |  -1.33 units |
+| 10m                    |  -0.4 units |
+| 100m                   |  -1.4 units |
 | 324m                   |  -3.9 units  |
 
 The returns are
@@ -159,33 +159,44 @@ We apply the same reasoning and results of the previous case of landing out of p
 The rewards are
 | Horizontal exceeding speed | Vertical exceeding speed | 10m from platform | 100m from platform |
 |----------------------------|--------------------------|-------------------|--------------------|
-| 0 m/s                      | 0 m/s                    | 0.5         | -25 units          |
-| 2 m/s                      | 4 m/s                    | -25 units         | -40 units          |
+| 0 m/s                      | 0 m/s                    | -0.6 units        | -1.6 units         |
+| 2 m/s                      | 4 m/s                    | -1.6 units        | -2.6 units         |
 
-The case when the initial position allows to arrive to 10m from platform and maximum exceeding speed has a return of -15 - 15 ~= _**-30 units**_.
+The case at the nearest position from platform and no exceeding speed has a return of -5 - -0.6 ~= _**-6 units**_.
+The case at the nearest position from platform and maximum exceeding speed has a return of -5 - -1.6 ~= _**-7 units**_.
+The case at the farther position planning to 10m from platform at no exceeding speed has a return of (141 - 10) * (-0.1) - 0.6 ~= _**-14 units**_.
+The case at the farther position planning to 10m from platform and maximum exceeding speed has a return of (141 - 10) * (-0.1) - 1.6 ~= _**-15 units**_.
+The case at the farther position do direct land at 100m from platform at no exceeding speed has a return of -5 - 1.6 ~= _**-7 units**_.
+The case at the farther position do direct land at 100m from platform at maximum exceeding speed has a return of -5 - 2.6 ~= _**-8 units**_.
 
-The case when the impact is at 10m from platform and maximum exceeding speed has a return of -30 - 15 ~= _**-45 units**_.
+The distance factor is -1 / (100 - 10) ~= -0.0111 and the base factor is -0.6 - 10 * (-0.0111) ~= -0.49
+The horizontal exceeding speed is -1 / 2 ~= -0.5 units and the vertical exceeding speed is -1 / 4 ~= -0.25 units.
 
-The worst case happens when the impact position is at maximum distance of 324m and the maximum exceeding speed, that is -306 - 15 ~= _**-321 units**_.
+The worst case happens when the impact position is at maximum distance of 324m and the maximum exceeding speed, the reward is 324 * (-0.0111) - 0.49 - 1 ~= _**-5.1 units**_ and a final return of -5.1 + 244 *(-1) ~= _**-249 units**_.
 
-The rewards are
-| Horizontal exceeding speed | Vertical exceeding speed | 10m from platform | 100m from platform |
-|----------------------------|--------------------------|-------------------|--------------------|
-| 0 m/s                      | 0 m/s                    | -10 units         | -25 units          |
-| 2 m/s                      | 4 m/s                    | -25 units         | -40 units          |
-
-The distance factor is (-25 - -10) / (100 - 10) ~= -0.167, the horizontal exceeding speed factor is (-25 - -10) / 2 ~= -7.5, the vertical exceeding speed factor is (-25 - -10) / 4 ~= -3.75 and the base factor is -10 - 10 * (-0.167) ~= -8.33
+The returns are
+| Case                      | Exceeding speed | Return    |
+|---------------------------|-----------------|-----------|
+| Nearest position to 10m   | 0 m/s           | -6 units  |
+| Nearest position to 10m   | Max             | -7 units  |
+| Farther position to 100 m | 0 m/s           | -7 units  |
+| Farther position to 100 m | Max             | -8 units  |
+| Farther position to 10 m  | Max             | -14 units |
+| Farther position to 10 m  | Max             | -15 units |
+| Worst case                | Max             | -249 units |
 
 The parameter vector will be
 ```yaml
     hCrashedOutOfPlatform:
-      base: -8.33
-      distance: -0.167
-      hspeed: -7.5
+      base: -0.49
+      distance: -0.0111
+      hspeed: -0.5
+      vspeed: -0.25
     vCrashedOutOfPlatform:
-      base: -8.33
-      distance: -0.167
-      vspeed: -3.75
+      base: -0.49
+      distance: -0.0111
+      hspeed: -0.5
+      vspeed: -0.25
 ```
 
 ### Out of fuel reward
