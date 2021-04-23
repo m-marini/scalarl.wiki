@@ -12,11 +12,10 @@ So let the maximum level of rewards be in the range between -1 and 1.
 | States                                       | Priority | Max rewards |
 |----------------------------------------------|----------|-------------|
 | Landed                                       | Higher   | 1           |
-| Flying                                       | ...      | -0.17       |
-| HCrashedOnPlatform, VCrashedOnPlatform       | ...      | -0.33       |
-| LandedOutOfPlatform                          | ...      | -0.5        |
-| VCrashedOutOfPlatform, HCrashedOutOfPlatform | ...      | -0.67       |
-| OutOfFuel                                    | ...      | -0.83       |
+| HCrashedOnPlatform, VCrashedOnPlatform       | ...      | -0.2        |
+| LandedOutOfPlatform                          | ...      | -0.4        |
+| VCrashedOutOfPlatform, HCrashedOutOfPlatform | ...      | -0.6        |
+| OutOfFuel                                    | ...      | -0.8        |
 | OutOfRange                                   | Lowest   | -1          |
 
 ### Flying reward
@@ -80,14 +79,14 @@ We want the difference of rewards due to the exceeding speed be of 1 unit
 The rewards are
 | Horizontal exceeding speed | Vertical exceeding speed | Reward |
 |----------------------------|--------------------------|--------|
-| 0 m/s                      | 0 m/s                    | -0.17  |
-| 2 m/s                      | 4 m/s                    | -1.17  |
+| 0 m/s                      | 0 m/s                    | -0.2  |
+| 2 m/s                      | 4 m/s                    | -1.2  |
 
-We always consider the paths that bring to the platform. The best case is -5 units of flying return so the final return will be (-5 - 0.17) ~= _**-5 units**_.
+We always consider the paths that bring to the platform. The best case is -5 units of flying return so the final return will be (-5 - 0.2) ~= _**-5 units**_.
 
-In case of farthest initial position and no exceeding speed we will have a return of -19 - 0.17 ~= _**-19.17 units**_.
-In the worst cases we have a return of -50 - 0.17 ~= _**-50 units**_.
-In case of maximum exceeding speed we have a return of -5 - 1.17 ~= _**-6 units**_ for the nearest initial position, -19 - 1.17 ~= _**-20 units**_ and -50 - 1.17 ~= _**-51 units**_ in the worst case.
+In case of farthest initial position and no exceeding speed we will have a return of -19 - 0.2 ~= _**-19.2 units**_.
+In the worst cases we have a return of -50 - 0.2 ~= _**-50 units**_.
+In case of maximum exceeding speed we have a return of -5 - 1.2 ~= _**-6 units**_ for the nearest initial position, -19 - 1.2 ~= _**-20 units**_ and -50 - 1.2 ~= _**-51 units**_ in the worst case.
 
 | Case                      | Exceeding speed | Return    |
 |---------------------------|-----------------|-----------|
@@ -103,7 +102,7 @@ The horizontal factor parameter is -1 / 2 ~= -0.5, the vertical factor parameter
 The parameter vector will be
 ```yaml
     hCrashedOnPlatform:
-      base: -0.17
+      base: -0.2
       hspeed: -0.5
     vCrashedOnPlatform:
       base: -0.17
@@ -114,27 +113,27 @@ The parameter vector will be
 
 In case of landing out of platform we penalize the distance from the platform.
 
-The best landing location is just out the platform at 10m, the reward is -0.33 units.
+The best landing location is just out the platform at 10m, the reward is -0.4 units.
 Starting from the farthest initial location at 141m from the platform and descending to the maximum vertical speed of 6 m/s, the shuttle land at 141 . 53 * 3 / 4 ~= 101m from the platform.
-We want the difference of rewards due to the distance be of 1 unit so that the rewards at 100m is -1.33 units.
+We want the difference of rewards due to the distance be of 1 unit so that the rewards at 100m is -1.4 units.
 
 Let us compute the flying return for the fastest case that is a descend to fastest vertical speed to land just at 10 m from the platform, just out of the platform.
 As seen in the landing the descent takes 53 steps for a return of about -5 units.
-The return is -5 - 0.33 ~= _**-5 units**_.
+The return is -5 - 0.4 ~= _**-5 units**_.
 
-In case of starting from the farthest initial location and descending directly the return is -18 - 1.33 ~= _**-19 units**_.
-In case of starting from the farthest initial location and descending planning to 10m from the platform it takes (141 - 10) * (-0.1) - 0.33 ~= _**-13 units**_.
+In case of starting from the farthest initial location and descending directly the return is -18 - 1.4 ~= _**-19 units**_.
+In case of starting from the farthest initial location and descending planning to 10m from the platform it takes (141 - 10) * (-0.1) - 0.4 ~= _**-13 units**_.
 
 The worst case is when the shuttle uses all the fuel flying opposite the platform.
-The distance factor is -1 / (100 - 10) ~= -0.0111 and the base factor is -0.33 - 10 * (-0.0111) ~= -0.219
-The final distance is 244 * 3 / 4 + 141 ~= 324m, the reward is 324 * (-0.0111) - 0.219 ~= _**-3.81 units**_ and a final return of -3,81 + 244 *(-1) ~= _**-248 units**_.
+The distance factor is -1 / (100 - 10) ~= -0.0111 and the base factor is -0.4 - 10 * (-0.0111) ~= -0.29
+The final distance is 244 * 3 / 4 + 141 ~= 324m, the reward is 324 * (-0.0111) - 0.29 ~= _**-3.9 units**_ and a final return of -3.9 + 244 *(-1) ~= _**-248 units**_.
 
 The rewards due to the platform distance are
 | Distance from platform | Reward       |
 |------------------------|--------------|
 | 10m                    |  -0.33 units |
 | 100m                   |  -1.33 units |
-| 324m                   |  -3.81 units |
+| 324m                   |  -3.9 units  |
 
 The returns are
 | Case                                  | Distance from platform | Return     |
@@ -156,6 +155,12 @@ The parameter vector will be
 In case of crash out of platform we penalize both the distance from the platform and the exceeding speed.
 We assume the penalty factor due to the distance be comparable to the penalty factor due to the exceeding speed.
 We apply the same reasoning and results of the previous case of landing out of platform and add just the exceeding speed factor.
+
+The rewards are
+| Horizontal exceeding speed | Vertical exceeding speed | 10m from platform | 100m from platform |
+|----------------------------|--------------------------|-------------------|--------------------|
+| 0 m/s                      | 0 m/s                    | 0.5         | -25 units          |
+| 2 m/s                      | 4 m/s                    | -25 units         | -40 units          |
 
 The case when the initial position allows to arrive to 10m from platform and maximum exceeding speed has a return of -15 - 15 ~= _**-30 units**_.
 
