@@ -116,7 +116,7 @@ In case of landing out of platform we penalize the distance from the platform.
 
 The best landing location is just out the platform at 10m, the reward is -0.33 units.
 Starting from the farthest initial location at 141m from the platform and descending to the maximum vertical speed of 6 m/s, the shuttle land at 141 . 53 * 3 / 4 ~= 101m from the platform.
-We want the difference of rewards due to the distance be of 1 unit, so the
+We want the difference of rewards due to the distance be of 1 unit.
 
 The rewards due to the platform distance are
 | Distance from platform | Reward       |
@@ -133,7 +133,7 @@ In case of starting from the farthest initial location and descending planning t
 
 The worst case is when the shuttle uses all the fuel flying opposite the platform.
 The distance factor is -1 / (100 - 10) ~= -0.0111 and the base factor is -0.33 - 10 * (-0.0111) ~= -0.219
-The final distance is 244 * 3 / 4 + 141 ~= 324m, the reward is 324 * (-0.0111) - 0.219 ~= -3.81 units and a final return of -3,81 + 244 *(-1) ~= _**-248 units**_.
+The final distance is 244 * 3 / 4 + 141 ~= 324m, the reward is 324 * (-0.0111) - 0.219 ~= _**-3.81 units**_ and a final return of -3,81 + 244 *(-1) ~= _**-248 units**_.
 
 The returns are
 | Case                                  | Distance from platform | Return     |
