@@ -1,4 +1,4 @@
-* [Introduction](https://github.com/m-marini/scalarl/wiki/Home)
+* [Introduction](Home)
   * [Actions](https://github.com/m-marini/scalarl/wiki/Home#Actions)
   * [Rewards](https://github.com/m-marini/scalarl/wiki/Home#Rewards)
   * [Signals](https://github.com/m-marini/scalarl/wiki/Home#Signals)
