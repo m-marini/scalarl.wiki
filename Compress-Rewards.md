@@ -85,7 +85,6 @@ The rewards are
 We always consider the paths that bring to the platform. The best case is -5 units of flying return so the final return will be (-5 - 0.2) ~= _**-5 units**_.
 
 In case of farthest initial position and no exceeding speed we will have a return of -19 - 0.2 ~= _**-19.2 units**_.
-In the worst cases we have a return of -50 - 0.2 ~= _**-50 units**_.
 In case of maximum exceeding speed we have a return of -5 - 1.2 ~= _**-6 units**_ for the nearest initial position, -19 - 1.2 ~= _**-20 units**_ and -50 - 1.2 ~= _**-51 units**_ in the worst case.
 
 | Case                      | Exceeding speed | Return    |
@@ -94,7 +93,6 @@ In case of maximum exceeding speed we have a return of -5 - 1.2 ~= _**-6 units**
 | Nearest initial location  | Max             | -6 units  |
 | Farthest initial location | 0 m/s           | -19 units |
 | Farthest initial location | Max             | -20 units |
-| Worst case                | 0 m/s           | -50 units |
 | Worst case                | Max             | -51 units |
 
 The horizontal factor parameter is -1 / 2 ~= -0.5, the vertical factor parameter is -1 / 4  ~= -0.25
@@ -181,7 +179,7 @@ The returns are
 | Nearest position to 10m   | Max             | -7 units  |
 | Farther position to 100 m | 0 m/s           | -7 units  |
 | Farther position to 100 m | Max             | -8 units  |
-| Farther position to 10 m  | Max             | -14 units |
+| Farther position to 10 m  | 0 m/s           | -14 units |
 | Farther position to 10 m  | Max             | -15 units |
 | Worst case                | Max             | -249 units |
 
