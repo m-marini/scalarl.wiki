@@ -201,38 +201,47 @@ The parameter vector will be
 
 In case of out of fuel we penalize both the distance from the platform and the height from ground.
 
-The best case is to fly as long as possible to arrive to the platform at height tending to 0m.
-In such case the sum of rewards of flying steps is 244 * (-0.1) ~= -24 units.
-Under this condition we want the return be less the the return of crash at 100m from platform at maximum speed that is _**-45 units**_.
-The reward shall be -45+24 ~= -21 units
+We need the maximum reward, at 0m from the platform and 0m of height, be -0.8 units
+Than we impose that the difference of reward due to the distance be equal to the penalty factor due to the height.
 
-Than we impose that the difference of reward due to the distance be comparable to the one of landing out of platform, that is -15 units and be the same for the penalty factor due to the height.
 The rewards are
-
 |Height | 0m from platform  | 100m from platform |
 |-------|-------------------|--------------------|
-| 0 m   | -21 units         | -36 units          |
-| 150m  | -36 units         | -51 units          |
+| 0 m   | -0.8 units         | -1.8 units          |
+| 150m  | -1.8 units         | -2.8 units          |
+
+The best case is to fly as long as possible to arrive to the platform at height tending to 0m.
+In such case the sum of rewards of flying steps is 244 * (-0.1) ~= -24 units.
+Under this condition return is -24 - 0.8 ~= -25 units
 
 The returns will be
 
 |Height | 0m from platform  | 100m from platform |
 |-------|-------------------|--------------------|
-| 0 m   | -45 units         | -60 units          |
-| 150m  | -60 units         | -75 units          |
+| 0 m   | -25 units         | -26 units          |
+| 150m  | -27 units         | -27 units          |
 
-The distance factor is (-60 - -45) / 100 ~= -0.15, the height factor is (-60 - - 45) / 150 ~= -0.1 and the base factor is -45
+The distance factor is -1 / 100 ~= -0.1, the height factor is -1 / 150 ~= -0.00667 and the base factor is 0.8
 
 The worst case is when the shuttle flies from the farthest location ascending to the highest height.
-The final reward is -21 + (324 - 10) / (100 - 10) (-15) - 15 ~= -88 units.
-The return is 244 * (-1) - 88 ~= _**-332 units**_.
+The final reward is 324 * (-0.1) - 1 - 0.8 ~= -34 units.
+The return is 244 * (-1) - 34 ~= _**-66 units**_.
+
+The returns are
+| Case                      | Distance | Height | Return    |
+|---------------------------|----------|--------|-----------|
+| Best                      | 0m       | 0m     | -24 units |
+| Best                      | 100m     | 0m     | -25 units |
+| Best                      | 0m       | 150m   | -25 units |
+| Best                      | 0m       | 150m   | -26 units |
+| Worst                     | 324m     | 150m   | -66 units |
 
 The parameter vector will be
 ```yaml
     outOfFuel:
-      base: -45
-      distance: -0.15
-      height: -0.1
+      base: -0.8
+      distance: -0.1
+      height: -6.67e-3
 ```
 
 ### Out of range reward
