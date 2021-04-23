@@ -277,7 +277,7 @@ It flies to 141 + 244 * 3 / 4 ~= 324m from the platform.
 The rewards is 324 * (0.0943) - 1 ~= -32 units and the return is 244 * (-1) -32 ~= _**-275 units**_
 
 The returns are
-| Case                                       | Rewards    |
+| Case                                       | Return     |
 |--------------------------------------------|------------|
 | Highest location of 100m over the platform | -4 units   |
 | Lowest location of 80m over the platform   | -5 units   |
