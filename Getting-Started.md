@@ -83,3 +83,23 @@ and 4 dump files:
 - `dump-11-4.csv`
 
 each containing 10 epochs sequence.
+
+### Running different configuration
+
+You may use different configuration file to run the simulation
+
+Currently there are 4 configurations available:
+
+* `lander-11.yaml`: Discrete agent without planning and prioritized rewards
+* `lander-12.yaml`: Discrete agent with prioritized swapping planning and prioritized rewards
+* `lander-21.yaml`: Discrete agent without planning and compressed rewards
+* `lander-22.yaml`: Discrete agent with prioritized swapping planning and compressed rewards
+
+First you have to build the code as in the Build chapter.
+
+At folder v5 you can find the script to run analysis of the performance.
+You can run a single epoch by running
+```bash
+    ./runnit.sh 11 1 1
+```
+It generates a single epoch session using the `lander-11.yaml` configuration file
