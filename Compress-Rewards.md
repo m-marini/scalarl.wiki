@@ -59,6 +59,12 @@ In case of landed on the platform we set the reward to _**+1 unit**_.
 
 The final results are _**-18 unites**_ in case of farthest initial location, _**-4 units**_ in case of nearest initial location and _**-49 units**_ in the worst case when the shuttle uses all the fuel.
 
+| Cases                     | Return |
+|---------------------------|--------|
+| Nearest initial location  | -4     |
+| Farthest initial location | -18    |
+| Worst case                | -49    |
+
 The parameter vector is
 ```yaml
     landed:
@@ -72,7 +78,7 @@ In case of crashing on platform we penalize the exceeding speed.
 We want the difference of rewards due to the exceeding speed be of 1 unit, so the
 
 The rewards are
-| Horizantal exceeding speed | Vertical exceeding speed | Reward |
+| Horizontal exceeding speed | Vertical exceeding speed | Reward |
 |----------------------------|--------------------------|--------|
 | 0 m/s                      | 0 m/s                    | -0.17  |
 | 2 m/s                      | 4 m/s                    | -1.17  |
@@ -81,7 +87,16 @@ We always consider the paths that bring to the platform. The best case is -5 uni
 
 In case of farthest initial position and no exceeding speed we will have a return of -19 - 0.17 ~= _**-19.17 units**_.
 In the worst cases we have a return of -50 - 0.17 ~= _**-50.17 units**_.
-In case of maximum exceeding speed we have a return of -5 - 1.17 ~= _**-6.17 units**_ for the nearest initial position, -19 - 1.17 ~= _**-20.17 units**_ and -46 - 1.17 ~= _**-47.17 units**_ in the worst case.
+In case of maximum exceeding speed we have a return of -5 - 1.17 ~= _**-6.17 units**_ for the nearest initial position, -19 - 1.17 ~= _**-20.17 units**_ and -50 - 1.17 ~= _**-51.17 units**_ in the worst case.
+
+| Case                      | Exceeding speed | Return |
+|---------------------------|-----------------|--------|
+| Nearest initial location  | 0 m/s           | -5.17  |
+| Nearest initial location  | Max             | -6.17  |
+| Farthest initial location | 0 m/s           | -19.17 |
+| Farthest initial location | Max             | -20.17 |
+| Worst case                | 0 m/s           | -50.17 |
+| Worst case                | Max             | -51.17 |
 
 The horizontal factor parameter is -1 / 2 ~= -0.5, the vertical factor parameter is -1 / 4  ~= -0.25
 
