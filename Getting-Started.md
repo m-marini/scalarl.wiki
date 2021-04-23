@@ -95,11 +95,8 @@ Currently there are 4 configurations available:
 * `lander-21.yaml`: Discrete agent without planning and compressed rewards
 * `lander-22.yaml`: Discrete agent with prioritized swapping planning and compressed rewards
 
-First you have to build the code as in the Build chapter.
-
-At folder v5 you can find the script to run analysis of the performance.
-You can run a single epoch by running
+E.g.
+To run a simulation session with `lander21.yaml` configuration file, execute the following command
 ```bash
-    ./runnit.sh 11 1 1
+    ./runnit.sh 21 1 1
 ```
-It generates a single epoch session using the `lander-11.yaml` configuration file
