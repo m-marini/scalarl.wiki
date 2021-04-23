@@ -1,5 +1,5 @@
 * [Introduction](Home)
-  * [Actions](https://github.com/m-marini/scalarl/wiki/Home#Actions)
+  * [Actions](Home#Actions)
   * [Rewards](https://github.com/m-marini/scalarl/wiki/Home#Rewards)
   * [Signals](https://github.com/m-marini/scalarl/wiki/Home#Signals)
 * [Getting Started](https://github.com/m-marini/scalarl/wiki/Getting-Started)
