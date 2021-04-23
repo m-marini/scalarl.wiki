@@ -1,15 +1,14 @@
+The prioritized rewards is a rule set to compute the rewards proportional to a defined priority of final returns.
 
-The prioritized rewards is a rule set to compute the rewards proportional to a defined priority of status.
-The higher the priority status, the higher the reward.
+The higher the final return, the higher the reward.
 
-### State Priority
+### Final State Priority
 
-Let's order the bad final states by severity:
+Let's order the bad final states by priority:
 
 | States                                       | Priority |
 |----------------------------------------------|----------|
 | Landed                                       | Highest  |
-| Flying                                       | ...      |
 | HCrashedOnPlatform, VCrashedOnPlatform       | ...      |
 | LandedOutOfPlatform                          | ...      |
 | VCrashedOutOfPlatform, HCrashedOutOfPlatform | ...      |
