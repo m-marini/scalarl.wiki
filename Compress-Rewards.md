@@ -75,7 +75,7 @@ The parameter vector is
 
 In case of crashing on platform we penalize the exceeding speed.
 
-We want the difference of rewards due to the exceeding speed be of 1 unit, so the
+We want the difference of rewards due to the exceeding speed be of 1 unit
 
 The rewards are
 | Horizontal exceeding speed | Vertical exceeding speed | Reward |
@@ -83,20 +83,20 @@ The rewards are
 | 0 m/s                      | 0 m/s                    | -0.17  |
 | 2 m/s                      | 4 m/s                    | -1.17  |
 
-We always consider the paths that bring to the platform. The best case is -5 units of flying return so the final return will be (-5 - 0.17) = _**-5.17 units**_.
+We always consider the paths that bring to the platform. The best case is -5 units of flying return so the final return will be (-5 - 0.17) ~= _**-5 units**_.
 
 In case of farthest initial position and no exceeding speed we will have a return of -19 - 0.17 ~= _**-19.17 units**_.
-In the worst cases we have a return of -50 - 0.17 ~= _**-50.17 units**_.
-In case of maximum exceeding speed we have a return of -5 - 1.17 ~= _**-6.17 units**_ for the nearest initial position, -19 - 1.17 ~= _**-20.17 units**_ and -50 - 1.17 ~= _**-51.17 units**_ in the worst case.
+In the worst cases we have a return of -50 - 0.17 ~= _**-50 units**_.
+In case of maximum exceeding speed we have a return of -5 - 1.17 ~= _**-6 units**_ for the nearest initial position, -19 - 1.17 ~= _**-20 units**_ and -50 - 1.17 ~= _**-51 units**_ in the worst case.
 
-| Case                      | Exceeding speed | Return |
-|---------------------------|-----------------|--------|
-| Nearest initial location  | 0 m/s           | -5.17  |
-| Nearest initial location  | Max             | -6.17  |
-| Farthest initial location | 0 m/s           | -19.17 |
-| Farthest initial location | Max             | -20.17 |
-| Worst case                | 0 m/s           | -50.17 |
-| Worst case                | Max             | -51.17 |
+| Case                      | Exceeding speed | Return    |
+|---------------------------|-----------------|-----------|
+| Nearest initial location  | 0 m/s           | -5 units  |
+| Nearest initial location  | Max             | -6 units  |
+| Farthest initial location | 0 m/s           | -19 units |
+| Farthest initial location | Max             | -20 units |
+| Worst case                | 0 m/s           | -50 units |
+| Worst case                | Max             | -51 units |
 
 The horizontal factor parameter is -1 / 2 ~= -0.5, the vertical factor parameter is -1 / 4  ~= -0.25
 
@@ -112,36 +112,42 @@ The parameter vector will be
 
 ### Landing out of platform reward
 
-In case of landing out of platform we penlize the distance from the platform.
+In case of landing out of platform we penalize the distance from the platform.
+
+The best landing location is just out the platform at 10m, the reward is -0.33 units.
+Starting from the farthest initial location at 141m from the platform and descending to the maximum vertical speed of 6 m/s, the shuttle land at 141 . 53 * 3 / 4 ~= 101m from the platform.
+We want the difference of rewards due to the distance be of 1 unit, so the
+
+The rewards due to the platform distance are
+| Distance from platform | Reward       |
+|------------------------|--------------|
+| 10m                    |  -0.33 units |
+| 100m                   |  -1.33 units |
 
 Let us compute the flying return for the fastest case that is a descend to fastest vertical speed to land just at 10 m from the platform, just out of the platform.
-As seen in the landing the descent takes 53 steps for a return of about -5 units. We want the return be always less then the return in case the shuttle crash on the platform at exceeding speed tending to 0 m/s so be less then _**-15 units**_.
+As seen in the landing the descent takes 53 steps for a return of about -5 units.
+The return is -5 - 0.33 ~= _**-5 units**_.
 
-The reward at 10m of land should be -10 units.
-
-Starting from the farthest initial location at 141m from the platform and planning to 10m from the platform at a horizontal speed of 3 m/s, the shuttle takes (141 - 10) * 4 / 3 ~= 175 steps equivalent to 175 * (-0.1) ~= -18 units.
-In such case the returns is -18-10 ~= _**-28 units**_  and the difference due to the initial position is (18-5) ~= 13 units.
-
-Starting from the farthest initial location at 141m from the platform and descending to the maximum vertical speed of 6 m/s, the shuttle land at 141 . 53 * 3 / 4 = 101m from the platform.
-To make the learning process sensible to the platform distance, we ensure the return in this case be less then the return of planning path from the highest height, that is less ~< -15-13 ~< -28 units. Let say it is _**-30 units**_.
-
-The reward due to the platform distance be
-
-| Distance from platform | Reward     |
-|------------------------|------------|
-| 10m                    |  -10 units |
-| 100m                   |  -25 units |
-
-The distance factor is (-25 - -10) / (100 -10) ~= -0.167 and the base factor is -10 - 10 * (-0.167) ~= -8.33
+In case of starting from the farthest initial location and descending directly the return is -18 - 1.33 ~= _**-19 units**_.
+In case of starting from the farthest initial location and descending planning to 10m from the platform it takes (141 - 10) * (-0.1) - 0.33 ~= _**-13 units**_.
 
 The worst case is when the shuttle uses all the fuel flying opposite the platform.
-The final distance is 244 * 3 / 4 + 141 ~= 324m, the rewards is (324 - 10) * (-25+10) / (100 - 10) -10 ~= -62 units and a final return of -62 + 244 *(-1) = _**-306 units**_.
+The distance factor is -1 / (100 - 10) ~= -0.0111 and the base factor is -0.33 - 10 * (-0.0111) ~= -0.219
+The final distance is 244 * 3 / 4 + 141 ~= 324m, the reward is 324 * (-0.0111) - 0.219 ~= -3.81 units and a final return of -3,81 + 244 *(-1) ~= _**-248 units**_.
+
+The returns are
+| Case                                  | Distance from platform | Return     |
+|---------------------------------------|------------------------|------------|
+| Nearest initial location              | 10m                    | -5 units   |
+| Farthest initial location by planning | 10m                    | -13 units  |
+| Farthest initial location             | 100m                   | -18 units  |
+| Worst case                            | 324m                   | -248 units |
 
 The parameter vector will be
 ```yaml
     landedOutOfPlatform:
-      base: -8.33
-      distance: -0.167
+      base: -0.219
+      distance: -0.0111
 ```
 
 ### Crashing out of platform reward
