@@ -74,24 +74,24 @@ We want the difference of rewards due to the exceeding speed be of 1 unit, so th
 The rewards are
 | Horizantal exceeding speed | Vertical exceeding speed | Reward |
 |----------------------------|--------------------------|--------|
-| 0 m/s                      | 0 m/s                    | -0.1   |
-| 2 m/s                      | 4 m/s                    | -1.1   |
+| 0 m/s                      | 0 m/s                    | -0.17  |
+| 2 m/s                      | 4 m/s                    | -1.17  |
 
-We always consider the paths that bring to the platform. The best case is -5 units of flying return so the final return will be (-5 - 0.1) = _**-5.1 units**_.
+We always consider the paths that bring to the platform. The best case is -5 units of flying return so the final return will be (-5 - 0.17) = _**-5.17 units**_.
 
-In case of farthest initial position and no exceeding speed we will have a return of -19 - 0.1 ~= _**-19.1 units**_.
-In the worst cases we have a return of -50 - 0.1 ~= _**-50.1 units**_.
-In case of maximum exceeding speed we have a return of -5 - 1.1 ~= _**-6.1 units**_ for the nearest initial position, -19 - 1.1 ~= _**-20.1 units**_ and -46 - 1.1 ~= _**-47.1 units**_ in the worst case.
+In case of farthest initial position and no exceeding speed we will have a return of -19 - 0.17 ~= _**-19.17 units**_.
+In the worst cases we have a return of -50 - 0.17 ~= _**-50.17 units**_.
+In case of maximum exceeding speed we have a return of -5 - 1.17 ~= _**-6.17 units**_ for the nearest initial position, -19 - 1.17 ~= _**-20.17 units**_ and -46 - 1.17 ~= _**-47.17 units**_ in the worst case.
 
 The horizontal factor parameter is -1 / 2 ~= -0.5, the vertical factor parameter is -1 / 4  ~= -0.25
 
 The parameter vector will be
 ```yaml
     hCrashedOnPlatform:
-      base: -0.1
+      base: -0.17
       hspeed: -0.5
     vCrashedOnPlatform:
-      base: -0.1
+      base: -0.17
       vspeed: -0.25
 ```
 
