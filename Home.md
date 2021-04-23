@@ -68,6 +68,52 @@ z(t+1) = z(t) + vz(t+1) dt
 dt = 0.25 seconds
 ```
 
+### Rewards
+
+A reward system framework is necessary to better address the long term reward problem.
+
+The reward should consider the distance from the platform and the speed of shuttle.
+In particular the reward should penalize
+
+- the horizontal distance from the platform (0, 0, 0)
+- the height
+- speed directions opposite the platform direction
+- horizontal speeds exceeding the optimal horizontal speed 
+- vertical speeds exceeding the optimal vertical speed
+
+The speed direction reward is proportional to the scalar product of speed versor and platform versor:
+```
+rho = - (v . r) / (|v| |r|)
+```
+* `r` is the shuttle position 
+* `v` is the shuttle speed
+
+The optimal horizontal speed should be in range between 0 and the  horizontal landing speed. The optimal vertical speed should be in range between but 0 and the vertical landing speed.
+
+The speed surplus may be compute as
+```
+dv =  max( |v - v0| - dv, 0 
+v0 = (vmin + vmax) / 2
+dv = (vmax - vmin) / 2
+```
+
+For each state _s_ we define the reward as
+```
+R = fs(r, v)
+R = gs(rho, rh, z, dvh, dvz)
+rh = sqrt(x^2 + y^2)
+vh = sqrt{vx^2 + vy^2)
+gs(rho, rh, z, vh, vz) = a(s) + arho(s) rho + arh(s) rh + az(s) z + avh(s) dvh  + avz(s) dvz
+```
+
+The reward is composed by:
+- `a(s)` a fixed base value positive if the state is desired or negative if the status is undesired
+- `arho(s)` a non negative value depending on direction difference,
+- `arh(s)` a non positive value depending on horizontal distance from platform,
+- `az(s)` a non positive value depending on height,
+- `avh(s)` a non positive value depending on horizontal speed exceeding the optimal horizontal speed
+- `avz(s)` a non positive value depending on absolute difference between vertical speed and optimal speed.
+
 ### Signals
 
 The game has different ways of presenting the game status to the agent.
@@ -80,7 +126,6 @@ In any case, we start from a basic vector in six dimensions where they are repre
 - the vertical speed (m/s)
 
 The signal is then normalized in the range -1, 1 depending on the range specific for each dimension.
-Il segnale viene poi normalizzato nell'intervallo -1, 1 secondo negli intervalli di valori specifici di ogni dimensione
 | Signal             | Range           |
 |--------------------|----------------:|
 | Platform direction | -3.14, 3.14 RAD |
@@ -90,7 +135,7 @@ Il segnale viene poi normalizzato nell'intervallo -1, 1 secondo negli intervalli
 | H Speed            |        0, 8 m/s |
 | V Speed            |     -16, 16 m/s |
 
-#### Contiunous signals
+#### Continuous signals
 
 The continuous signals consists in the normalized vector
 
@@ -106,7 +151,7 @@ The continuous signals consists in the normalized vector
 #### Tiles Signals
 
 The tile signals is base on 32 tiles with 2 possible values producing a binary vector of 32 * 2^6 = **2048** dimensions.
-This corse coding allow to recognize states within the precision of 1/32 of the range:
+This course coding allow to recognize states within the precision of 1/32 of the range:
 | Signal             | Precision             |
 |--------------------|----------------------:|
 | Platform direction | 0.196 RAD (11.25 DEG) |
