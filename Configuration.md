@@ -64,7 +64,7 @@ The configuration file is a YAML file that define the simulation parameters.
     - **`avgReward`**: initial average reward
     - **`rewardDecay`**: reward decay factor
     - **`valueDecay`**: value decay factor
-    - **`rewardRange`**: reward range
+    - **`rewardRange`**: the range of action advantage or action value
   - **`network`**: Set of ANN parameters
     - **`seed`**: Random generator seed
     - **`activation`**: (**`SOFTPLUS`**) output activation function
