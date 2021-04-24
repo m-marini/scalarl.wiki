@@ -90,10 +90,11 @@ You may use different configuration file to run the simulation
 
 Currently there are 4 configurations available:
 
-* `lander-11.yaml`: Discrete agent without planning and prioritized rewards
-* `lander-12.yaml`: Discrete agent with prioritized swapping planning and prioritized rewards
-* `lander-21.yaml`: Discrete agent without planning and compressed rewards
-* `lander-22.yaml`: Discrete agent with prioritized swapping planning and compressed rewards
+* `lander-11.yaml`: Discrete agent without planning and prioritized rewards, continuos status encoder
+* `lander-12.yaml`: Discrete agent with prioritized swapping planning and prioritized rewards, continuos status encoder
+* `lander-21.yaml`: Discrete agent without planning and compressed rewards, continuos status encoder
+* `lander-22.yaml`: Discrete agent with prioritized swapping planning and compressed rewards, continuos status encoder
+* `lander-11.yaml`: Discrete agent without planning and compressed rewards, tiles status encoder
 
 E.g.
 To run a simulation session with `lander21.yaml` configuration file, execute the following command
