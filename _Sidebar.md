@@ -6,6 +6,7 @@
   * [Build](Getting-Started#Build)
   * [Run](Getting-Started#Run)
   * [Single epoch simulation](Getting-Started#generate-a-single-epoch-simulation)
+  * [Running different configuration](Running-different-configuration)
 * [Priority Rewards](Prioritized-Rewards)
   * [Flying reward](Prioritized-Rewards#flying-reward)
   * [Landed reward](Prioritized-Rewards#landed-reward)
