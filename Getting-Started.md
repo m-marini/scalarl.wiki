@@ -13,9 +13,9 @@ In the `target/universal/stage` folder you will find all the files to run the si
 
 ### Run
 
-To run a simulation session you need a configuration file (e.g. `v5/lander11.yaml`) and execute the following command
+To run a simulation session you need a configuration file (e.g. `v6/lander11.yaml`) and execute the following command
 ```bash
-    ../target/universal/stage/bin/scalarl --conf=v5/lander11.yaml
+    ../target/universal/stage/bin/scalarl --conf=v6/lander11.yaml
 ```
 
 If kpi file or trace file or dump file are required for analysis add the parameters to the command and execute:
@@ -29,7 +29,7 @@ If you want to analyze the performance of the system you have to generate a lot 
 
 First you have to build the code as in the Build chapter.
 
-At folder v5 you can find the script to run analysis of the performance.
+At folder v6 you can find the script to run analysis of the performance.
 You can run a single epoch by running
 ```bash
     ./runnit.sh 11 1 1
@@ -90,11 +90,10 @@ You may use different configuration file to run the simulation
 
 Currently there are 4 configurations available:
 
-* `lander-11.yaml`: Discrete agent without planning and prioritized rewards, continuos status encoder
-* `lander-12.yaml`: Discrete agent with prioritized swapping planning and prioritized rewards, continuos status encoder
-* `lander-21.yaml`: Discrete agent without planning and compressed rewards, continuos status encoder
-* `lander-22.yaml`: Discrete agent with prioritized swapping planning and compressed rewards, continuos status encoder
-* `lander-11.yaml`: Discrete agent without planning and compressed rewards, tiles status encoder
+* `lander-111.yaml`: Discrete agent without planning, compressed rewards, continuos status encoder
+* `lander-112.yaml`: Discrete agent with prioritized swapping plannin, compressed rewards, continuos status encoder
+* `lander-121.yaml`: Discrete agent without planning, compressed rewards, tiles status encoder
+* `lander-122.yaml`: Discrete agent with prioritized swapping plannin, compressed rewards, tiles status encoder
 
 E.g.
 To run a simulation session with `lander21.yaml` configuration file, execute the following command
