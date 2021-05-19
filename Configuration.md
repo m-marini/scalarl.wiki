@@ -69,7 +69,7 @@ The configuration file is a YAML file that define the simulation parameters.
       - **`ranges`**: Array of ranges for each dimension
       - **`type`**: `Continuous` continuous state encoder
       - **`type`**: `Tiles` tiles state encoder the state is coded as overlapping tiles features
-      - **`noTiles`**: Array of nomber of tiles for each dimension
+      - **`noTiles`**: Array of number of tiles for each dimension
       - **`type`**: `Discrete` discrete state encoder (each dimension value is coded as a discrete value)
       - **`noValues`**: Array of number of value for each dimension
       - **`type`**: `Features` features state encoder (each non overlapping tiles is coded as a feature in a binary vectors)
