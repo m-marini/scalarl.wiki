@@ -1,6 +1,6 @@
 The configuration file is a YAML file that define the simulation parameters.
 
-## Version 5
+## Version 6
 
 - **`version`**: Define the configuration file version
 - **`env`**: Environment parameters
@@ -64,7 +64,16 @@ The configuration file is a YAML file that define the simulation parameters.
     - **`avgReward`**: initial average reward
     - **`rewardDecay`**: reward decay factor
     - **`valueDecay`**: value decay factor
-    - **`rewardRange`**: the range of action advantage or action value
+    - **`rewardRange`**: single element array with the range of action advantage or action value
+    - **`stateEncoder`**: state encoder
+      - **`ranges`**: Array of ranges for each dimension
+      - **`type`**: `Continuous` continuous state encoder
+      - **`type`**: `Tiles` tiles state encoder the state is coded as overlapping tiles features
+      - **`noTiles`**: Array of nomber of tiles for each dimension
+      - **`type`**: `Discrete` discrete state encoder (each dimension value is coded as a discrete value)
+      - **`noValues`**: Array of number of value for each dimension
+      - **`type`**: `Features` features state encoder (each non overlapping tiles is coded as a feature in a binary vectors)
+      - **`noValues`**: Array of number of value for each dimension
   - **`network`**: Set of ANN parameters
     - **`seed`**: Random generator seed
     - **`activation`**: (**`SOFTPLUS`**) output activation function
@@ -97,10 +106,7 @@ The configuration file is a YAML file that define the simulation parameters.
     - **`stateKey`**: Set of status encoder parameter (6 dimensions: see signalRanges)
       - **`type`**: `Binary` Binary vector encoder (binary vector)
       - **`type`**: `Discrete` Discrete vector encoder (integer vector)
-      - **`type`**: `NormalTiles` normal tiles encoder range (-1,1) vector
-      - **`noTiles`**: Array of number of tiles for each dimension
-      - **`type`**: `Tiles` range tiles encoder
-      - **`noTiles`**: Array of number of tiles for each dimension
+      - **`noValues`**: Array of number of tiles for each dimension
       - **`ranges`**: Array of ranges for each dimension
     - **`actionsKey`**: Set of action encoder parameter (3 dimensions: see actors)
       - ... See stateKey encode types
