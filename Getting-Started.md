@@ -109,6 +109,6 @@ The parameter can be incremented or decremented to some fix factor, usually the 
 
 The approximates limits to the next or previous values are
 
-- 0.548 <= x < 1.7,  x = 1
-- 1.7 <= x < 5.48, x = 3
+- 1.7e0 <= x < 5.48e0, x = 3
+- 5.48e0 <= x < 1.7e1,  x = 10
  
