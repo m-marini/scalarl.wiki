@@ -61,6 +61,7 @@ The configuration file is a YAML file that define the simulation parameters.
     - [...]: vertical speed range (m/s)
   - **`agent`**: Set of agent parameters
     - **`type`**: (`ActorCritic`) Actor type
+    - **`modelPath`**: Path of network model of agent to load
     - **`avgReward`**: initial average reward
     - **`rewardDecay`**: reward decay factor
     - **`valueDecay`**: value decay factor
