@@ -96,5 +96,8 @@ The parameter can be incremented or decremented to some fix factor, usually the 
 
 The approximates limits to the next or previous values are
 
-- 1.7e(n) <= x < 5.48e(n), x = 3e(n)
-- 5.48e(n) <= x < 1.7e(n+1),  x = 1e(n+1)
+| Rounded value | Minimum value | Maximum value |
+|---------------|---------------|---------------|
+|         3e(n) |       1.7e(n) |      5.48e(n) |
+|       1e(n+1) |      5.48e(n) |     1.7e(n+1) |
+
