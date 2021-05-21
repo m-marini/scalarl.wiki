@@ -114,6 +114,7 @@ The configuration file is a YAML file that define the simulation parameters.
     - **`numSteps`**: Number of steps
     - **`seed`**: Random generator seed
     - **`kpisOnPlanning`**: true to dump kpi on planning
+    - **`modelFile`**: path of agent model
 
 Example:
 
