@@ -7,6 +7,7 @@
   * [Run](Getting-Started#Run)
   * [Single epoch simulation](Getting-Started#generate-a-single-epoch-simulation)
   * [Running different configuration](Getting-Started#running-different-configuration)
+  * [Comand line options](Getting-Started#command-line-options)
 * [Priority Rewards](Prioritized-Rewards)
   * [Flying reward](Prioritized-Rewards#flying-reward)
   * [Landed reward](Prioritized-Rewards#landed-reward)
