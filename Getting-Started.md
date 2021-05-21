@@ -111,4 +111,11 @@ The approximates limits to the next or previous values are
 
 - 1.7e(n) <= x < 5.48e(n), x = 3e(n)
 - 5.48e(n) <= x < 1.7e(n+1),  x = 1e(n+1)
- 
+
+### Command line options
+
+- `--conf=<filename>`: set the filename of configuration
+- `--epoch=<n>`: set the epoch number
+- `--kpiFile=<filename>`: set the filename of kpi
+- `--dumpFile=<filename>`: set the filename of dump
+- `--traceFile=<filename>`: set the filename of trace
