@@ -101,17 +101,6 @@ To run a simulation session with `lander21.yaml` configuration file, execute the
     ./runnit.sh 21 1 1
 ```
 
-### Scaling parameters
-
-When optimizing the learning of the agent the tecnic of empirical scaling some parameters can be applied.
-
-The parameter can be incremented or decremented to some fix factor, usually the value are ` ..., 0.1, 0.3, 1, 3, 10, 30, ... `.
-
-The approximates limits to the next or previous values are
-
-- 1.7e(n) <= x < 5.48e(n), x = 3e(n)
-- 5.48e(n) <= x < 1.7e(n+1),  x = 1e(n+1)
-
 ### Command line options
 
 - `--conf=<filename>`: set the filename of configuration
