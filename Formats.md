@@ -48,13 +48,12 @@ The trace file contains a record for each step.
 
 The episodes file contains a record for each episode.
 
-| Length | Offset | Field         |
-|-------:|-------:|---------------|
-|      1 |      1 | Epoch         |
-|      1 |      2 | Start Step    |
-|      1 |      2 | End Step      |
-|      1 |      3 | Final Status  |
-|      1 |      3 | Total return  |
+| Length | Offset | Field             |
+|-------:|-------:|-------------------|
+|      1 |      1 | Start trace index |
+|      1 |      2 | End trace index   |
+|      1 |      3 | Final Status      |
+|      1 |      4 | Total return      |
 
 
 ### Path format
