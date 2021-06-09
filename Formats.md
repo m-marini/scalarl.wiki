@@ -44,6 +44,27 @@ The trace file contains a record for each step.
 |      1 |     25 | V Speed h sigma        |
 |      1 |     26 | V Speed sigma          |
 
+### Episodes format
+
+The episodes file contains a record for each episode.
+
+| Length | Offset | Field         |
+|-------:|-------:|---------------|
+|      1 |      1 | Epoch         |
+|      1 |      2 | Start Step    |
+|      1 |      2 | End Step      |
+|      1 |      3 | Final Status  |
+|      1 |      3 | Total return  |
+
+
+### Path format
+
+The path file contains a record for each step.
+
+| Length | Offset | Field    |
+|-------:|-------:|----------|
+|      3 |      1 | Position |
+
 ### Status Codes
 
 | Value | Description           |
@@ -58,14 +79,3 @@ The trace file contains a record for each step.
 |     7 | OutOfRange            |
 |     8 | OutOfFuel             |
 
-### Episodes format
-
-The episodes file contains a record for each episode.
-
-| Length | Offset | Field         |
-|-------:|-------:|---------------|
-|      1 |      1 | Epoch         |
-|      1 |      2 | Start Step    |
-|      1 |      2 | End Step      |
-|      1 |      3 | Final Status  |
-|      1 |      3 | Total return  |
