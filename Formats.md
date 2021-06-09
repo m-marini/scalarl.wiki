@@ -57,3 +57,15 @@ The trace file contains a record for each step.
 |     6 | HCrashedOutOfPlatform |
 |     7 | OutOfRange            |
 |     8 | OutOfFuel             |
+
+### Episodes format
+
+The episodes file contains a record for each episode.
+
+| Length | Offset | Field         |
+|-------:|-------:|---------------|
+|      1 |      1 | Epoch         |
+|      1 |      2 | Start Step    |
+|      1 |      2 | End Step      |
+|      1 |      3 | Final Status  |
+|      1 |      3 | Total return  |
