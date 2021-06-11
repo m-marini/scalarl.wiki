@@ -88,6 +88,26 @@ analyzeGaussianAgent(
     BINS = 20)
 ```
 
+### Extracting episodes path from trace
+
+To extract episode path from trace you need first to identify which episodes select.
+
+Print the episode statistics running
+```octave
+episodesStats(DATA)
+```
+end select the reference status
+
+Then you can extract the path from trace 
+```octave
+extractPath(
+  DATA,
+  STATUS_CODE,
+  INDEX_CODE = -1,
+  NO_PREVIOUS_EPISODE = 10,
+  NO_FUTHER_EPISODES = 0)
+```
+
 ### Scaling parameters
 
 When optimizing the learning of the agent the tecnic of empirical scaling some parameters can be applied.
