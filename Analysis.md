@@ -96,9 +96,8 @@ Print the episode statistics running
 ```octave
 episodesStats(DATA)
 ```
-end select the reference status
 
-Then you can extract the path from trace 
+Select the reference status and extract the path from trace
 ```octave
 extractPath(
   DATA,
