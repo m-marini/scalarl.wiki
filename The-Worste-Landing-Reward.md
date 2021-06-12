@@ -1,13 +1,7 @@
-The compress reward system is a rule set to compute the rewards that apply the same principle of the [prioritized rewards](Prioritized-Rewards) but limits the range of rewards.
+The worste landing reward system is a rule set to compute the rewards that apply the same principle of the [prioritized rewards](Prioritized-Rewards) but basing on th worste landing case.
+The worste landing case is the ones that take consume all the fuel to land by moving at the minimum speed.
 
-The prioritized rewards system considers the final return to assign the rewards bringing to a high range of rewards.
-The result is that the final status with high priority, such as Landed, has absolute rewards values that is smaller than the low priority states. This reduces the agent's sensitivity to small changes in rewards.
-
-To resolve this issue we consider to priority the rewards instead of returns.
-
-The prioritization is obtained by assigning to each ordered state a corresponded ordered maximum level of rewards.
-
-So let the maximum level of rewards be in the range between -1 and 1.
+Let's start with the positive reward to 1 units in case of landed.
 
 | States                                       | Priority | Max rewards |
 |----------------------------------------------|----------|-------------|
@@ -56,13 +50,7 @@ The parameter vector is
 
 In case of landed on the platform we set the reward to _**+1 unit**_.
 
-The final results are _**-18 unites**_ in case of farthest initial location, _**-4 units**_ in case of nearest initial location and _**-49 units**_ in the worst case when the shuttle uses all the fuel.
-
-| Cases                     | Return |
-|---------------------------|--------|
-| Nearest initial location  | -4     |
-| Farthest initial location | -18    |
-| Worst case                | -49    |
+The worst landing case at any point is the one that consume all the fuel to land, that is -0.1 * 244 ~= _**-24.4 units**_
 
 The parameter vector is
 ```yaml
