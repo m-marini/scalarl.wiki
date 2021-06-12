@@ -185,7 +185,7 @@ At horizontal speed of 3 m/s and starting from the farthest location from the pl
 The only way to reach the out of range is by flying too high. In this case we want penalize the distance from the platform.
 
 At highest location over the platform at altitude of 150 m falling down at -6 m/s the shuttle take 150 * 4/ 6 ~= 100 steps with a return of -0.1 * 100 + 1 ~= -9 units
-The reward at this point should be less then the return so let it be -9 - 1 ~= _**10 **_units and set the distance factor be decremented the same as for flying horizontal max speed d / vh / dt * (-0.1) = -0.1 / 3 / 0.25 * d ~= 0.133 * d  - 10
+The reward at this point should be less then the return so let it be -9 - 1 ~= _**10**_ units and set the distance factor be decremented the same as for flying horizontal max speed d / vh / dt * (-0.1) = -0.1 / 3 / 0.25 * d ~= 0.133 * d  - 10
 
 Starting from the farthest location at 141m from the platform and altitude of 80m, flying toward the platform at horizontal speed of 3 m/s the shuttle leaves the area at 141 - 3 * 47 / 4 ~= 106m from platform
 
