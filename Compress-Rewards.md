@@ -102,26 +102,26 @@ In case of landing out of platform we penalize the distance from the platform.
 The adjacent states values correspond to the total return to go to the platform at max speed and landing there so the reward component depending on the distance has to be less then the adiacet values.
 To go to the platform the shuttule take (d - 10m) / vh / dt steps getting a total return equals to (d - 10m) / vh / dt * (-0.1) + 1 units,
 that is (d - 10) / 3 / 0.25 * (-0.1) + 1 ~= -0.133 * d + 2.333 units.
-At 10m of distance the landing reward is 1 unit but we want the case of landing out of platform be the priority reward (-0.4) so -0.133 (d - 10)  - 0.4 ~= -0.133 * d - 1.733
+At 10m of distance the landing reward is 1 unit but we want the case of landing out of platform be the priority reward (-0.4) so -0.133 (d - 10)  - 0.4 ~= -0.133 * d + 0.93
 
 The best landing location is just out the platform at 10m, the reward is _**-0.4**_ units.
-Starting from the farthest initial location at 141m from the platform and descending to the maximum vertical speed of 6 m/s, the shuttle land at 141 . 53 * 3 / 4 ~= 101m from the platform. The reward is -0.133 * 101 - 1.733 ~= _**-15.2**_ units
+Starting from the farthest initial location at 141m from the platform and descending to the maximum vertical speed of 6 m/s, the shuttle land at 141 . 53 * 3 / 4 ~= 101m from the platform. The reward is -0.133 * 101 + .933 ~= _**-12.5**_ units
 
 The worst case is when the shuttle uses all the fuel flying opposite the platform.
-The final distance is 244 * -0.133 + 141 ~= 324m, the reward is _**-44.8**_.
+The final distance is 244 * -0.133 + 141 ~= 324m, the reward is _**-42.2**_.
 
 The rewards due to the platform distance are
 
 | Distance from platform | Reward      |
 |------------------------|-------------|
 | 10m                    |  -0.4 units |
-| 101m                   | -15.2 units |
-| 324m                   | -44.8 units |
+| 101m                   | -12.5 units |
+| 324m                   | -42.2 units |
 
 The parameter vector will be
 ```yaml
     landedOutOfPlatform:
-      base: 1.933
+      base: 0.933
       distance: -0.133
 ```
 
