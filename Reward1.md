@@ -113,36 +113,35 @@ The parameter vector will be
 
 In case of landing out of platform we penalize the distance from the platform.
 The adjacent states values correspond to the total return to go to the platform at max speed and landing there so the reward component depending on the distance has to be less then the adiacet values.
-To go to the platform the shuttule take (d - 10m) / vh * dt steps getting a total return equals to (d - 10m) / vh * dt * (-0.1) + 1 units,
-that is (d - 10) / 3 * 0.25 * (-0.1) + 1 = -0.00833 * d + 1.083 units.
-Let us add the priority rewards (-0.4) and we get -0.00833 * d + 0.683 units.
+To go to the platform the shuttule take (d - 10m) / vh / dt steps getting a total return equals to (d - 10m) / vh / dt * (-0.1) + 1 units,
+that is (d - 10) / 3 / 0.25 * (-0.1) + 1 ~= -0.133 * d + 2.333 units.
+Let us add the priority rewards (-0.4) and we get -0.133 * d + 1.933 units.
 
 The best landing location is just out the platform at 10m, the reward is _**0.6**_ units.
-Starting from the farthest initial location at 141m from the platform and descending to the maximum vertical speed of 6 m/s, the shuttle land at 141 . 53 * 3 / 4 ~= 101m from the platform. The reward is _** -0.147**_ units
+Starting from the farthest initial location at 141m from the platform and descending to the maximum vertical speed of 6 m/s, the shuttle land at 141 . 53 * 3 / 4 ~= 101m from the platform. The reward is -0.133 * 101 + 1.933 ~= _**-11.5**_ units
 
 The worst case is when the shuttle uses all the fuel flying opposite the platform.
-The final distance is 244 * 3 / 4 + 141 ~= 324m, the reward is _**-2**_.
+The final distance is 244 * -0.133 + 141 ~= 324m, the reward is _****_.
 
 The rewards due to the platform distance are
 
-| Distance from platform | Reward       |
-|------------------------|--------------|
-| 10m                    |    0.6 units |
-| 101m                   | -0.147 units |
-| 324m                   |     -2 units |
+| Distance from platform | Reward      |
+|------------------------|-------------|
+| 10m                    |   0.6 units |
+| 101m                   | -11.5 units |
+| 324m                   |  41.2 units |
 
 The parameter vector will be
 ```yaml
     landedOutOfPlatform:
-      base: 0.683
-      distance: -0.00833
+      base: 1.933
+      distance: -0.133
 ```
 
 ### Crashing out of platform reward
 
 In case of crash out of platform we penalize both the distance from the platform and the exceeding speed.
-
-We use the same principle used in the previous case for landing out of platform but with a different priority (-0.6) reward so that -0.00833 * d + 0.483 units.
+We use the same principle used in the previous case for landing out of platform but with a different priority (-0.6) reward so that -0.133 * d + 1.733 units.
 
 We assume the penalty factor due to the distance be comparable to the penalty factor due to the exceeding speed.
 We apply the same reasoning and results of the previous case of landing out of platform and add just the exceeding speed factor.
@@ -150,14 +149,14 @@ We apply the same reasoning and results of the previous case of landing out of p
 The rewards are
 | Horizontal exceeding speed | Vertical exceeding speed | 10m from platform | 100m from platform |
 |----------------------------|--------------------------|-------------------|--------------------|
-| 0 m/s                      | 0 m/s                    | 0.4 units         | -0.347 units       |
-| 2 m/s                      | 4 m/s                    | -1.6 units        | -2.347 units       |
+| 0 m/s                      | 0 m/s                    | 0.4 units         | -11.6 units        |
+| 2 m/s                      | 4 m/s                    | -1.6 units        | -13.6 units        |
 
 The parameter vector will be
 ```yaml
     hCrashedOutOfPlatform:
-      base: 0.483
-      distance: -0.00833
+      base: 1.733
+      distance: -0.133
       hspeed: -0.5
       vspeed: -0.25
     vCrashedOutOfPlatform:
@@ -221,6 +220,9 @@ The out of range case happens flying up to the max height that is 150m or vertic
 At horizontal speed of 3 m/s and starting from the farthest location from the platform 100m the shuttle takes (500 - 100) * 4 / 3 ~= 533 steps therefore unattainable due to insufficient fuel.
 The only way to reach the out of range is by flying too high.
 In this case we want penalize the distance from the platform.
+
+At highest location over the platform at altitude of 150 m falling down at -6 m/s the shuttle take 150 * 4/ 6 ~= 100 steps with a return of -0.1 * 100 + 1 ~= -9 units
+The reward at this point should be less then the return so let it be -9 - 1 ~= _**10 **_units and set the distance factor be decremented the same as for flying horizontal max speed d / vh / dt * (-0.1) = -3 * 0.25 * 0.1 ~= 0.075 
 
 Starting from the farthest location at 141m from the platform and altitude of 80m, flying toward the platform at horizontal speed of 3 m/s the shuttle leaves the area at 141 - 3 * 47 / 4 ~= 106m from platform
 
