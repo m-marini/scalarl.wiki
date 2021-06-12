@@ -1,7 +1,7 @@
-The worste landing reward system is a rule set to compute the rewards that apply the same principle of the [prioritized rewards](Prioritized-Rewards) but basing on th worste landing case.
-The worste landing case is the ones that take consume all the fuel to land by moving at the minimum speed.
+The worst landing reward system is a rule set to compute the rewards that apply the same principle of the [prioritized rewards](Prioritized-Rewards) but basing on th worst landing case.
+The worst landing case is the ones that take consume all the fuel to land by moving at the minimum speed.
 
-Let's start with the positive reward to 1 units in case of landed.
+Let's start with the positive reward to 1 units in case of landed and a differential prioritied reward 
 
 | States                                       | Priority | Max rewards |
 |----------------------------------------------|----------|-------------|
@@ -50,7 +50,7 @@ The parameter vector is
 
 In case of landed on the platform we set the reward to _**+1 unit**_.
 
-The worst landing case at any point is the one that consume all the fuel to land, that is -0.1 * 244 ~= _**-24.4 units**_
+The worst landing case at any point is the one that consume all the fuel to land, that is -0.1 * 244 + 1 ~= _**-23.4 units**_
 
 The parameter vector is
 ```yaml
@@ -60,34 +60,21 @@ The parameter vector is
 
 ### Crashing on platform reward
 
-In case of crashing on platform we penalize the exceeding speed.
-
-We want the difference of rewards due to the exceeding speed be of 1 unit
-
-The rewards are
-| Horizontal exceeding speed | Vertical exceeding speed | Reward |
-|----------------------------|--------------------------|--------|
-| 0 m/s                      | 0 m/s                    | -0.2  |
-| 2 m/s                      | 4 m/s                    | -1.2  |
-
-The horizontal factor parameter is -1 / 2 ~= -0.5, the vertical factor parameter is -1 / 4  ~= -0.25
+To discourage the choice of states that lead to Crashing on the platform we must penalize with respect to the worst landing case which still remains a better choice.
+So the reward is the -23.4 - 0.2 ~=  _**-23.6 units**_
 
 The parameter vector will be
 ```yaml
     hCrashedOnPlatform:
-      base: -0.2
-      hspeed: -0.5
-      vspeed: -0.25
+      base: -23.6
     vCrashedOnPlatform:
-      base: -0.2
-      hspeed: -0.5
-      vspeed: -0.25
+      base: -23.6
 ```
 
 ### Landing out of platform reward
 
-The reward has to be less than the worst landing case that is the ones consuming all the fuel available flying to the platform at minimum speed minus the priority reward.
-That is -0.1 * 244 + 1 -0.4 ~= -23.8 units
+To discourage the choice of states that lead to landing out of the platform we must penalize with respect to the worst landing case which still remains a better choice.
+So the reward is the -23.4 - 0.4 ~=  _**-23.8 units**_
 
 The parameter vector will be
 ```yaml
@@ -97,8 +84,7 @@ The parameter vector will be
 
 ### Crashing out of platform reward
 
-The reward has to be less than the worst landing case that is the ones consuming all the fuel available flying to the platform at minimum speed minus the priority reward.
-That is -0.1 * 244 + 1 -0.6 ~= -24 units
+The reward is -23.4 - 0.6 ~= _**-24 units**_
 
 The parameter vector will be
 ```yaml
@@ -110,8 +96,7 @@ The parameter vector will be
 
 ### Out of fuel reward
 
-The reward has to be less than the worst landing case that is the ones consuming all the fuel available flying to the platform at minimum speed minus the priority reward.
-That is -0.1 * 244 + 1 -0.8 ~= -24.2 units
+The reward is -23.4 - 0.8 ~= _**-24 units**_
 
 The parameter vector will be
 ```yaml
@@ -123,8 +108,7 @@ The parameter vector will be
 
 The out of range case happens flying up to the max height that is 150m or vertically to the nearest boundary edge at 500m from the platform.
 
-The reward has to be less than the worst landing case that is the ones consuming all the fuel available flying to the platform at minimum speed minus the priority reward.
-That is -0.1 * 244 + 1 -1 ~= -24.4 units
+The reward is -23.4 - 1 ~= -24.4 units
 
 The parameter vector will be
 ```yaml
