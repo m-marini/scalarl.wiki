@@ -127,7 +127,7 @@ The rewards due to the platform distance are
 
 | Distance from platform | Reward       |
 |------------------------|--------------|
-| 10m                    |   -0.6 units |
+| 10m                    |    0.6 units |
 | 101m                   | -0.147 units |
 | 324m                   |     -2 units |
 
