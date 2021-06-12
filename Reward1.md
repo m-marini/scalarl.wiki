@@ -141,8 +141,8 @@ The parameter vector will be
 ### Crashing out of platform reward
 
 In case of crash out of platform we penalize both the distance from the platform and the exceeding speed.
-The adjacent states values correspond to the total return to go to the platform at max speed and landing there so the reward component depending on the distance has to be less then the adiacet values.
-To go to the platform the shuttule take d / v * dt steps getting a return equals to d / v * dt * 0.1 units plus
+
+We use the same principle used in the previous case for landing out of platform but with a different priority (-0.6) reward so that -0.00833 * d + 0.483 units.
 
 We assume the penalty factor due to the distance be comparable to the penalty factor due to the exceeding speed.
 We apply the same reasoning and results of the previous case of landing out of platform and add just the exceeding speed factor.
@@ -150,42 +150,19 @@ We apply the same reasoning and results of the previous case of landing out of p
 The rewards are
 | Horizontal exceeding speed | Vertical exceeding speed | 10m from platform | 100m from platform |
 |----------------------------|--------------------------|-------------------|--------------------|
-| 0 m/s                      | 0 m/s                    | -0.6 units        | -1.6 units         |
-| 2 m/s                      | 4 m/s                    | -1.6 units        | -2.6 units         |
-
-The case at the nearest position from platform and no exceeding speed has a return of -5 - -0.6 ~= _**-6 units**_.
-The case at the nearest position from platform and maximum exceeding speed has a return of -5 - -1.6 ~= _**-7 units**_.
-The case at the farther position planning to 10m from platform at no exceeding speed has a return of (141 - 10) * (-0.1) - 0.6 ~= _**-14 units**_.
-The case at the farther position planning to 10m from platform and maximum exceeding speed has a return of (141 - 10) * (-0.1) - 1.6 ~= _**-15 units**_.
-The case at the farther position do direct land at 100m from platform at no exceeding speed has a return of -5 - 1.6 ~= _**-7 units**_.
-The case at the farther position do direct land at 100m from platform at maximum exceeding speed has a return of -5 - 2.6 ~= _**-8 units**_.
-
-The distance factor is -1 / (100 - 10) ~= -0.0111 and the base factor is -0.6 - 10 * (-0.0111) ~= -0.49
-The horizontal exceeding speed is -1 / 2 ~= -0.5 units and the vertical exceeding speed is -1 / 4 ~= -0.25 units.
-
-The worst case happens when the impact position is at maximum distance of 324m and the maximum exceeding speed, the reward is 324 * (-0.0111) - 0.49 - 1 ~= _**-5.1 units**_ and a final return of -5.1 + 244 *(-1) ~= _**-249 units**_.
-
-The returns are
-| Case                      | Exceeding speed | Return    |
-|---------------------------|-----------------|-----------|
-| Nearest position to 10m   | 0 m/s           | -6 units  |
-| Nearest position to 10m   | Max             | -7 units  |
-| Farther position to 100 m | 0 m/s           | -7 units  |
-| Farther position to 100 m | Max             | -8 units  |
-| Farther position to 10 m  | 0 m/s           | -14 units |
-| Farther position to 10 m  | Max             | -15 units |
-| Worst case                | Max             | -249 units |
+| 0 m/s                      | 0 m/s                    | 0.4 units         | -0.347 units       |
+| 2 m/s                      | 4 m/s                    | -1.6 units        | -2.347 units       |
 
 The parameter vector will be
 ```yaml
     hCrashedOutOfPlatform:
-      base: -0.49
-      distance: -0.0111
+      base: 0.483
+      distance: -0.00833
       hspeed: -0.5
       vspeed: -0.25
     vCrashedOutOfPlatform:
-      base: -0.49
-      distance: -0.0111
+      base: 0.683
+      distance: -0.00833
       hspeed: -0.5
       vspeed: -0.25
 ```
