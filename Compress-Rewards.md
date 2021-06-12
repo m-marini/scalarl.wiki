@@ -128,7 +128,7 @@ The parameter vector will be
 ### Crashing out of platform reward
 
 In case of crash out of platform we penalize both the distance from the platform and the exceeding speed.
-We use the same principle used in the previous case for landing out of platform but with a different priority (-0.6) reward so that -0.133 * d + 1.733 units.
+We use the same principle used in the previous case for landing out of platform but with a different priority (-0.6) reward so that -0.133 * d + 0.733 units.
 
 We assume the penalty factor due to the distance be comparable to the penalty factor due to the exceeding speed.
 We apply the same reasoning and results of the previous case of landing out of platform and add just the exceeding speed factor.
@@ -136,19 +136,19 @@ We apply the same reasoning and results of the previous case of landing out of p
 The rewards are
 | Horizontal exceeding speed | Vertical exceeding speed | 10m from platform | 100m from platform |
 |----------------------------|--------------------------|-------------------|--------------------|
-| 0 m/s                      | 0 m/s                    | 0.4 units         | -11.6 units        |
-| 2 m/s                      | 4 m/s                    | -1.6 units        | -13.6 units        |
+| 0 m/s                      | 0 m/s                    | -0.6 units        | -12.6 units        |
+| 2 m/s                      | 4 m/s                    | -2.6 units        | -15.6 units        |
 
 The parameter vector will be
 ```yaml
     hCrashedOutOfPlatform:
-      base: 1.733
+      base: 0.733
       distance: -0.133
       hspeed: -0.5
       vspeed: -0.25
     vCrashedOutOfPlatform:
-      base: 0.683
-      distance: -0.00833
+      base: 0.733
+      distance: -0.133
       hspeed: -0.5
       vspeed: -0.25
 ```
