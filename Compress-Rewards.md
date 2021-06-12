@@ -82,19 +82,6 @@ The rewards are
 | 0 m/s                      | 0 m/s                    | -0.2  |
 | 2 m/s                      | 4 m/s                    | -1.2  |
 
-We always consider the paths that bring to the platform. The best case is -5 units of flying return so the final return will be (-5 - 0.2) ~= _**-5 units**_.
-
-In case of farthest initial position and no exceeding speed we will have a return of -19 - 0.2 ~= _**-19.2 units**_.
-In case of maximum exceeding speed we have a return of -5 - 1.2 ~= _**-6 units**_ for the nearest initial position, -19 - 1.2 ~= _**-20 units**_ and -50 - 1.2 ~= _**-51 units**_ in the worst case.
-
-| Case                      | Exceeding speed | Return    |
-|---------------------------|-----------------|-----------|
-| Nearest initial location  | 0 m/s           | -5 units  |
-| Nearest initial location  | Max             | -6 units  |
-| Farthest initial location | 0 m/s           | -19 units |
-| Farthest initial location | Max             | -20 units |
-| Worst case                | Max             | -51 units |
-
 The horizontal factor parameter is -1 / 2 ~= -0.5, the vertical factor parameter is -1 / 4  ~= -0.25
 
 The parameter vector will be
@@ -115,21 +102,21 @@ In case of landing out of platform we penalize the distance from the platform.
 The adjacent states values correspond to the total return to go to the platform at max speed and landing there so the reward component depending on the distance has to be less then the adiacet values.
 To go to the platform the shuttule take (d - 10m) / vh / dt steps getting a total return equals to (d - 10m) / vh / dt * (-0.1) + 1 units,
 that is (d - 10) / 3 / 0.25 * (-0.1) + 1 ~= -0.133 * d + 2.333 units.
-Let us add the priority rewards (-0.4) and we get -0.133 * d + 1.933 units.
+At 10m of distance the landing reward is 1 unit but we want the case of landing out of platform be the priority reward (-0.4) so -0.133 (d - 10)  - 0.4 ~= -0.133 * d - 1.733
 
-The best landing location is just out the platform at 10m, the reward is _**0.6**_ units.
-Starting from the farthest initial location at 141m from the platform and descending to the maximum vertical speed of 6 m/s, the shuttle land at 141 . 53 * 3 / 4 ~= 101m from the platform. The reward is -0.133 * 101 + 1.933 ~= _**-11.5**_ units
+The best landing location is just out the platform at 10m, the reward is _**-0.4**_ units.
+Starting from the farthest initial location at 141m from the platform and descending to the maximum vertical speed of 6 m/s, the shuttle land at 141 . 53 * 3 / 4 ~= 101m from the platform. The reward is -0.133 * 101 - 1.733 ~= _**-15.2**_ units
 
 The worst case is when the shuttle uses all the fuel flying opposite the platform.
-The final distance is 244 * -0.133 + 141 ~= 324m, the reward is _**-41.2**_.
+The final distance is 244 * -0.133 + 141 ~= 324m, the reward is _**-44.8**_.
 
 The rewards due to the platform distance are
 
 | Distance from platform | Reward      |
 |------------------------|-------------|
-| 10m                    |   0.6 units |
-| 101m                   | -11.5 units |
-| 324m                   | -41.2 units |
+| 10m                    |  -0.4 units |
+| 101m                   | -15.2 units |
+| 324m                   | -44.8 units |
 
 The parameter vector will be
 ```yaml
