@@ -170,47 +170,24 @@ The parameter vector will be
 
 In case of out of fuel we penalize both the distance from the platform and the height from ground.
 
-We need the maximum reward, at 0m from the platform and 0m of height, be -0.8 units
-Than we impose that the difference of reward due to the distance be equal to the penalty factor due to the height.
+Near the landing zone the reward for landing is 1 so we need that in case of out of fuel be the priority value (-0.8).
+Then we impose the distance factor from platform be the same as of landing out of platform so -0.133 * d.
+Than we impose that the penalty factor due to the height be the same as for descending at maximum speed  -0.1 / vz / dt * h = -0.1 / 6 / 0.25 * h
+~=  -0.0667 * h.
+The reward is -0.133 * d - 0.0667 * h - 0.8 
 
 The rewards are
-|Height | 0m from platform  | 100m from platform |
-|-------|-------------------|--------------------|
-| 0 m   | -0.8 units         | -1.8 units          |
-| 150m  | -1.8 units         | -2.8 units          |
-
-The best case is to fly as long as possible to arrive to the platform at height tending to 0m.
-In such case the sum of rewards of flying steps is 244 * (-0.1) ~= -24 units.
-Under this condition return is -24 - 0.8 ~= -25 units
-
-The returns will be
-
-|Height | 0m from platform  | 100m from platform |
-|-------|-------------------|--------------------|
-| 0 m   | -25 units         | -26 units          |
-| 150m  | -27 units         | -27 units          |
-
-The distance factor is -1 / 100 ~= -0.1, the height factor is -1 / 150 ~= -0.00667 and the base factor is 0.8
-
-The worst case is when the shuttle flies from the farthest location ascending to the highest height.
-The final reward is 324 * (-0.1) - 1 - 0.8 ~= -34 units.
-The return is 244 * (-1) - 34 ~= _**-66 units**_.
-
-The returns are
-| Case                      | Distance | Height | Return    |
-|---------------------------|----------|--------|-----------|
-| Best                      | 0m       | 0m     | -24 units |
-| Best                      | 100m     | 0m     | -25 units |
-| Best                      | 0m       | 150m   | -25 units |
-| Best                      | 0m       | 150m   | -26 units |
-| Worst                     | 324m     | 150m   | -66 units |
+|Height | 0m from platform | 100m from platform |
+|-------|------------------|--------------------|
+| 0 m   | -0.8 units       | -14,1 units        |
+| 150m  | -10.8 units      | -24.1 units        |
 
 The parameter vector will be
 ```yaml
     outOfFuel:
       base: -0.8
-      distance: -0.1
-      height: -6.67e-3
+      distance: -0.133
+      height: -0.0667
 ```
 
 ### Out of range reward
