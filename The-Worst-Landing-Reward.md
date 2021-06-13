@@ -60,6 +60,8 @@ The parameter vector is
 
 ### Crashing on platform reward
 
+In case of crashing on platform we penalize the exceeding speed.
+
 To discourage the choice of states that lead to Crashing on the platform we must penalize with respect to the worst landing case which still remains a better choice. So the reward is the -23.4 - 1 ~=  _**-24.4 units**_
 
 We want the difference of rewards due to the exceeding speed be of 1 unit equaly weighted.
@@ -85,6 +87,8 @@ The parameter vector will be
 
 ### Landing out of platform reward
 
+In case of landing out of platform we penalize the distance from the platform.
+
 To discourage the choice of states that lead to landing out of the platform we must penalize with respect to the worst landing case which still remains a better choice.
 So the reward is the -23.4 - 2 ~=  _**-25.4 units**_.
 
@@ -99,7 +103,7 @@ The rewards due to the platform distance are
 | Distance from platform | Reward      |
 |------------------------|-------------|
 | 10m                    | -25.4 units |
-| 101m                   | -25.4 units |
+| 101m                   | -26.4 units |
 | 324m                   | -28.9 units |
 
 The parameter vector will be
@@ -111,14 +115,30 @@ The parameter vector will be
 
 ### Crashing out of platform reward
 
-The reward is -23.4 - 0.6 ~= _**-24 units**_
+In case of crash out of platform we penalize both the distance from the platform and the exceeding speed.
+Lets the factor of distance and exceedind speeds bw equaly distributed and the maximum rewards be -23.4 - 3 ~= _**-26.4 units**_.
+
+The distance factor is -0.333 * (d - 10) / (101 - 10) - 26.4 ~=  -0.00366 * d - 26.4
+The horizontal exceeding speed factor is -0.333 / 2 ~= _**-0.167 s/m**_ and the verticale exeeeding speed factor is -0.333 / 4 ~= _**-0.0833 s/m**_
+
+The rewards are
+| Horizontal exceeding speed | Vertical exceeding speed | 10m from platform | 100m from platform |
+|----------------------------|--------------------------|-------------------|--------------------|
+| 0 m/s                      | 0 m/s                    | -26.4 units       | -26.8 units        |
+| 2 m/s                      | 4 m/s                    | -27.1 units       | -27.4 units        |
 
 The parameter vector will be
 ```yaml
     hCrashedOutOfPlatform:
-      base: -24
+      base: -26.4
+      distance: -0.00366
+      hspeed: -0.167
+      vspeed: -0.0833
     vCrashedOutOfPlatform:
-      base: -24
+      base: -26.4
+      distance: -0.00366
+      hspeed: -0.167
+      vspeed: -0.0833
 ```
 
 ### Out of fuel reward
