@@ -1,16 +1,16 @@
 The worst landing reward system is a rule set to compute the rewards that apply the same principle of the [prioritized rewards](Prioritized-Rewards) but basing on th worst landing case.
 The worst landing case is the ones that take consume all the fuel to land by moving at the minimum speed.
 
-Let's start with the positive reward to 1 units in case of landed and a differential prioritied reward 
+Let's start with the positive reward to 1 units in case of landed.
+The worst cases are sorted by priority with a differential rewards of 1 unit.
 
-| States                                       | Priority | Max rewards |
-|----------------------------------------------|----------|-------------|
-| Landed                                       | Higher   | 1           |
-| HCrashedOnPlatform, VCrashedOnPlatform       | ...      | -0.2        |
-| LandedOutOfPlatform                          | ...      | -0.4        |
-| VCrashedOutOfPlatform, HCrashedOutOfPlatform | ...      | -0.6        |
-| OutOfFuel                                    | ...      | -0.8        |
-| OutOfRange                                   | Lowest   | -1          |
+| States                                       | Differential base rewards |
+|----------------------------------------------|---------------------------|
+| HCrashedOnPlatform, VCrashedOnPlatform       | -1                        |
+| LandedOutOfPlatform                          | -2                        |
+| VCrashedOutOfPlatform, HCrashedOutOfPlatform | -3                        |
+| OutOfFuel                                    | -4                        |
+| OutOfRange                                   | -5                        |
 
 ### Flying reward
 
@@ -60,8 +60,12 @@ The parameter vector is
 
 ### Crashing on platform reward
 
-To discourage the choice of states that lead to Crashing on the platform we must penalize with respect to the worst landing case which still remains a better choice.
-So the reward is the -23.4 - 0.2 ~=  _**-23.6 units**_
+To discourage the choice of states that lead to Crashing on the platform we must penalize with respect to the worst landing case which still remains a better choice. So the reward is the -23.4 - 1 ~=  _**-24.4 units**_
+
+We want the difference of rewards due to the exceeding speed be of 1 unit
+
+The rewards are
+
 
 The parameter vector will be
 ```yaml
