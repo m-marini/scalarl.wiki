@@ -172,7 +172,7 @@ The only way to reach the out of range is by flying too high. In this case we wa
 
 Starting from the farthest location at 141m from the platform and altitude of 80m, flying toward the platform at horizontal speed of 3 m/s the shuttle leaves the area at 141 - 3 * 47 / 4 ~= 106m from platform
 
-The reward over the platform at a height of 150 m is -28.4 and at 106m of distance is -29.4
+The reward over the platform at a height of 150 m is _**-28.4 units**_ and at 106m of distance is _**-29.4 units**_.
 
 The rewards are
 | Distance | Rewards     |
