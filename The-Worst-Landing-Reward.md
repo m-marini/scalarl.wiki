@@ -62,17 +62,25 @@ The parameter vector is
 
 To discourage the choice of states that lead to Crashing on the platform we must penalize with respect to the worst landing case which still remains a better choice. So the reward is the -23.4 - 1 ~=  _**-24.4 units**_
 
-We want the difference of rewards due to the exceeding speed be of 1 unit
+We want the difference of rewards due to the exceeding speed be of 1 unit equaly weighted.
+The horizontal factor is -0.5 / 2 ~= _**-0.25 s/m**_ and the vertical factor is 0.5 / 4 ~= _**-0.125 s/m**_
 
 The rewards are
-
+| Horizontal exceeding speed | Vertical exceeding speed | Reward |
+|----------------------------|--------------------------|--------|
+| 0 m/s                      | 0 m/s                    | -24.4  |
+| 2 m/s                      | 4 m/s                    | -25.4  |
 
 The parameter vector will be
 ```yaml
     hCrashedOnPlatform:
-      base: -23.6
+      base: -24.4
+      hspeed: -0.25
+      vspeed: -0.125
     vCrashedOnPlatform:
-      base: -23.6
+      base: -24.4
+      hspeed: -0.25
+      vspeed: -0.125
 ```
 
 ### Landing out of platform reward
