@@ -143,12 +143,24 @@ The parameter vector will be
 
 ### Out of fuel reward
 
-The reward is -23.4 - 0.8 ~= _**-24 units**_
+In case of out of fuel we penalize both the distance from the platform and the height from ground.
+
+We impose the distance factor from platform and the height from ground be equaly distributed
+
+The reward just over the platform is _**-27.4 units**_ and the reqward at 100m from the platform at an hoight og 150m is _**-28.4 units**_
+
+The rewards are
+|Height | 0m from platform | 100m from platform |
+|-------|------------------|--------------------|
+| 0 m   | -27.4 units      | -27.9 units        |
+| 150m  | -27.9 units      | -28.4 units        |
 
 The parameter vector will be
 ```yaml
     outOfFuel:
-      base: --24.2
+      base: -27.4
+      distance: -0.005
+      height: -0.00333
 ```
 
 ### Out of range reward
