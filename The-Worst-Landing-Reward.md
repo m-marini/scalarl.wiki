@@ -86,12 +86,27 @@ The parameter vector will be
 ### Landing out of platform reward
 
 To discourage the choice of states that lead to landing out of the platform we must penalize with respect to the worst landing case which still remains a better choice.
-So the reward is the -23.4 - 0.4 ~=  _**-23.8 units**_
+So the reward is the -23.4 - 2 ~=  _**-25.4 units**_.
+
+Starting from the farthest initial location at 141m from the platform and descending to the maximum vertical speed of 6 m/s, the shuttle land at 141 . 53 * 3 / 4 ~= 101m from the platform where we expect to have -1 extrarewards due to distance.
+The reward is - (d - 10) / (101 - 10) - 25.4, -0.011 * d - 25.3
+
+The worst case is when the shuttle uses all the fuel flying opposite the platform.
+The final distance is 244 * -0.133 + 141 ~= 324m, the reward is _**-42.2**_.
+
+The rewards due to the platform distance are
+
+| Distance from platform | Reward      |
+|------------------------|-------------|
+| 10m                    | -25.4 units |
+| 101m                   | -25.4 units |
+| 324m                   | -28.9 units |
 
 The parameter vector will be
 ```yaml
     landedOutOfPlatform:
-      base: -23.8
+      base: -25.3
+      distance: -0.011
 ```
 
 ### Crashing out of platform reward
