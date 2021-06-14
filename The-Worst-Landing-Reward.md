@@ -148,22 +148,22 @@ The parameter vector will be
 
 In case of out of fuel we penalize both the distance from the platform and the height from ground.
 
-We impose the distance factor from platform and the height from ground be equaly distributed
+We impose the distance factor from platform is the same of landing out of platform and the height factor bethe ones due to flying vertical (2 m/s) at a speed less then minimum vertical speed (3 m/s), -0.1 * dh / vz / dt = -0.1 / 2 / 0.25 dh ~= -0.2 dh
 
-The reward just over the platform is _**-27.4 units**_ and the reqward at 100m from the platform at an hoight og 150m is _**-28.4 units**_
+The reward just over the platform is _**-27.4 units**_ , at 100m from the platform is at an height of 150m is _**-28.4 units**_
 
 The rewards are
 |Height | 0m from platform | 100m from platform |
 |-------|------------------|--------------------|
-| 0 m   | -27.4 units      | -27.9 units        |
-| 150m  | -27.9 units      | -28.4 units        |
+| 0 m   | -27.4 units      | -67.4 units        |
+| 150m  | -57.4 units      | -97.4 units        |
 
 The parameter vector will be
 ```yaml
     outOfFuel:
       base: -27.4
-      distance: -0.005
-      height: -0.00333
+      distance: -0.4
+      height: -0.2
 ```
 
 ### Out of range reward
@@ -171,7 +171,7 @@ The parameter vector will be
 The out of range case happens flying up to the max height that is 150m or vertically to the nearest boundary edge at 500m from the platform.
 
 At horizontal speed of 3 m/s and starting from the farthest location from the platform 100m the shuttle takes (500 - 100) * 4 / 3 ~= 533 steps therefore unattainable due to insufficient fuel.
-The only way to reach the out of range is by flying too high. In this case we want penalize the distance from the platform.
+The only way to reach the out of range is by flying too high. In this case we want penalize the distance from the platform with the same factor of landing out of platform.
 
 Starting from the farthest location at 141m from the platform and altitude of 80m, flying toward the platform at horizontal speed of 3 m/s the shuttle leaves the area at 141 - 3 * 47 / 4 ~= 106m from platform
 
@@ -181,11 +181,11 @@ The rewards are
 | Distance | Rewards     |
 |----------|-------------|
 | 0m       | -28.4 units |
-| 106m     | -29.4 units |
+| 106m     | -70-8 units |
 
 The parameter vector will be
 ```yaml
     outOfRange:
       base: -28.4
-      distance: -0.00943
+      distance: -0.4
 ```
