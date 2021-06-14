@@ -119,29 +119,29 @@ The parameter vector will be
 ### Crashing out of platform reward
 
 In case of crash out of platform we penalize both the distance from the platform and the exceeding speed.
-Lets the factor of distance and exceedind speeds bw equaly distributed and the maximum rewards be -23.4 - 3 ~= _**-26.4 units**_.
+Let's the factor of distance be the same of landing out of platform and exceeding speeds be equal to 1 units.
 
-The distance factor is -0.333 * (d - 10) / (101 - 10) - 26.4 ~=  -0.00366 * d - 26.4
+At 10 m from the platform and no exceeding speed the reward is _**-26.4 units**_.
 The horizontal exceeding speed factor is -0.333 / 2 ~= _**-0.167 s/m**_ and the verticale exeeeding speed factor is -0.333 / 4 ~= _**-0.0833 s/m**_
 
 The rewards are
 | Horizontal exceeding speed | Vertical exceeding speed | 10m from platform | 100m from platform |
 |----------------------------|--------------------------|-------------------|--------------------|
-| 0 m/s                      | 0 m/s                    | -26.4 units       | -26.8 units        |
-| 2 m/s                      | 4 m/s                    | -27.1 units       | -27.4 units        |
+| 0 m/s                      | 0 m/s                    | -26.4 units       | -62.4 units        |
+| 2 m/s                      | 4 m/s                    | -27.4 units       | -63.4 units        |
 
 The parameter vector will be
 ```yaml
     hCrashedOutOfPlatform:
-      base: -26.4
-      distance: -0.00366
-      hspeed: -0.167
-      vspeed: -0.0833
+      base: -22.4
+      distance: -0.4
+      hspeed: -0.25
+      vspeed: -0.125
     vCrashedOutOfPlatform:
-      base: -26.4
-      distance: -0.00366
-      hspeed: -0.167
-      vspeed: -0.0833
+      base: -22.4
+      distance: -0.4
+      hspeed: -0.25
+      vspeed: -0.125
 ```
 
 ### Out of fuel reward
