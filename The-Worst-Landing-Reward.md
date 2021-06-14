@@ -181,7 +181,7 @@ The rewards are
 | Distance | Rewards     |
 |----------|-------------|
 | 0m       | -28.4 units |
-| 106m     | -70-8 units |
+| 106m     | -70.8 units |
 
 The parameter vector will be
 ```yaml
@@ -189,3 +189,7 @@ The parameter vector will be
       base: -28.4
       distance: -0.4
 ```
+
+### Reward range
+
+The reward range for not exterme cases is between _**1 and -92 units**_
