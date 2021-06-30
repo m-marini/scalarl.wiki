@@ -63,6 +63,10 @@ The path file contains a record for each step.
 | Length | Offset | Field    |
 |-------:|-------:|----------|
 |      3 |      1 | Position |
+|      3 |      4 | Speed    |
+|      1 |      7 | Fuel     |
+|      1 |      8 | Time     |
+|      1 |      9 | Status   |
 
 ### Status Codes
 
