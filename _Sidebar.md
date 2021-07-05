@@ -26,6 +26,7 @@
   * [Crashing out of platform reward](Compress-Rewards#crashing-out-of-platform-reward)
   * [Out of fuel reward](Compress-Rewards#out-of-fuel-reward)
   * [Out of range reward](Compress-Rewards#out-of-range-reward)
+* [The Worst Landing Rewards](The-Worst-Landing-Reward)
 * [Analysis](Analysis)
 * File formats
   * [KPIs](KPI)
