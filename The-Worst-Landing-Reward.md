@@ -16,7 +16,7 @@ The worst cases are sorted by priority with a differential rewards of 1 unit.
 
 During the flight we want the shuttle move toward the platform, so we reward the direction to the platform and we penalize the opposite direction.
 
-Let the reward toward the platform be -0.06 units/step and the opposite be -0.1 units/step.
+Let the reward toward the maximum horizontal speed to platform be -0.06 units/step and the opposite be -0.1 units/step.
 We compute the sum of the rewards assuming the shuttle follows the direct path to the platform.
 The best initial position is over the platform at the minimum height of 80m.
 The shuttle should just descend as fast as possible to the platform.
@@ -32,18 +32,18 @@ We can estimate the necessary fuel to land from any initial position by adding a
 The worst flying case is when the shuttle uses all the available fuel for example flying in a circular path directing to a orthogonal direction to the platform at a rewards of -0.08 units/step. The final return is -11 + (244-188) * (-0.08) ~= _**-15.5 units**_.
 
 The rewards are
-| rho | Rewards |
+| vp | Rewards |
 |-----|---------|
-| -1  | -0.1    |
-| 1   | -0.06   |
+| .3  | -0.1    |
+| 3   | -0.06   |
 
-So the direction parameter is (-0.06 - -0.1) / (1 - -1) ~= 0.02 and the base parameter is -0.1 - (-1) * 0.02 ~= -0.08
+So the direction parameter is (-0.06 - -0.1) / (3 - -3) ~= _**6.67e-3**_ and the base parameter is -0.1 - (-3) * 6.67e-3 ~= -0.08
 
 The parameter vector is
 ```yaml
     flying:
       base: -0.08
-      direction: 0.02
+      direction: 6.67e-3
 ```
 
 ### Landed reward
