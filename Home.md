@@ -81,9 +81,9 @@ In particular the reward should penalize
 - horizontal speeds exceeding the optimal horizontal speed 
 - vertical speeds exceeding the optimal vertical speed
 
-The speed direction reward is proportional to the scalar product of speed versor and platform versor:
+The speed direction reward is proportional to the scalar product of speed and platform versor:
 ```
-rho = - (v . r) / (|v| |r|)
+rho = - (v . r) / (|r|)
 ```
 * `r` is the shuttle position 
 * `v` is the shuttle speed
