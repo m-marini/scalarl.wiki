@@ -77,13 +77,13 @@ In particular the reward should penalize
 
 - the horizontal distance from the platform (0, 0, 0)
 - the height
-- speed directions opposite the platform direction
+- speed to the platform directions
 - horizontal speeds exceeding the optimal horizontal speed 
 - vertical speeds exceeding the optimal vertical speed
 
-The speed direction reward is proportional to the scalar product of speed and platform versor:
+The speed to the platform reward is proportional to the scalar product of speed and platform versor:
 ```
-rho = - (v . r) / (|r|)
+vp = - (v . r) / (|r|)
 ```
 * `r` is the shuttle position 
 * `v` is the shuttle speed
@@ -99,16 +99,15 @@ dv = (vmax - vmin) / 2
 
 For each state _s_ we define the reward as
 ```
-R = fs(r, v)
-R = gs(rho, rh, z, dvh, dvz)
+R = fs(r, v) = gs(vp, rh, z, dvh, dvz)
 rh = sqrt(x^2 + y^2)
 vh = sqrt{vx^2 + vy^2)
-gs(rho, rh, z, vh, vz) = a(s) + arho(s) rho + arh(s) rh + az(s) z + avh(s) dvh  + avz(s) dvz
+gs(vp, rh, z, vh, vz) = a(s) + avp(s) vp + arh(s) rh + az(s) z + avh(s) dvh  + avz(s) dvz
 ```
 
 The reward is composed by:
 - `a(s)` a fixed base value positive if the state is desired or negative if the status is undesired
-- `arho(s)` a non negative value depending on direction difference,
+- `avp(s)` a non negative value depending on direction difference,
 - `arh(s)` a non positive value depending on horizontal distance from platform,
 - `az(s)` a non positive value depending on height,
 - `avh(s)` a non positive value depending on horizontal speed exceeding the optimal horizontal speed
@@ -119,7 +118,7 @@ The reward is composed by:
 The game has different ways of presenting the game status to the agent.
 In any case, we start from a basic vector in six dimensions where they are represented:
 - the direction of the platform (RAD)
-- the direction of the horizontal speed (m/s)
+- the direction of the horizontal speed (RAD)
 - the distance from the platform (m)
 - the height of the shuttle (m)
 - the horizontal speed (m/s)
