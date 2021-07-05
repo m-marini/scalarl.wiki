@@ -38,18 +38,18 @@ We can estimate the necessary fuel to land from any initial position by adding a
 The worst flying case is when the shuttle uses all the available fuel for example flying in a circular path directing to a orthogonal direction to the platform at a rewards of -0.55 units/step. The final return is -19 + (244-188) * (-0.55) ~= _**-50 units**_.
 
 The rewards are
-| rho | Rewards |
+| vp | Rewards |
 |-----|---------|
-| -1  | -1      |
-| 1   | -0.1    |
+| -3  | -1      |
+| 3   | -0.1    |
 
-So the direction parameter is (-0.1 - -1) / (1 - -1) ~= 0.45 and the base parameter is -1 - (-1) * 0.45 ~= -0.55
+So the direction parameter is (-0.1 - -1) / (3 - -3) ~= 0.15 and the base parameter is -1 - (-3) * 0.15 ~= -0.55
 
 The parameter vector is
 ```yaml
     flying:
       base: -0.55
-      direction: 0.45
+      direction: 0.15
 ```
 
 ### Landed reward
