@@ -39,7 +39,7 @@ The rewards are
 | -3  | -1      |
 | 3   | -0.1    |
 
-So the direction parameter is (-0.1 - -1) / (3 - -3) ~= 0.15 and the base parameter is -1 - (-1) * 0.45 ~= -0.55
+So the direction parameter is (-0.1 - -1) / (3 - -3) ~= 0.15 and the base parameter is -1 - (-3) * 0.45 ~= -0.55
 
 The parameter vector is
 ```yaml
