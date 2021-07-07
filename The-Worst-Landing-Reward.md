@@ -27,7 +27,7 @@ The farthest initial positions are at one of the four corners at initial area at
 From then the shuttle should move toward the platform at maximum horizontal speed of 3 m/s, therefore it takes 141 * 4 / 3 = 188 steps at a rewards of -1 units/step.
 The sum of rewards is than 188 * (-1) ~= _**-188 units**_.
  
-We can estimate the necessary fuel to land from any initial position by adding a contingency of 30% to the fuel necessary to land from the farthest location, that is 188 * 1.3 = 244 units.
+We can estimate the necessary fuel to land from any initial position by adding a contingency of 30% to the fuel necessary to land from the farthest location, that is 188 * 1.3 = _**244 units**_.
 
 The worst flying case is when the shuttle uses all the available fuel for example flying in a circular path directing to a orthogonal direction to the platform at a rewards of -5 units/step. The final return is -188 + (244-188) * (-5) ~= _**-468 units**_.
 
@@ -37,7 +37,7 @@ The rewards are
 | -3  | -1     |
 | 3   | -9     |
 
-So the direction parameter is (-1 - -9) / (3 - -3) ~= _**1.33**_ and the base parameter is -1 - (3) * 1.33 ~= -5
+So the direction parameter is (-1 - -9) / (3 - -3) ~= _**1.33**_ and the base parameter is -1 - (3) * 1.33 ~= _**-5**_
 
 The parameter vector is
 ```yaml
