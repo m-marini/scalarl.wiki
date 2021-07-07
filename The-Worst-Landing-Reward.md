@@ -26,6 +26,8 @@ The sum of rewards is than 53 * (-5) ~= _**-265 units**_.
 The farthest initial positions are at one of the four corners at initial area at 100 * 1.41 = 141m from platform.
 From then the shuttle should move toward the platform at maximum horizontal speed of 3 m/s, therefore it takes 141 * 4 / 3 = 188 steps at a rewards of -1 units/step.
 The sum of rewards is than 188 * (-1) ~= _**-188 units**_.
+
+The range of rewards for best path is between -265 units and -188 units with difference of 77 units.
  
 We can estimate the necessary fuel to land from any initial position by adding a contingency of 30% to the fuel necessary to land from the farthest location, that is 188 * 1.3 = _**244 units**_.
 
@@ -48,14 +50,12 @@ The parameter vector is
 
 ### Landed reward
 
-In case of landed on the platform we set the reward to _**+1 unit**_.
-
-The worst landing case at any point is the one that consume all the fuel to land, that is -0.1 * 244 + 1 ~= _**-23.4 units**_
+In case of landed on the platform we set the a reward of _**1**_ unit.
 
 The parameter vector is
 ```yaml
     landed:
-      base: 1
+      base: 80
 ```
 
 ### Crashing on platform reward
