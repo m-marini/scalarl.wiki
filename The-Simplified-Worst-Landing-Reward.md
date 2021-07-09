@@ -63,6 +63,13 @@ In case of landed on the platform we set the a reward equal to the negate of ave
 
 The minimum return is -528 + 291 = -237 unitsand the maximum is -53 + 291 = 238 units. The range is between -237 and 238 units.
 
+The return for land cases are
+| Distance from platform | Return     |
+|------------------------|------------|
+| 0 m                    | 214 units  |
+| 39.8 m                 | 238 units  |
+| 141 m                  | -237 units |
+
 The parameter vector is
 ```yaml
     landed:
