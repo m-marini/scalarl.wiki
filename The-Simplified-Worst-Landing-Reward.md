@@ -27,8 +27,7 @@ The rewards are
 
 So the direction parameter is (-9 - -9) / (1.68 - -1.68) ~= _**-2.38**_ and the base parameter is -1 - (-1.68) * -2-38 ~= _**-5**_
 
-The best initial position is over the platform at the minimum height of 80m.
-The shuttle should just descend as fast as possible to the platform.
+At initial position over the platform at the minimum height of 80m, the shuttle should just descend as fast as possible to the platform.
 At a vertical speed of 6 m/s the time taken to descend is 80 * 4 / 6 = 53 steps, the ds is -6 * 0.25 ~= -1.5 m and the reward is -1.5 * (-2.38) - 5 ~= -1.43 units
 The sum of rewards is than 53 * (-1.43) ~= _**-75.8 units**_.
 
@@ -52,12 +51,12 @@ The parameter vector is
 
 ### Landed reward
 
-In case of landed on the platform we set the a reward of _**1**_ unit.
+In case of landed on the platform we set the a reward equal to the negate of average of best path flying rewards, that's -(-53 + (-528) ) / 2 ~= _**291 units**_, so that the average reward should tend to 0.
 
 The parameter vector is
 ```yaml
     landed:
-      base: 80
+      base: 291
 ```
 
 ### Crashing on platform reward
