@@ -61,7 +61,7 @@ The parameter vector is
 
 ### Crashing on platform reward
 
-In case of crashing on platform we set the reward of _**-1*
+In case of crashing on platform we set the reward of _**-1 unit**_.
 
 The parameter vector will be
 ```yaml
