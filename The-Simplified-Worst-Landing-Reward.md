@@ -30,10 +30,10 @@ So the direction parameter is (-9 - -9) / (1.68 - -1.68) ~= _**-2.38**_ and the 
 The best initial position is over the platform at the minimum height of 80m.
 The shuttle should just descend as fast as possible to the platform.
 At a vertical speed of 6 m/s the time taken to descend is 80 * 4 / 6 = 53 steps, the ds is -6 * 0.25 ~= -1.5 m and the reward is -1.5 * (-2.38) - 5 ~= -1.43 units
-The sum of rewards is than 53 * (-1.43) ~= _**-75.8**_ units.
+The sum of rewards is than 53 * (-1.43) ~= _**-75.8 units**_.
 
 The farhest position with direct descend is at 53 * 3 * 0.25 ~= 39.8 m from the platform.
-The sum of rewards is than 53 * (-1) ~= _**-53**_ units.
+The sum of rewards is than 53 * (-1) ~= _**-53 units**_.
 
 The farthest initial positions are at one of the four corners at initial area at 100 * 1.41 = 141m from platform at hight of 100m.
 From then the shuttle should move toward the platform at maximum horizontal speed of 3 m/s, therefore it takes 141 * 4 / 3 = 188 steps, the descend movement is 100 / 188 = 0.532 m, the ds is sqrt(0.538^2 + (3 * 0.25)^2) ~= 0.921 m and the reward is -0.921 * (-2.38) - 5 ~= -2.81 units.
