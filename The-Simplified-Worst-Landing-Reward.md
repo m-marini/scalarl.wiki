@@ -16,36 +16,38 @@ The worst cases are sorted by priority with a differential rewards of 1 unit.
 
 During the flight we want the shuttle move toward the platform, so we reward the speed to the platform and we penalize the opposite direction.
 
-Let the reward toward the maximum horizontal speed to platform be -1 units/step and the opposite be -9 units/step.
-We compute the sum of the rewards assuming the shuttle follows the direct path to the platform.
-The best initial position is over the platform at the minimum height of 80m.
-The shuttle should just descend as fast as possible to the platform.
-At a vertical speed of 6 m/s the time taken to descend is 80 * 4 / 6 = 53 steps and the reward is -5 units/step.
-The sum of rewards is than 53 * (-5) ~= _**-265 units**_.
-
-The farthest initial positions are at one of the four corners at initial area at 100 * 1.41 = 141m from platform.
-From then the shuttle should move toward the platform at maximum horizontal speed of 3 m/s, therefore it takes 141 * 4 / 3 = 188 steps at a rewards of -1 units/step.
-The sum of rewards is than 188 * (-1) ~= _**-188 units**_.
-
-The range of rewards for best path is between -265 units and -188 units with difference of 77 units.
- 
-We can estimate the necessary fuel to land from any initial position by adding a contingency of 30% to the fuel necessary to land from the farthest location, that is 188 * 1.3 = _**244 units**_.
-
-The worst flying case is when the shuttle uses all the available fuel for example flying in a circular path directing to a orthogonal direction to the platform at a rewards of -5 units/step. The final return is -188 + (244-188) * (-5) ~= _**-468 units**_.
+The maximum distance movement at a horizontal speed of 3 m/s and vertical speed of 6 m/s is sqrt(3^2 + 6^2) * 025 ~= 1.68 m
+Let the reward toward the platform be -1 units/step and the opposite be -9 units/step.
 
 The rewards are
-| vp | Rewards |
-|-----|--------|
-| -3  | -1     |
-| 3   | -9     |
+| ds      | Rewards |
+|---------|---------|
+| -1.68 m | -1      |
+| 1.68 m  | -9      |
 
-So the direction parameter is (-1 - -9) / (3 - -3) ~= _**1.33**_ and the base parameter is -1 - (3) * 1.33 ~= _**-5**_
+So the direction parameter is (-9 - -9) / (1.68 - -1.68) ~= _**-2.38**_ and the base parameter is -1 - (-1.68) * -2-38 ~= _**-5**_
+
+The best initial position is over the platform at the minimum height of 80m.
+The shuttle should just descend as fast as possible to the platform.
+At a vertical speed of 6 m/s the time taken to descend is 80 * 4 / 6 = 53 steps, the ds is -6 * 0.25 ~= -1.5 m and the reward is -1.5 * (-2.38) - 5 ~= -1.43 units
+The sum of rewards is than 53 * (-1.43) ~= _**-75.8**_ units.
+
+The farhest position with direct descend is at 53 * 3 * 0.25 ~= 39.8 m from the platform.
+The sum of rewards is than 53 * (-1) ~= _**-53**_ units.
+
+The farthest initial positions are at one of the four corners at initial area at 100 * 1.41 = 141m from platform at hight of 100m.
+From then the shuttle should move toward the platform at maximum horizontal speed of 3 m/s, therefore it takes 141 * 4 / 3 = 188 steps, the descend movement is 100 / 188 = 0.532 m, the ds is sqrt(0.538^2 + (3 * 0.25)^2) ~= 0.921 m and the reward is -0.921 * (-2.38) - 5 ~= -2.81 units.
+The sum of rewards is than 188 * (-2.81) ~= _**-528 units**_.
+
+The range of rewards for best paths is between -53 units and -528 units with difference of 475 units.
+ 
+We can estimate the necessary fuel to land from any initial position by adding a contingency of 30% to the fuel necessary to land from the farthest location, that is 188 * 1.3 = _**244 units**_.
 
 The parameter vector is
 ```yaml
     flying:
       base: -5
-      direction: 1.33
+      direction: -2.38
 ```
 
 ### Landed reward
