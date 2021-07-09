@@ -42,6 +42,14 @@ The range of rewards for best paths is between -53 units and -528 units with dif
  
 We can estimate the necessary fuel to land from any initial position by adding a contingency of 30% to the fuel necessary to land from the farthest location, that is 188 * 1.3 = _**244 units**_.
 
+The total return for flying cases are
+
+| Distance from platform | Return     |
+|------------------------|------------|
+| 0 m                    | -77 units  |
+| 39.8 m                 | -53 units  |
+| 141 m                  | -528 units |
+
 The parameter vector is
 ```yaml
     flying:
@@ -91,7 +99,6 @@ The worst case is when the shuttle uses all the fuel flying opposite the platfor
 The final distance is 244 * -0.133 + 141 ~= 324m, the reward is _**-3691 units**_.
 
 The rewards due to the platform distance are
-
 | Distance from platform | Reward      |
 |------------------------|-------------|
 | 10m                    | -237 units  |
