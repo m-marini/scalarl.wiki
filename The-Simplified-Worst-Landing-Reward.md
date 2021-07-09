@@ -1,16 +1,5 @@
-The worst landing reward system is a rule set to compute the rewards that apply the same principle of the [prioritized rewards](Prioritized-Rewards) but basing on th worst landing case.
+The worst landing reward system is a rule set to compute the rewards basing on th worst landing case.
 The worst landing case is the ones that take consume all the fuel to land by moving at the minimum speed.
-
-Let's start with the positive reward to 1 units in case of landed.
-The worst cases are sorted by priority with a differential rewards of 1 unit.
-
-| States                                       | Differential base rewards |
-|----------------------------------------------|---------------------------|
-| HCrashedOnPlatform, VCrashedOnPlatform       | -1                        |
-| LandedOutOfPlatform                          | -2                        |
-| VCrashedOutOfPlatform, HCrashedOutOfPlatform | -3                        |
-| OutOfFuel                                    | -4                        |
-| OutOfRange                                   | -5                        |
 
 ### Flying reward
 
@@ -43,12 +32,23 @@ The range of rewards for best paths is between -53 units and -528 units with dif
 We can estimate the necessary fuel to land from any initial position by adding a contingency of 30% to the fuel necessary to land from the farthest location, that is 188 * 1.3 = _**244 units**_.
 
 The total return for flying cases are
-
 | Distance from platform | Return     |
 |------------------------|------------|
 | 0 m                    | -77 units  |
 | 39.8 m                 | -53 units  |
 | 141 m                  | -528 units |
+
+
+To consume all the fuel the shuttle have to fly for 244 time units.
+If it starts at 141 m from the platform at 100 m of hight the ds is sqrt(141^2+100^2) / 244 ~= 0.708 m, the reward is -3.31 units and the rewards sum is -3.31 * 244 = _**-808 units**_
+
+If it starts at 100 m of hight over the platform the ds is 100 / 244 ~= 0.41 m, the reward is -4.02 units and the rewards sum is -4.02 * 244 = _**-981 units**_
+
+The total returns for flying cases at worst landing case are
+| Distance from platform | Return     |
+|------------------------|------------|
+| 0 m                    | -808 units |
+| 141 m                  | -981 units |
 
 The parameter vector is
 ```yaml
