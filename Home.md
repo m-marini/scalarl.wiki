@@ -77,16 +77,16 @@ In particular the reward should penalize
 
 - the horizontal distance from the platform (0, 0, 0)
 - the height
-- speed to the platform directions
+- the movement opposite the platform direction
 - horizontal speeds exceeding the optimal horizontal speed 
 - vertical speeds exceeding the optimal vertical speed
 
 The speed to the platform reward is proportional to the scalar product of speed and platform versor:
 ```
-vp = - (v . r) / (|r|)
+ds = r1 - r0
 ```
-* `r` is the shuttle position 
-* `v` is the shuttle speed
+* `r0` is the shuttle position before the motion
+* `r1` is the shuttle position after the  motion
 
 The optimal horizontal speed should be in range between 0 and the  horizontal landing speed. The optimal vertical speed should be in range between but 0 and the vertical landing speed.
 
@@ -99,15 +99,15 @@ dv = (vmax - vmin) / 2
 
 For each state _s_ we define the reward as
 ```
-R = fs(r, v) = gs(vp, rh, z, dvh, dvz)
+R = fs(r, v) = gs(ds, rh, z, dvh, dvz)
 rh = sqrt(x^2 + y^2)
 vh = sqrt{vx^2 + vy^2)
-gs(vp, rh, z, vh, vz) = a(s) + avp(s) vp + arh(s) rh + az(s) z + avh(s) dvh  + avz(s) dvz
+gs(ds, rh, z, vh, vz) = a(s) + ads(s) ds + arh(s) rh + az(s) z + avh(s) dvh  + avz(s) dvz
 ```
 
 The reward is composed by:
 - `a(s)` a fixed base value positive if the state is desired or negative if the status is undesired
-- `avp(s)` a non negative value depending on direction difference,
+- `ads(s)` a negative value depending on movement,
 - `arh(s)` a non positive value depending on horizontal distance from platform,
 - `az(s)` a non positive value depending on height,
 - `avh(s)` a non positive value depending on horizontal speed exceeding the optimal horizontal speed
