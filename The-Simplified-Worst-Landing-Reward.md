@@ -70,6 +70,12 @@ The return for land cases are
 | 39.8 m                 | 238 units  |
 | 141 m                  | -237 units |
 
+The return for land cases at worst landing case are
+| Distance from platform | Return     |
+|------------------------|------------|
+| 0 m                    | -517 units |
+| 141 m                  | -690 units |
+
 The parameter vector is
 ```yaml
     landed:
