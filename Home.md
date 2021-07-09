@@ -81,7 +81,7 @@ In particular the reward should penalize
 - horizontal speeds exceeding the optimal horizontal speed 
 - vertical speeds exceeding the optimal vertical speed
 
-The speed to the platform reward is proportional to the scalar product of speed and platform versor:
+The movement opposite the platform direction is:
 ```
 ds = r1 - r0
 ```
