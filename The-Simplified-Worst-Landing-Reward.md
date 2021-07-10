@@ -7,6 +7,7 @@ During the flight we want the shuttle move toward the platform, so we reward the
 
 The maximum distance movement at a horizontal speed of 3 m/s and vertical speed of 6 m/s is sqrt(3^2 + 6^2) * 025 ~= 1.68 m
 Let the reward toward the platform be -1 units/step and the opposite be -9 units/step.
+The maximum horizontal movement is 3 * 0.25 = 0.75 m for a reward of -3.22 units -6.79
 
 The rewards are
 | ds      | Rewards |
