@@ -149,15 +149,15 @@ In case of crash out of platform we penalize the same of landing out of platform
 The rewards due to the crashing out of platform are
 | Distance from platform | Reward      |
 |------------------------|-------------|
-| 10m                    | -2115 units |
-| 92m                    | -3263 units |
-| 324m                   | -6511 units |
+| 10m                    | -700  units |
+| 92m                    | -1520 units |
+| 324m                   | -3840 units |
 
 The parameter vector will be
 ```yaml
     landedOutOfPlatform:
-      base: -2115
-      distance: -14
+      base: -600
+      distance: -10
 ```
 
 ### Out of fuel reward
