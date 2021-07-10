@@ -7,19 +7,24 @@ During the flight we want the shuttle move toward the platform, so we reward the
 
 The maximum distance movement at a horizontal speed of 3 m/s and vertical speed of 6 m/s is sqrt(3^2 + 6^2) * 025 ~= 1.68 m
 Let the reward toward the platform be -1 units/step and the opposite be -9 units/step.
-The maximum horizontal movement is 3 * 0.25 = 0.75 m for a reward of -3.22 units -6.79
+
+The maximum horizontal movement is 3 * 0.25 = 0.75 m for a reward of _**-3.22 units**_ toward the platform and _**-6.79 units**_ beckward the platform.
+The maximum vertical movement is 6 * 0.25 = 1.5 m for a reward of _**-1.43 units**_ descending and _**-8.57 units**_ ascending.
 
 The rewards are
 | ds      | Rewards |
 |---------|---------|
 | -1.68 m | -1      |
+| -1.5 m  | -1.43   |
+| -0.75 m | -3.22   |
+| 0.75 m  | -6.79   |
+| 1.5 m   | -8.57   |
 | 1.68 m  | -9      |
 
 So the direction parameter is (-9 - -9) / (1.68 - -1.68) ~= _**-2.38**_ and the base parameter is -1 - (-1.68) * -2-38 ~= _**-5**_
 
 At initial position over the platform at the minimum height of 80m, the shuttle should just descend as fast as possible to the platform.
-At a vertical speed of 6 m/s the time taken to descend is 80 * 4 / 6 = 53 steps, the ds is -6 * 0.25 ~= -1.5 m and the reward is -1.5 * (-2.38) - 5 ~= -1.43 units
-The sum of rewards is than 53 * (-1.43) ~= _**-75.8 units**_.
+At a vertical speed of 6 m/s the time taken to descend is 80 * 4 / 6 = 53 steps, the sum of rewards is then 53 * (-1.43) ~= _**-75.8 units**_.
 
 The farhest position with direct descend is at 53 * 3 * 0.25 ~= 39.8 m from the platform.
 The sum of rewards is than 53 * (-1) ~= _**-53 units**_.
