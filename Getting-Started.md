@@ -94,6 +94,7 @@ Currently there are 4 configurations available:
 * `lander-112.yaml`: Discrete agent with prioritized swapping plannin, compressed rewards, continuos status encoder
 * `lander-121.yaml`: Discrete agent without planning, compressed rewards, tiles status encoder
 * `lander-122.yaml`: Discrete agent with prioritized swapping plannin, compressed rewards, tiles status encoder
+* `lander-242.yaml`: Discrete agent with prioritized swapping plannin, simplified worst landing rewards, continuos status encoder
 
 E.g.
 To run a simulation session with `lander21.yaml` configuration file, execute the following command
