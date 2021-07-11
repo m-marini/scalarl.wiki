@@ -171,7 +171,7 @@ The parameter vector will be
 In case of out of fuel we penalize both the distance from the platform and the height from ground.
 The distance factor and height from platform is the same of landing out of platform.
 
-The reward just over the platform should be less than the crasching on the platform -1, let it be -2.
+The reward just over the platform should be less than the worst landed on the platform -690, let it be _**-700 units**_.
 
 The rewards are
 |Distance | height = 0m | height = 150m |
@@ -183,7 +183,7 @@ The rewards are
 The parameter vector will be
 ```yaml
     outOfFuel:
-      base: -2
+      base: -700
       distance: -10
       height: -10
 ```
