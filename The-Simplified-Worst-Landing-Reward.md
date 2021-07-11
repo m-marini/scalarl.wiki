@@ -176,9 +176,9 @@ The reward just over the platform should be less than the worst landed on the pl
 The rewards are
 |Distance | height = 0m | height = 150m |
 |-------|---------------|---------------|
-| 0 m   | -2 units      | -1502 units   |
-| 100m  | -1002 units   | -2502 units   |
-| 324m  | -3242 units   | -4762 units   |
+| 0 m   | -700 units    | -2200 units   |
+| 100m  | -1700 units   | -3200 units   |
+| 324m  | -3940 units   | -5440 units   |
 
 The parameter vector will be
 ```yaml
